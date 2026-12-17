@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editor groups and floating tools · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html" aria-current="page">Designer</a><a href="../html/runtime.html">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">Designer <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>Get started</h3><a href="../index.html">Gluonix Designer</a><a href="../html/install.html">Install and launch</a><a href="../html/agent.html">Agent access with MCP</a><a href="../html/groups.html" aria-current="page">Editor groups and floating tools</a><a href="../html/studio.html">Studio commands and workspace</a><a href="../html/templates.html">Try the Python examples</a><a href="../html/tour.html">Tour the workspace</a><a href="../html/counter.html">Make a counter</a><a href="../html/template-catalog.html">Built-in template catalog</a><h3>Python</h3><a href="../html/template-code.html">Writing a template class</a><h3>Get started</h3><a href="../html/template-library.html">Reusable templates</a><h3>Build screens</h3><a href="../html/appearance.html">Automatic light and dark themes</a><a href="../html/components.html">Components and responsive layouts</a><a href="../html/containers.html">Panes, tabs and command search</a><a href="../html/layout.html">Place, resize and align</a><a href="../html/parent-child.html">Parents, children and duplicate panels</a><a href="../html/inputs.html">Forms and navigation</a><a href="../html/keyboard.html">On-screen keyboards</a><a href="../html/pickers.html">Color, date and time pickers</a><a href="../html/properties.html">Edit properties and images</a><a href="../html/tree.html">Tree rows and tooltips</a><a href="../html/screens.html">Screen navigation</a><a href="../html/events.html">Events and the code editor</a><a href="../html/python-files.html">Python tabs, Find and Replace</a><h3>Project files</h3><a href="../html/compare.html">Compare designs and copy between projects</a><a href="../html/projects.html">Save, reopen and recover</a><h3>Troubleshooting</h3><a href="../html/debug.html">Debug a running project</a><h3>Write Python</h3><a href="../html/development.html">Development tools</a><h3>Get started</h3><a href="../html/graphics.html">Native graphics and Mesa</a><h3>Project files</h3><a href="../html/trouble.html">Troubleshooting and shortcuts</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>Designer</span> / Get started</div>
+<article><h1>Editor groups and floating tools</h1><p>Use one project in several views. Keep a design beside its Python handler, compare screens, or move an editor to a second monitor. Each group has a view of the same open project. Saving from a linked editor saves the project.</p>
+<p><img alt="Primary design with a linked Python group and editable properties" src="../assets/images/groups.png" /></p>
+<h2 id="try-two-views">Try two views</h2>
+<ol>
+<li>Open <strong>View</strong> beside the screen tabs, or press <strong>Ctrl+Shift+P</strong> and search for <strong>New code group</strong>.</li>
+<li>Use the new strip to select a Python file or a design. Add another group to see two files or two designs. Ctrl+wheel changes the view underneath the pointer.</li>
+<li>Select <strong>Float</strong> to move that group to another window. On desktop, use <strong>Pin</strong> to keep it above other windows. In the browser, allow popups on the Designer origin. A detached tab needs the original Designer page open.</li>
+<li>Close the floating window or choose <strong>Dock</strong> to return its tabs. The × within a group removes just that view. <strong>Close extra views</strong> returns to the original workspace.</li>
+<li>Use <strong>···</strong> for the group menu. <strong>Show in primary editor</strong> opens the full set of Designer commands. Use <strong>Max</strong> to enlarge a docked group, then press it again to restore the other groups.</li>
+</ol>
+<p>For a second monitor, choose <strong>Detach code</strong> or <strong>Detach design</strong> in Studio. Move the new window to the other monitor. In that window press <strong>Ctrl+Shift+P</strong> for Explorer, <strong>Split this window</strong>, <strong>Full screen</strong> and <strong>Dock</strong>. In a browser use F11 for full screen. Your browser decides where to place a popup.</p>
+<p>Code windows have their own Find, project Search, suggestions and Problems. A change in a shared file appears in the other view. Undo also affects the shared project. Design windows offer <strong>Properties</strong> and <strong>Events</strong> for the selected control. Use the primary editor for the full debugger and refactoring tools.</p>
+<p>Drag a screen tab off the strip or drag a Python tab vertically out of its row to open a linked view. A drop inside the window chooses the nearest edge. A drop outside requests a floating window. A browser can prevent pointer input outside its viewport, so <strong>Float</strong> is the reliable alternative. Reorder screen tabs on the original strip to change startup order.</p>
+<h2 id="arrange-a-workspace">Arrange a workspace</h2>
+<p>The extra groups share a tiled area on one side of the primary editor. Choose <strong>Split editor right</strong>, <strong>left</strong>, <strong>above</strong> or <strong>below</strong> to move the area and add a view. Drag the divider to change its share of the screen. For a second project, add a group before switching the primary project tab. Project views keep their own history. A linked view shares undo with its source.</p>
+<p>Choose <strong>Dock panels</strong> and select a tool. The group title bar supports docking or floating. Open <strong>···</strong> and choose <strong>Auto-hide</strong> for a tool. Its button on the status bar reveals it until the pointer leaves. Use <strong>Dock</strong> to keep it visible. The main inspector and tool panels follow the primary editor.</p>
+<p>Choose <strong>Workspace presets</strong> to start with Designer, Developer, Split, Debug or Dual monitor. Save a named arrangement for later. After a normal close, <strong>Restore saved workspace</strong> reopens saved projects and the recorded groups. A native floating window returns to a visible monitor when the previous position is unavailable. The browser controls its own window placement.</p>
+<h2 id="check-responsive-layouts">Check responsive layouts</h2>
+<p>Choose <strong>Device previews</strong> to inspect desktop, tablet and mobile sizes side by side. These are design previews. Edit the original screen and check the result at each size. Use <strong>Layout validation</strong> to locate overlaps, clipped controls, matching text and background colors or small targets at the original design size. Intentional overlaps may appear in this list. Run the project to test real interaction.</p>
+<h2 id="reuse-a-style">Reuse a style</h2>
+<ol>
+<li>Select a widget and apply its appearance in Properties.</li>
+<li>Open <strong>Shared widget styles</strong> and choose <strong>Create or update style</strong>. Supply a Python identifier such as Primary.</li>
+<li>Select more controls and choose <strong>Apply Primary</strong>. A style copies compatible colors, font, border and padding properties and replaces theme bindings for those properties.</li>
+<li>To change all linked controls, adjust one and update the same style name. <strong>Detach style</strong> leaves its current appearance in place.</li>
+</ol>
+<p>Styles travel with the Python project. View positions, panel sizes and zoom remain private to the workstation.</p></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/agent.html">←  Agent access with MCP</a></div><div><a href="../html/studio.html">Studio commands and workspace  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#try-two-views">Try two views</a><a href="#arrange-a-workspace">Arrange a workspace</a><a href="#check-responsive-layouts">Check responsive layouts</a><a href="#reuse-a-style">Reuse a style</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

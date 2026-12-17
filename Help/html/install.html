@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install and launch · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html" aria-current="page">Designer</a><a href="../html/runtime.html">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">Designer <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>Get started</h3><a href="../index.html">Gluonix Designer</a><a href="../html/install.html" aria-current="page">Install and launch</a><a href="../html/agent.html">Agent access with MCP</a><a href="../html/groups.html">Editor groups and floating tools</a><a href="../html/studio.html">Studio commands and workspace</a><a href="../html/templates.html">Try the Python examples</a><a href="../html/tour.html">Tour the workspace</a><a href="../html/counter.html">Make a counter</a><a href="../html/template-catalog.html">Built-in template catalog</a><h3>Python</h3><a href="../html/template-code.html">Writing a template class</a><h3>Get started</h3><a href="../html/template-library.html">Reusable templates</a><h3>Build screens</h3><a href="../html/appearance.html">Automatic light and dark themes</a><a href="../html/components.html">Components and responsive layouts</a><a href="../html/containers.html">Panes, tabs and command search</a><a href="../html/layout.html">Place, resize and align</a><a href="../html/parent-child.html">Parents, children and duplicate panels</a><a href="../html/inputs.html">Forms and navigation</a><a href="../html/keyboard.html">On-screen keyboards</a><a href="../html/pickers.html">Color, date and time pickers</a><a href="../html/properties.html">Edit properties and images</a><a href="../html/tree.html">Tree rows and tooltips</a><a href="../html/screens.html">Screen navigation</a><a href="../html/events.html">Events and the code editor</a><a href="../html/python-files.html">Python tabs, Find and Replace</a><h3>Project files</h3><a href="../html/compare.html">Compare designs and copy between projects</a><a href="../html/projects.html">Save, reopen and recover</a><h3>Troubleshooting</h3><a href="../html/debug.html">Debug a running project</a><h3>Write Python</h3><a href="../html/development.html">Development tools</a><h3>Get started</h3><a href="../html/graphics.html">Native graphics and Mesa</a><h3>Project files</h3><a href="../html/trouble.html">Troubleshooting and shortcuts</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>Designer</span> / Get started</div>
+<article><h1>Install and launch</h1><p>Choose the Gluonix GitHub source for a complete editable copy or the GluonixDesigner source distribution for a pip installation. Both include the offline manual and example projects.</p>
+<p>Use Python 3.10 or newer with Tkinter. You can use your regular Python installation. A virtual environment is optional. Use the same interpreter for installation and launch.</p>
+<p>Both installation methods include psutil so Designer can pause and resume previews. Exported applications can run without it.</p>
+<h2 id="run-from-github">Run from GitHub</h2>
+<p>Clone the repository or choose <strong>Code → Download ZIP</strong> and extract the archive. In the folder containing <code>Designer.py</code>, run</p>
+<pre><code class="language-text">python -m pip install -r requirements.txt
+python -B Designer.py
+</code></pre>
+<p>This works before the matching version appears on PyPI. To use <code>python -m pip install .</code>, the matching Gluonix runtime must already be installed or available to pip.</p>
+<h2 id="install-with-pip">Install with pip</h2>
+<p>Once both packages are published, install Designer and verify the version.</p>
+<pre><code class="language-text">python -m pip install GluonixDesigner==10.1.0
+python -m GluonixDesigner --version
+python -m GluonixDesigner
+</code></pre>
+<p>If you downloaded both source archives, open their folder and run <code>python -m pip install ./gluonix-10.1.0.tar.gz ./gluonixdesigner-10.1.0.tar.gz</code>.</p>
+<p>Both installation methods include the editor, terminal and ordinary controls. The terminal uses <code>pyte</code> with <code>pywinpty</code> on Windows or <code>ptyprocess</code> on other systems. Git commands need Git on the host. Scene and application build tools are optional.</p>
+<h2 id="choose-optional-tools">Choose optional tools</h2>
+<p>Open <strong>Studio → Tools &amp; Dependencies</strong>. Select one or more groups and choose <strong>Install selected</strong>. Check the interpreter and package list before confirming. The group installer changes Designer Python. For a separate project interpreter, use <strong>Resolve imports</strong>. For a separate build interpreter, use <strong>Build application → Environment</strong>.</p>
+<p><img alt="Optional groups in Tools and Dependencies" src="../assets/images/Dependencies.png" /></p>
+<p><strong>Individual packages</strong> offers version checks, updates, repair, removal for selected add-ons and offline installation from a trusted wheel folder. Include dependencies for your Python and platform. Other projects may share this environment. Restart Designer after changing loaded packages. For 3D see <a href="../html/graphics.html">Scene and Mesa</a>.</p>
+<p>You can also request pip extras such as <code>python -m pip install "GluonixDesigner[build,compile]"</code>. Available Designer extras are <a href="../html/agent.html">agent</a>, <code>graphics</code>, <code>webscene</code>, <code>build</code>, <code>compile</code>, <code>optimize</code>, <code>quality</code> and <code>all</code>. Native compilation needs system tools too.</p>
+<p><strong>Check for updates</strong> compares the installed release with PyPI and offers a matching Designer and runtime upgrade when both are available. Startup checking is optional in <strong>Preferences</strong>. Review updates before installation. A pip upgrade changes the selected Python installation. A source checkout must be updated separately. <strong>System diagnostics</strong> lets you copy or save a report locally for review before sharing.</p>
+<h2 id="start-the-designer">Start the Designer</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Installed command</th>
+<th>Python command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desktop</td>
+<td><code>GluonixDesigner</code></td>
+<td><code>python -m GluonixDesigner</code></td>
+</tr>
+<tr>
+<td>Browser</td>
+<td><code>GluonixDesigner --web</code></td>
+<td><code>python -m GluonixDesigner --web</code></td>
+</tr>
+<tr>
+<td>Open a project</td>
+<td><code>GluonixDesigner MyProject/Main.py</code></td>
+<td><code>python -m GluonixDesigner MyProject/Main.py</code></td>
+</tr>
+<tr>
+<td>Run a project</td>
+<td><code>Gluonix MyProject/Main.py</code></td>
+<td><code>python MyProject/Main.py</code> for newly saved projects</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Designer pip package depends on the matching <strong>Gluonix</strong> package. Gluonix supplies the shared UI and runtime. The GitHub checkout keeps one editable copy of these sources for contributors. For a runtime-only installation, use <code>python -m pip install Gluonix==10.1.0</code> once published. Use the capital G in <code>from Gluonix import Run, UI, Lib</code>. For web applications, add <strong>--base WB</strong> to the Gluonix command. Review a project's Python before running it.</p>
+<p>The source tree also supports <strong>python Designer.py</strong> and <strong>python Designer.py --base WB</strong> after installing the dependencies. From any other folder, pass the path to the file, for example <code>python "D:/Tools/Gluonix/Designer.py"</code>. The native workspace needs at least 920 x 580 pixels.</p>
+<p>Use <code>python Designer.py Program/Fieldwork/Main.py</code> to edit an example. Use <code>python Designer.py --service Program/Fieldwork/Main.py</code> to run it without opening the editor. Put <code>--service</code> first. Add <code>--base WB</code> to run in a browser. Designer uses the same command for previews.</p>
+<h2 id="open-a-browser-session">Open a browser session</h2>
+<p>On Windows Server Core without a taskbar, Native skips taskbar integration. Use Web Designer if the host has no interactive desktop.</p>
+<p>WB starts a local server. Use the full address printed in the terminal if no tab appears. It includes a path specific to this run. Keep the terminal open. Press Ctrl+C there when you finish.</p>
+<pre><code class="language-text">python -m GluonixDesigner --web --port 17800 --no-browser
+</code></pre>
+<h2 id="choose-a-project-folder">Choose a project folder</h2>
+<p>An installed copy keeps projects under <strong>Gluonix/Projects</strong> in your user folder. Running from source uses <strong>Projects</strong> alongside Designer.py. Set the GLUONIX_HOME environment variable to choose a different folder for both Projects and Temp. Use <strong>--projects</strong> to change only the project folder.</p>
+<pre><code class="language-text">python -m GluonixDesigner --projects &quot;My apps&quot;
+python -m GluonixDesigner &quot;My apps/Daily goal/Main.py&quot;
+</code></pre>
+<p>The first command changes the folder used by Open, Save as and Export. The second opens a project. Keep image assets alongside your projects. <a href="../html/projects.html">Understand project files</a>.</p></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../index.html">←  Gluonix Designer</a></div><div><a href="../html/agent.html">Agent access with MCP  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#run-from-github">Run from GitHub</a><a href="#install-with-pip">Install with pip</a><a href="#choose-optional-tools">Choose optional tools</a><a href="#start-the-designer">Start the Designer</a><a href="#open-a-browser-session">Open a browser session</a><a href="#choose-a-project-folder">Choose a project folder</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

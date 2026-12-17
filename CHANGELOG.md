@@ -1,0 +1,116 @@
+# Gluonix release notes
+
+The entries below describe the source distributed with each version.
+
+## 10.1.0
+
+- Fixed old directory text appearing after command output when a split Windows command prompt is restored.
+- Fixed a native startup crash on Windows Server Core systems without the Windows taskbar.
+- F5 starts debugging in Web Designer before the first click. The GitHub and PyPI quick starts now show how to select a preview in Settings and use Play and Stop.
+- Click a line number to toggle a breakpoint, then start debugging with F5 or the Debug panel. Continue, step and run to the cursor directly in the panel. Ordinary previews offer Attach debugger. Web Designer places inline values after the paused statement.
+- Use the sun or moon to switch themes. In Settings → Run & Debug, choose Native or Web app for Play. Pause and resume the same preview from the top right. The Stop square appears while the preview is open.
+- Choose Settings beside Help to browse ten sections for Designer preferences, project settings and development tools. Preview light and dark themes, select a default shell and search keyboard shortcuts. Designer asks before discarding pending form edits when switching sections.
+- Designer uses the command palette for commands. Choose layouts, preview sizes, application colors and templates visually. Tabs group terminal shells, debug controls and widget actions. Edit preferences, search options, breakpoints and run configurations in forms. Review changes with separate confirmation buttons.
+- Designer.py is the only Python file at the source root. Use python Designer.py --service MyProject/Main.py to run a project directly. Pip installs the shared UI and runtime through the matching Gluonix dependency. Export and folder builds can embed the runtime or use the installed package. Both options support from Gluonix import UI.
+- Build, Export, Application settings and Tools & Dependencies have dedicated forms with runtime choices, switches and review controls. Choose packaging, compilation, environment and output settings before confirming a build.
+- The source tree now keeps the Python launcher in App/Launcher and the PyPI description in Docs/PyPI.md. Start a source checkout with python Designer.py. Installed Designer and agent commands remain the same.
+- The optional Designer agent now supports MCP Python SDK 1.23 through 1.x and 2.x and reports permission and validation errors to the client. The install guide explains how to run from source with regular Python and which terminal packages pip installs.
+- Open Studio → Agent access to let a local MCP client inspect, navigate, design and edit the current project. Choose a permission level, review edits with Undo and disconnect in the status bar. Saving requires separate access. See Agent access with MCP in Help.
+- Native session cleanup now clears its own in-memory data and leaves unrelated files alone. Explorer checks the selected paths again before deleting. Improved terminal launch validation and browser event checks.
+- Gluonix uses its own generated browser certificates and cookie names. Browser network changes require explicit permission on every write. Session storage and uploads validate paths and preserve the existing project and session formats.
+- When deleting a widget or container, you can keep edited Python or remove the listed code with the controls. One Undo restores both.
+- Delete cleans up unused generated handlers and untouched template files when their last use is removed. Shared code stays in the project.
+- Right-click menus now show a consistent border on all four sides, including highlighted rows and submenus.
+- A hammer icon identifies Build beside Help in the Designer toolbar.
+- Choose Widget code to find the selected widget’s handler or references. Choose Show widget on a path or inside a handler to select the control in Design.
+- Enter now runs an exact Studio command match ahead of partial matches.
+- The code picker quotes Scene color values correctly when optional 3D packages are unavailable.
+- Code opens the current screen’s Python file. Design shows screen tabs, Code shows file tabs and Split shows both side by side. New widget handlers go in the widget’s screen file.
+- Designer shows command errors in Output. Choose Details to read the full message.
+- Open and split terminals before saving. Each project tab keeps its own shells through Save and Save As.
+- Fixed Windows combined builds that failed when multiple Python packages exported the same initialization symbol.
+- Windows builds run at lower priority so project analysis and indexing can keep working during a large link.
+- Python language intelligence starts automatically when Code opens in Native and Web Designer. Studio remembers the on/off setting, and built-in suggestions remain available if the server cannot start.
+- Fixed a dialog caption error that blocked Git commits and could affect profile edits.
+- Designer supports an optional persistent Python language server, reviewed script imports and parameter reordering, inline folding, named preview profiles and a test explorer with individual debugging and parallel pytest runs.
+- Preview debugging includes function stops, exception filters, run to cursor, thread snapshots and changed values. The conflict editor compares three versions and supports decisions by section.
+- Designer runs large Python indexing batches across reusable worker processes. Performance shows queue times, process samples and UI timer delays. Recovery can replay unsaved edits and restore editor and layout state.
+- Designer reuses local symbol summaries across restarts and processes larger indexing batches separately. A search result budget stops overly broad searches before replacement.
+- Pin files, switch to recent tabs, edit around folded blocks and jump from a live code map. Choose editor colors, shortcuts, optional automatic saving and Ruff formatting. Run an optional Pyright check from Studio.
+- Open dockable panels for problems, definitions, dependencies, tests, tasks, layout and build timings. Debug with conditions, hit counts, logpoints, step out, stack navigation and simple value edits. Monitor a preview to inspect state, widgets, events, CPU and Python memory.
+- Follow builds, PyCeler, indexing and long searches in Background tasks. Check completed files, files left, cache use and elapsed time. Hide an export and keep working.
+- Click search markers on the scrollbar, choose among similar Python names, split a detached editor and use the same undo history in each view.
+- Review symbol renames and quick fixes, jump to Python definitions and references, and edit several occurrences together.
+- Find individual matches in the Search tab, review replacements across files and undo the batch. Get Python suggestions after three characters and members on a dot in the main or detached editor.
+- Build trusted applications from Designer with source, Python bytecode, selective Cython libraries or PyCeler optimization. Package on the target host using PyInstaller or cx_Freeze.
+- Choose an application icon, title, default backend and native window behavior. Bind controls to window, screen, theme and widget actions in Events.
+- Use Tools & Dependencies to review optional 3D and build packages, check PyPI for matching releases and generate a local diagnostics report. Ordinary controls and terminal support remain part of the default installation.
+- See unresolved modules underlined in the editor and review them in Problems or Resolve imports. Conditional imports use a separate warning color.
+- Resizing Designer panels now keeps the workspace in place, including unsaved Properties edits and the code editor selection.
+- Moving or resizing a selection keeps overlapping widgets in their original layers and avoids recreating the canvas on release.
+- Explore branch history in the Git panel, compare revisions, review staged changes and resolve text conflicts. Search Studio for Git commands or run them in a project terminal.
+- Generated Python screen declarations use stable property order so small layout edits produce smaller diffs.
+- Direct Python windows can follow desktop and browser themes. Terminal bindings preserve typing and selection, the editor handles Unicode and line moves more reliably, and tables support clearer selections and compact text display.
+- Fixed dark editor contrast, divider previews, keyboard focus and browser window cleanup. Locked file explorers check resolved paths for file operations.
+- Follow the illustrated terminal, account setup, local history and Git workflows in Help.
+- Preserve terminal output during splits, keep separate full-screen application buffers and release open shells on shutdown.
+- Review saved files, branches and commits in Source Control, compare earlier designs, and manage remote Git operations with sign-in guidance. Save named checkpoints with optional referenced assets even without Git.
+- Run independent project shells in the bottom panel, split or rename sessions, and use UI.Terminal in trusted TK and WB applications.
+- Use the Windows system graphics driver through GDI before falling back to optional Mesa software rendering.
+- Find separate pip instructions for Designer and the runtime, follow the Python examples and open Fieldwork from the templates.
+- Check OpenGL and choose Automatic, Hardware or Software in Graphics manager. Download optional Mesa packs for Windows x64 and Linux x86-64 and include either or both when exporting.
+- Native Scene apps can prepare their bundled graphics offline, offer a verified download or continue without 3D.
+- Export an app with its own Runtime or install the matching Gluonix runtime separately. Start Designer with GluonixDesigner and use the capitalized Gluonix import for Run, UI and Lib.
+- Launch a project from another working directory. Linked files retain their paths under Assets, and direct UI scripts look for images and icons beside the entry script.
+- Launch new exports with Main.py. The shared engine and widgets now live together in Runtime/Lib and Runtime/UI. Native and Web App use the same exported folder.
+- Closing an on-screen keyboard by clicking another field now lets you type in that field immediately. Native popups return keyboard focus to their owner before closing.
+- Entry, Text and Code respect the most recent focus change and selection. Click the padding of Text or Code to start editing.
+- Follow the new nested frame example in Help to compare direct inheritance, scaling, local overrides and resets.
+- Set responsive rules and shared theme bindings for a selection. Choose Child layout on a container to let direct children or all descendants inherit or scale. Existing rules take priority and can be cleared for one level or a whole branch.
+- Scroll through Properties, Events, Explorer, Widgets and Templates with the wheel or scrollbar. Tab and Shift+Tab move through properties and reveal the focused row.
+- Choose Split beside Events to give Explorer and Properties separate full-height columns. Resize each using its left edge and choose Stack to return to the original layout.
+- Updated the workspace guides and screenshots for page management, selection handles, project locations and the searchable Explorer.
+- Move controls and containers with the selection grip. Drag a corner to resize with a live outline. Ctrl-drag selects siblings for a shared move. Toolbox drags show the item and workspace dividers preview their final positions. Scroll over Properties fields to change pages.
+- Search pages, files and widgets in Explorer, collapse branches, and switch between Design, Code and Split. Close screen and Python tabs without removing their contents. Right-click a screen to manage or delete it.
+- Right-click widgets and containers for editing commands and templates. Copy groups between screens. Select rows in project and file lists with one click, then double-click or choose Open. Close inactive projects without switching to them.
+- Gluonix now uses major, minor and patch versions, starting at 10.1.0. Existing project files remain compatible.
+
+## 10.1
+
+- Gluonix Designer, its shared UI and runtime, and the bundled examples and built-in templates now use the MIT License. Project exports include the MIT notice for the bundled Gluonix code.
+- Designer windows and browser tabs show Gluonix Designer - Project Name. The title follows the active project and keeps the new name through undo and redo after Save As.
+- The Designer uses the original Gluonix icon in the header, native windows, Windows taskbar and browser tabs. Detached workspaces inherit the icon.
+- Designer source modules now live directly in App with the A_ filename prefix.
+- Add panels with editable Python classes to existing screens. The toolbox includes 50 templates in three layouts, search, favorites, linked and independent copies, design and code editing, version review, and local .gxt exchange.
+- The manual now includes a template walkthrough, built-in catalog and class guide. Designer shows template properties, events and code suggestions in native and browser projects.
+- Gluonix Designer ships as a GitHub source ZIP and an installable source archive for the existing GluonixDesigner package on PyPI.
+- Browser code editors now undo picker insertions and redo edits with keyboard shortcuts. The main editor groups typing by pauses, and linked views stay in sync.
+- Alt+F4 now closes the native window when the 3D Scene has focus.
+- Insert code now defaults to the same widget shown in Properties when several controls are selected.
+- Fixed a native selection issue that could leave an outline on the canvas or miss controls during fast drags.
+- Arrange independent design and code views, float editors and tool panels, save layouts and check several device sizes. Use View or Studio to open groups. The SDK includes Workspace, Document_Tabs and Dock_Manager.
+- Drag a selection box, select siblings in Explorer and align edges or centers, match sizes and distribute spacing. Ctrl+wheel zooms around the canvas pointer or changes the editor font. Review layout warnings and reuse linked widget styles.
+- The development tools include static local variable rename and signature hints, project files, a line-based shell, interpreter and package choices, local Git review, integrated Help and optional live property changes in a running preview.
+- Install the full Designer from the source ZIP, a Python wheel or a checkout with pip. Run gluonix for desktop, gluonix --web for browser and gluonix-run for projects. Newly saved projects can find an installed runtime outside the checkout. The source ZIP includes Help, assets, tests and pip metadata. Batch and shell launchers are excluded from distribution.
+- New projects follow the native app color setting or the individual browser's preferred color scheme. Choose Use Auto under Application themes to enable it on an existing project. Switch between Light, Dark and Auto while the app runs, adapt standard colors or use bound colors only. See Automatic light and dark themes in Help.
+- Tree now accepts both RemoveAll() and Remove_All(). Clearing resets row and hover state immediately, including pending tooltips, and repeated clears keep the previous undo step. Enable Node Tooltip in Designer for automatic names and descriptions or supply Tooltip on individual rows. Search Help for Tree rows and tooltips.
+- Add Number, Combo_Box, Masked_Entry, Tags, Property_Grid, Font_Picker, Toolbar, Status_Bar, Breadcrumb and LED. Use a fixed or floating Keyboard or Number_Pad to edit short fields, Text and Code at the current selection. Try the Touch_Desk template and search Help for On-screen keyboards or Forms and navigation.
+- Add color, date, time and combined date and time fields from the Pickers toolbox. Choose values in Properties or open a popup from Python at a field or screen position. The popup adjusts to available space. Welcome now offers an editable event invitation, a photo editor with PNG saving and a silent video player. Search Help for the new guides and UI references.
+- Import dedicated 7.x shape editors, local silent video players and simple Program startup modules as editable Python. Flowchart node menus keep their type filters. The migration guide explains how to supply missing media and what to review before running an import.
+- Build resizable split views, collapsible docks, tabbed pages, accordion sections and searchable command palettes with the same five controls in native and web apps. Find them in the Workspace group or use them directly from Python. Designer uses these controls for screen navigation, panel sizing and Studio search. The SDK includes a complete example and a reference for every control.
+- Open Studio with Ctrl+Shift+P or the Gluonix logo. Split design and Python, resize panels, browse a project, search files, navigate definitions and restore earlier saves. Add reusable frames, application palettes, responsive rules and device previews. Inspect problems, debug a preview, and use common lifecycle, timer and background work APIs on TK and WB. Help includes walkthroughs and keyboard shortcuts.
+- Choose Dark or Light in the top bar or Compare to change the whole Designer, including the code editor, dialogs and Output. Help opens in the selected theme. Your application's colors stay unchanged.
+- UI.Code highlights Python consistently on desktop and web. Switch between light and dark colors, indent selected lines with Tab or Shift+Tab and continue an indented block with Enter. Designer can check the syntax of every Python tab and jump to the first error without running the project.
+- Save an editable folder with Main.py, one Python file per screen, optional Scripts and project images. Open these files in Designer, compare projects and run on TK or WB. Import a 7.7 database project into a separate Python folder.
+- Open Find, Replace or Go to line from the magnifying glass, Ctrl+F, Ctrl+H or Ctrl+G. Move the single popup by its grip while keeping code and Output visible.
+- Open several projects in tabs, compare screens or Python side by side and filter to differences. Copy selected controls with their children, copy a complete screen, apply properties to matching controls or bring over a Python file. The target keeps its own undo history.
+- Persistent web sessions use private JSON files and can import active records from the previous session database. Source exports include Git settings.
+- Choose Open and Import 7.x folder to create an editable project from a 7.7 design or runtime. Keep the original size, use the current screen or enter a target size. Check Import_Notes.py for converted Python, renamed controls, missing images and features that need manual work.
+- Children can reuse names in different frames and screens. Duplicate a panel with its child names and event bindings intact. Follow Root paths, reuse handlers through Widget.Parent and type a dot for member suggestions. Try Program/Camera_Panels/Main.py on desktop or web.
+- Edit project Python files in tabs. Find or replace literal text with case and whole-word controls, jump to a line, resize the text and undo an entire replacement in one step. Additional files travel with the project and its exports.
+- In Code, press Ctrl+Space or choose a widget in Explorer to browse methods, bindings and options, preview a call and insert it at the cursor. Open or create event handlers and startup code directly in the editor.
+- Split Designer into focused modules, added Title_Snake_Case handler examples and names such as Button_1, and retained earlier 10.1 callback names.
+- Rebuilt Help as 52 linked offline pages with search, screenshots, keyboard navigation and a TK and WB class reference.
+- Fixed font measurement, desktop popup stacking and dismissal, menu label sizing and Escape handling. Added regression coverage for nested menus and selecting the last of 5,000 options.
+- Design screens and edit Python in one window. Preview and export desktop or browser applications from the same project.
+- Rename controls and screens with reference updates, recover drafts and import edited source exports as separate projects.

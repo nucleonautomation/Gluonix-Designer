@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Writing a template class · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html" aria-current="page">Designer</a><a href="../html/runtime.html">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">Designer <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>Get started</h3><a href="../index.html">Gluonix Designer</a><a href="../html/install.html">Install and launch</a><a href="../html/agent.html">Agent access with MCP</a><a href="../html/groups.html">Editor groups and floating tools</a><a href="../html/studio.html">Studio commands and workspace</a><a href="../html/templates.html">Try the Python examples</a><a href="../html/tour.html">Tour the workspace</a><a href="../html/counter.html">Make a counter</a><a href="../html/template-catalog.html">Built-in template catalog</a><h3>Python</h3><a href="../html/template-code.html" aria-current="page">Writing a template class</a><h3>Get started</h3><a href="../html/template-library.html">Reusable templates</a><h3>Build screens</h3><a href="../html/appearance.html">Automatic light and dark themes</a><a href="../html/components.html">Components and responsive layouts</a><a href="../html/containers.html">Panes, tabs and command search</a><a href="../html/layout.html">Place, resize and align</a><a href="../html/parent-child.html">Parents, children and duplicate panels</a><a href="../html/inputs.html">Forms and navigation</a><a href="../html/keyboard.html">On-screen keyboards</a><a href="../html/pickers.html">Color, date and time pickers</a><a href="../html/properties.html">Edit properties and images</a><a href="../html/tree.html">Tree rows and tooltips</a><a href="../html/screens.html">Screen navigation</a><a href="../html/events.html">Events and the code editor</a><a href="../html/python-files.html">Python tabs, Find and Replace</a><h3>Project files</h3><a href="../html/compare.html">Compare designs and copy between projects</a><a href="../html/projects.html">Save, reopen and recover</a><h3>Troubleshooting</h3><a href="../html/debug.html">Debug a running project</a><h3>Write Python</h3><a href="../html/development.html">Development tools</a><h3>Get started</h3><a href="../html/graphics.html">Native graphics and Mesa</a><h3>Project files</h3><a href="../html/trouble.html">Troubleshooting and shortcuts</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>Designer</span> / Python</div>
+<article><h1>Writing a template class</h1><p>A template class controls one frame. In the template editor choose <strong>Templates</strong> &gt; <strong>Manage</strong> &gt; <strong>Edit class</strong>. Keep the existing class name and its Template base. The runtime provides Template automatically.</p>
+<h2 id="a-button-that-reports-a-result">A button that reports a result</h2>
+<p>Use the starter design named My_Panel. Keep the child names Status and Action_1. Enter this class in Scripts/My_Panel.py.</p>
+<pre><code class="language-python"># Gluonix template class
+class My_Panel(Template):
+    Properties = {&quot;Message&quot;:&quot;Ready&quot;}
+    Events = [&quot;On_Submit&quot;]
+
+    def On_Create(self):
+        self._Count = 0
+        self.Listen(self.Action_1,self.Submit)
+
+    def Submit(self):
+        self._Count += 1
+        self.Status.Set(self.Message)
+        self.Emit(&quot;On_Submit&quot;,self._Count)
+</code></pre>
+<p>Properties must be a literal dictionary of strings, numbers or switches. Events must be a literal list of names beginning with On_. Give methods, properties and child controls distinct names. Use a leading underscore for private methods and fields. The picker and code suggestions read class declarations without running them.</p>
+<p>The runtime calls On_Create once per instance after constructing its children. Use self.Title for a child named Title, self.Root for the application and self._Frame for the frame itself. Listen connects a no-argument action to a control's On_Click by default. Supply another event as the third argument if needed. Emit sends the first value in Event.value and all arguments in Event.args. An optional On_Property(self, Key, Value) receives changes made through Config.</p>
+<h2 id="use-a-copy-in-an-application">Use a copy in an application</h2>
+<p>Insert My_Panel into Main. Open the main Python file and add the following code. Merge the body into On_Start if the project already has one.</p>
+<pre><code class="language-python">def On_Start(Root):
+    Panel = Root.Main.My_Panel
+    Panel.Config(Message=&quot;Submitted&quot;)
+    Panel.Bind(On_Submit=lambda Event: Panel.Title.Set(str(Event.value)))
+    Panel.Submit()
+</code></pre>
+<p>For this example add a Label named Title if your design does not have one. With a nested panel use its full parent path. For example, Root.Main.Body.My_Panel.Submit() addresses the instance under Body.</p>
+<p>Keep reusable logic and imports inside the class script. An inserted design brings its class and the handlers attached to its children. Application startup code belongs to the host project. Review any references by string after renaming children, including calls to getattr. <a href="../html/template-library.html">Open the template library guide</a>.</p></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/template-catalog.html">←  Built-in template catalog</a></div><div><a href="../html/template-library.html">Reusable templates  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#a-button-that-reports-a-result">A button that reports a result</a><a href="#use-a-copy-in-an-application">Use a copy in an application</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>State, themes, timers and tasks · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html">Designer</a><a href="../html/runtime.html" aria-current="page">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">Runtime <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>How it works</h3><a href="../html/runtime.html">One project, two backends</a><a href="../html/callbacks.html">Root, Widget and Event</a><a href="../html/services.html" aria-current="page">State, themes, timers and tasks</a><h3>Names and compatibility</h3><a href="../html/renaming.html">Renaming safely</a><a href="../html/migration.html">Import a 7.7 design or runtime</a><h3>Delivery</h3><a href="../html/export.html">Export and distribute</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>Runtime</span> / How it works</div>
+<article><h1>State, themes, timers and tasks</h1><p>Each application window or browser session owns its controls, timers and dictionaries. Use <code>Root.State</code> for data shared by the current application's screens. Use <code>Root.Screen_State[Root.Active]</code> for values belonging to the current screen.</p>
+<h2 id="react-to-lifecycle-events">React to lifecycle events</h2>
+<p>The runtime loads custom Python from Main.py, helper files, screens and component definitions. After it creates the widget tree and selects the first screen it calls <code>On_Start(Root)</code>, then <code>On_Show(Root)</code> and <code>On_Ready(Root)</code>. Screen changes call <code>On_Hide(Root)</code> before hiding and <code>On_Show(Root)</code> after showing the new screen.</p>
+<pre><code class="language-python">def On_Start(Root):
+    Root.State[&quot;Visits&quot;] = 0
+    Root.Shortcut(&quot;ctrl+k&quot;, Show_Status)
+
+def On_Show(Root):
+    Root.State[&quot;Visits&quot;] += 1
+
+def Show_Status(Root):
+    print(Root.Active, Root.State[&quot;Visits&quot;], Root.Inspect())
+
+def On_Resize(Root):
+    print(Root.Inspect()[&quot;Size&quot;])
+
+def On_Error(Root, Error):
+    print(&quot;Callback failed&quot;, Error)
+</code></pre>
+<p>Use <code>On_Close(Root)</code> for ordinary application shutdown. Stop, forced termination and a disconnected browser can interrupt cleanup. Persist important work as it changes. Callback errors appear in Output. Startup errors can prevent a window from finishing initialization.</p>
+<h2 id="move-slow-work-off-the-ui-thread">Move slow work off the UI thread</h2>
+<pre><code class="language-python">def On_Ready(Root):
+    Root.Task(Calculate, lambda Answer: Finished(Root, Answer))
+    Root.Timer(1000, lambda: print(&quot;One second elapsed&quot;))
+
+def Calculate():
+    return sum(range(10000))
+
+def Finished(Root, Answer):
+    Root.State[&quot;Answer&quot;] = Answer
+    print(Answer)
+</code></pre>
+<p><code>Task</code> runs the first function on a worker thread and sends the returned value to the second function on the UI thread. Keep widget operations in the completion callback. To post a callback from your own worker, use <code>Root.Dispatch_UI(lambda: print("Completed"))</code>. Each worker shares the application's process.</p>
+<p>Use <code>Cancel = Root.Timer(500, Tick, Repeat=True)</code> for a repeated callback that takes no arguments. Call <code>Cancel()</code> to stop it. A delay is specified in milliseconds. A busy interface can postpone a callback.</p>
+<h2 id="change-colors-at-runtime">Change colors at runtime</h2>
+<p>Call <code>Root.Set_Theme("Auto")</code> to follow the system or browser again. <code>Root.Inspect()["Theme_Mode"]</code> reports the selected mode and <code>Root.Inspect()["Theme"]</code> reports the active palette. See <a href="../html/appearance.html">automatic light and dark themes</a> for a three-button example and the On_Theme_Change handler.</p>
+<p>After <a href="../html/components.html">binding properties</a>, call <code>Root.Set_Theme("Dark")</code> to update controls in this session. Read the current primary color through <code>Root.Theme.Primary</code>. Keep the same token names in every palette. For custom artwork or dynamically created controls, reapply your colors in On_Theme_Change.</p></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/callbacks.html">←  Root, Widget and Event</a></div><div><a href="../html/renaming.html">Renaming safely  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#react-to-lifecycle-events">React to lifecycle events</a><a href="#move-slow-work-off-the-ui-thread">Move slow work off the UI thread</a><a href="#change-colors-at-runtime">Change colors at runtime</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

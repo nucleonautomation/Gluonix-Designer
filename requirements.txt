@@ -1,9 +1,11 @@
-# Requirements file
-
-pillow>=6.0.0
-
-# tkinter is part of the standard library, no need to include it here
-# tkinter>=8.6
-
-# sqlite3 is also included in the standard library
-# sqlite3>=3.14.2
+Pillow>=10.1
+websockets>=15
+numpy>=1.26
+opencv-python>=4.9
+ruff>=0.10
+psutil>=5.9
+basedpyright>=1.40.2; platform_machine == "AMD64" or platform_machine == "x86_64" or platform_machine == "aarch64" or platform_machine == "arm64" or platform_machine == "ARM64"
+backports.zstd>=1.0; python_version < "3.14" and sys_platform == "linux"
+pyte>=0.8.2,<0.9
+pywinpty>=3.0; sys_platform == "win32"
+ptyprocess>=0.7; sys_platform != "win32"

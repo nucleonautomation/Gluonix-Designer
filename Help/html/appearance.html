@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automatic light and dark themes · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html" aria-current="page">Designer</a><a href="../html/runtime.html">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">Designer <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>Get started</h3><a href="../index.html">Gluonix Designer</a><a href="../html/install.html">Install and launch</a><a href="../html/agent.html">Agent access with MCP</a><a href="../html/groups.html">Editor groups and floating tools</a><a href="../html/studio.html">Studio commands and workspace</a><a href="../html/templates.html">Try the Python examples</a><a href="../html/tour.html">Tour the workspace</a><a href="../html/counter.html">Make a counter</a><a href="../html/template-catalog.html">Built-in template catalog</a><h3>Python</h3><a href="../html/template-code.html">Writing a template class</a><h3>Get started</h3><a href="../html/template-library.html">Reusable templates</a><h3>Build screens</h3><a href="../html/appearance.html" aria-current="page">Automatic light and dark themes</a><a href="../html/components.html">Components and responsive layouts</a><a href="../html/containers.html">Panes, tabs and command search</a><a href="../html/layout.html">Place, resize and align</a><a href="../html/parent-child.html">Parents, children and duplicate panels</a><a href="../html/inputs.html">Forms and navigation</a><a href="../html/keyboard.html">On-screen keyboards</a><a href="../html/pickers.html">Color, date and time pickers</a><a href="../html/properties.html">Edit properties and images</a><a href="../html/tree.html">Tree rows and tooltips</a><a href="../html/screens.html">Screen navigation</a><a href="../html/events.html">Events and the code editor</a><a href="../html/python-files.html">Python tabs, Find and Replace</a><h3>Project files</h3><a href="../html/compare.html">Compare designs and copy between projects</a><a href="../html/projects.html">Save, reopen and recover</a><h3>Troubleshooting</h3><a href="../html/debug.html">Debug a running project</a><h3>Write Python</h3><a href="../html/development.html">Development tools</a><h3>Get started</h3><a href="../html/graphics.html">Native graphics and Mesa</a><h3>Project files</h3><a href="../html/trouble.html">Troubleshooting and shortcuts</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>Designer</span> / Build screens</div>
+<article><h1>Automatic light and dark themes</h1><p>New projects start in <strong>Auto</strong>. A native application follows the computer's application color setting. A web application follows each browser's preferred color scheme. Two people can open the same web application in different themes. The controls change in place, including screens currently hidden.</p>
+<p><img alt="Project notes following a dark browser preference" src="../assets/images/ProjectDark.png" /></p>
+<p><img alt="The same project and selection after changing to a light preference" src="../assets/images/ProjectLight.png" /></p>
+<h2 id="change-the-designer-theme">Change the Designer theme</h2>
+<p>Use <strong>Settings</strong> &gt; <strong>Appearance</strong> and choose <strong>Light</strong> or <strong>Dark</strong>. This changes the editor workspace. Choose <strong>Application themes</strong> to change the saved project.</p>
+<p><img alt="Appearance in Designer with the dark theme selected" src="../assets/images/Designer_Appearance.png" /></p>
+<h2 id="enable-auto-on-an-existing-project">Enable Auto on an existing project</h2>
+<ol>
+<li>Open <strong>Studio +</strong>, then <strong>Application themes</strong>.</li>
+<li>Choose <strong>Use Auto</strong>. Save the project.</li>
+<li>Run it as Native or Web app. Change the device's application colors or the browser's preferred color scheme. The running application updates without restarting.</li>
+<li>To ship a fixed choice, select <strong>Use Light</strong> or <strong>Use Dark</strong> and save again.</li>
+</ol>
+<p>Auto uses a light canvas in Designer so the design preview stays consistent across computers. To preview the dark palette in Designer, choose Use Dark and return to Use Auto before saving. The workspace theme switch affects Designer independently.</p>
+<p>Older projects keep their saved choice until you opt in. A project with no theme setting opens in Light. Projects imported from the older database format keep their original colors. Auto requires palettes named <strong>Light</strong> and <strong>Dark</strong>. A custom palette already named Auto remains a fixed palette. Rename that palette to make the automatic option available.</p>
+<p><img alt="Automatic, light and dark palette previews" src="../assets/images/Application_Themes.png" /></p>
+<h2 id="decide-which-colors-change">Decide which colors change</h2>
+<p>Open <strong>Application themes</strong> and select <strong>Bindings and defaults</strong>.</p>
+<p><strong>Adapt standard colors</strong> covers standard backgrounds, text, borders, editor styles and other built-in colors. It is enabled by default for new projects. Use <strong>Use bound colors only</strong> to keep the original literal colors and update just the properties you explicitly bind to theme values.</p>
+<p>Bindings take priority. Use <a href="../html/components.html">Application themes</a> to bind a screen's Background to Background, a label's Foreground to Foreground or a heading's Font_Size to Font_Title. For a custom palette, keep the same token names in both palettes. Review custom color pairs and artwork in both modes. A color matching a built-in default can be treated as a standard color.</p>
+<h2 id="offer-a-switch-inside-your-app">Offer a switch inside your app</h2>
+<p>Add three buttons named <strong>Light</strong>, <strong>Dark</strong> and <strong>Auto</strong> and connect their On_Click events to the same handler.</p>
+<pre><code class="language-python">def Change(Root, Widget, Event):
+    Root.Set_Theme(Widget.Name)
+</code></pre>
+<p>The choice applies to this running session. A fixed choice pauses automatic changes until the user selects Auto again. It does not rewrite the project. Read the chosen mode and displayed palette separately.</p>
+<pre><code class="language-python">Info = Root.Inspect()
+Mode = Info[&quot;Theme_Mode&quot;]
+Palette = Info[&quot;Theme&quot;]
+</code></pre>
+<h2 id="update-controls-created-by-your-code">Update controls created by your code</h2>
+<p>Use <strong>Root.Theme</strong> for controls your own Python creates. The optional On_Theme_Change handler runs after the displayed palette changes. Initialize custom styles in On_Ready too. This example assumes a Caption label on Main.</p>
+<pre><code class="language-python">def On_Ready(Root):
+    Root.Main.Caption.Config(Foreground=Root.Theme.Primary)
+
+def On_Theme_Change(Root):
+    Root.Main.Caption.Config(Foreground=Root.Theme.Primary)
+</code></pre>
+<h2 id="platform-support">Platform support</h2>
+<p>On Windows, Auto reads the user's app color preference. On macOS it checks the system appearance. On Linux it checks GTK_THEME or the GNOME interface color scheme. Native apps check for changes about every two seconds. Web apps use the browser preference, even when the server runs on another platform. If no supported preference is available, Auto uses Light.</p></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/template-library.html">←  Reusable templates</a></div><div><a href="../html/components.html">Components and responsive layouts  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#change-the-designer-theme">Change the Designer theme</a><a href="#enable-auto-on-an-existing-project">Enable Auto on an existing project</a><a href="#decide-which-colors-change">Decide which colors change</a><a href="#offer-a-switch-inside-your-app">Offer a switch inside your app</a><a href="#update-controls-created-by-your-code">Update controls created by your code</a><a href="#platform-support">Platform support</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

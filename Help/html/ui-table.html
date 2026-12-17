@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI.Table · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html">Designer</a><a href="../html/runtime.html">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html" aria-current="page">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">UI reference <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>Start here</h3><a href="../html/reference.html">Class and method index</a><h3>Windows and layout</h3><a href="../html/ui-gui.html">GUI</a><a href="../html/ui-popup.html">Popup</a><a href="../html/ui-frame.html">Frame</a><a href="../html/ui-splitter.html">Splitter</a><a href="../html/ui-dock.html">Dock</a><a href="../html/ui-workspace.html">Workspace</a><a href="../html/ui-document_tabs.html">Document_Tabs</a><a href="../html/ui-dock_manager.html">Dock_Manager</a><a href="../html/ui-tabs.html">Tabs</a><a href="../html/ui-accordion.html">Accordion</a><a href="../html/ui-command_palette.html">Command_Palette</a><a href="../html/ui-line.html">Line</a><a href="../html/ui-menu.html">Menu</a><h3>Text and actions</h3><a href="../html/ui-label.html">Label</a><a href="../html/ui-button.html">Button</a><a href="../html/ui-entry.html">Entry</a><a href="../html/ui-text.html">Text</a><a href="../html/ui-code.html">Code</a><a href="../html/ui-compound.html">Compound</a><h3>Pickers</h3><a href="../html/ui-color_picker.html">Color_Picker</a><a href="../html/ui-date_picker.html">Date_Picker</a><a href="../html/ui-time_picker.html">Time_Picker</a><a href="../html/ui-date_time_picker.html">Date_Time_Picker</a><h3>Fields and keyboards</h3><a href="../html/ui-number.html">Number</a><a href="../html/ui-combo_box.html">Combo_Box</a><a href="../html/ui-masked_entry.html">Masked_Entry</a><a href="../html/ui-tags.html">Tags</a><a href="../html/ui-font_picker.html">Font_Picker</a><a href="../html/ui-property_grid.html">Property_Grid</a><a href="../html/ui-toolbar.html">Toolbar</a><a href="../html/ui-status_bar.html">Status_Bar</a><a href="../html/ui-breadcrumb.html">Breadcrumb</a><a href="../html/ui-led.html">LED</a><a href="../html/ui-keyboard.html">Keyboard</a><a href="../html/ui-number_pad.html">Number_Pad</a><h3>Choices and values</h3><a href="../html/ui-check.html">Check</a><a href="../html/ui-switch.html">Switch</a><a href="../html/ui-radio.html">Radio</a><a href="../html/ui-variable.html">Variable</a><a href="../html/ui-select.html">Select</a><a href="../html/ui-list.html">List</a><a href="../html/ui-scale.html">Scale</a><a href="../html/ui-knob.html">Knob</a><a href="../html/ui-bar.html">Bar</a><a href="../html/ui-circular.html">Circular</a><h3>Data and diagrams</h3><a href="../html/ui-tree.html">Tree</a><a href="../html/ui-table.html" aria-current="page">Table</a><a href="../html/ui-terminal.html">Terminal</a><a href="../html/ui-log.html">Log</a><a href="../html/ui-chart.html">Chart</a><a href="../html/ui-flowchart.html">Flowchart</a><h3>Media and utilities</h3><a href="../html/ui-image.html">Image</a><a href="../html/ui-dynamic.html">Dynamic</a><a href="../html/ui-editor.html">Editor</a><a href="../html/ui-scene.html">Scene</a><a href="../html/ui-explorer.html">Explorer</a><a href="../html/ui-network.html">Network</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>UI reference</span> / Data and diagrams</div>
+<article><h1>UI.Table</h1><p class="lead">Edit data in rows and columns.</p><p>Use zero-based row and column indexes. Clear_Selection clears all ranges and resets the anchor. Cell_Text_Mode can show Indicator marks or an Ellipsis for long text without changing the copied value. Set takes the value first. Get reads the specified cell. Wrap a large batch of changes in Begin_Update and End_Update, using finally for the latter.</p>
+<h2 id="constructor">Constructor</h2><span class="badge">Toolbox and Python</span>
+<pre><code>UI.Table(Main, *Args, **Keywords)</code></pre>
+<h2 id="example">Working example</h2>
+<pre><code class="language-python">import UI
+
+Root = UI.GUI(Base=&quot;TK&quot;, Title=&quot;Gluonix&quot;, Width=600, Height=380,
+              IP=&quot;127.0.0.1&quot;, Port=0, HTTPS=False)
+
+def _Build():
+    Grid = UI.Table(Root, Left=20, Top=20, Width=500, Height=250, Rows=4, Columns=3).Create()
+    Grid.Set(&#x27;Water&#x27;, Row=0, Column=0)
+    Grid.Set(&#x27;8&#x27;, Row=0, Column=1)
+    print(Grid.Get(Row=0, Column=0))
+
+Root.Page(_Build)
+Root.Start()</code></pre>
+<p>Change Base to WB for a browser session. <a href="../html/direct.html">Python setup</a></p>
+<div class="filters"><input id="member" type="search" aria-label="Filter methods and options" placeholder="Filter methods and options">
+<button data-mode="TK" aria-pressed="true">TK</button><button data-mode="WB" aria-pressed="false">WB</button></div>
+<small id="count" role="status"></small>
+<h2 id="methods">Methods</h2>
+<section class="member" id="methods-Animate" data-for="TK WB">
+<a class="hash" aria-label="Link to Animate" href="#methods-Animate">#</a>
+<div data-for="TK WB"><code><b>Animate</b>(Widget=None, Hide=False, Thread=True)</code><small>From Table · TK WB</small></div>
+</section>
+<section class="member" id="methods-Animate_Cancel" data-for="TK WB">
+<a class="hash" aria-label="Link to Animate_Cancel" href="#methods-Animate_Cancel">#</a>
+<div data-for="TK WB"><code><b>Animate_Cancel</b>()</code><small>From Table · TK WB</small></div>
+<p>Stop the pending animation timer if one exists.</p>
+</section>
+<section class="member" id="methods-Auto_Fit" data-for="TK WB">
+<a class="hash" aria-label="Link to Auto_Fit" href="#methods-Auto_Fit">#</a>
+<div data-for="TK WB"><code><b>Auto_Fit</b>(Column=None, Row=None, Maximum=800)</code><small>From _Table_Edit_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Begin_Update" data-for="TK WB">
+<a class="hash" aria-label="Link to Begin_Update" href="#methods-Begin_Update">#</a>
+<div data-for="TK WB"><code><b>Begin_Update</b>()</code><small>From _Table_State_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Bind" data-for="TK WB">
+<a class="hash" aria-label="Link to Bind" href="#methods-Bind">#</a>
+<div data-for="TK WB"><code><b>Bind</b>(**Input)</code><small>From Table · TK WB</small></div>
+<p>Associate event keywords with Python callbacks.</p>
+</section>
+<section class="member" id="methods-Body" data-for="TK WB">
+<a class="hash" aria-label="Link to Body" href="#methods-Body">#</a>
+<div data-for="TK WB"><code><b>Body</b>()</code><small>From Base_Widget · TK WB</small></div>
+<p>Access the inner area used for child controls.</p>
+</section>
+<section class="member" id="methods-Box" data-for="TK WB">
+<a class="hash" aria-label="Link to Box" href="#methods-Box">#</a>
+<div data-for="TK WB"><code><b>Box</b>()</code><small>From Base_Widget · TK WB</small></div>
+</section>
+<section class="member" id="methods-Cancel_Load" data-for="TK WB">
+<a class="hash" aria-label="Link to Cancel_Load" href="#methods-Cancel_Load">#</a>
+<div data-for="TK WB"><code><b>Cancel_Load</b>()</code><small>From _Table_Load_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Cell_Appearance" data-for="TK WB">
+<a class="hash" aria-label="Link to Cell_Appearance" href="#methods-Cell_Appearance">#</a>
+<div data-for="TK WB"><code><b>Cell_Appearance</b>(Row=0, Column=0)</code><small>From _Table_Edit_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Center" data-for="TK WB">
+<a class="hash" aria-label="Link to Center" href="#methods-Center">#</a>
+<div data-for="TK WB"><code><b>Center</b>(Left=None, Top=None)</code><small>From Base_Widget · TK WB</small></div>
+</section>
+<section class="member" id="methods-Clear" data-for="TK WB">
+<a class="hash" aria-label="Link to Clear" href="#methods-Clear">#</a>
+<div data-for="TK WB"><code><b>Clear</b>(Reset_Headings=False)</code><small>From _Table_Edit_Mixin · TK WB</small></div>
+<p>Remove the contents of this control.</p>
+</section>
+<section class="member" id="methods-Clear_Selection" data-for="TK WB">
+<a class="hash" aria-label="Link to Clear_Selection" href="#methods-Clear_Selection">#</a>
+<div data-for="TK WB"><code><b>Clear_Selection</b>()</code><small>From _Table_Edit_Mixin · TK WB</small></div>
+<p>Clear all selected ranges and the Shift selection anchor without changing cells.</p>
+</section>
+<section class="member" id="methods-Colors" data-for="TK WB">
+<a class="hash" aria-label="Link to Colors" href="#methods-Colors">#</a>
+<div data-for="TK WB"><code><b>Colors</b>(Background=None, Foreground=None, Border_Color=None)</code><small>From Base_Widget · TK WB</small></div>
+</section>
+<section class="member" id="methods-Config" data-for="TK WB">
+<a class="hash" aria-label="Link to Config" href="#methods-Config">#</a>
+<div data-for="TK WB"><code><b>Config</b>(**Input)</code><small>From Table · TK WB</small></div>
+<p>Update supported properties by keyword.</p>
+</section>
+<section class="member" id="methods-Config_Cell" data-for="TK WB">
+<a class="hash" aria-label="Link to Config_Cell" href="#methods-Config_Cell">#</a>
+<div data-for="TK WB"><code><b>Config_Cell</b>(Row=0, Column=0, Background=None, Foreground=None, Font_Size=None, Font_Weight=None, Font_Family=None, Disable=None, **Appearance)</code><small>From _Table_Edit_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Config_Column" data-for="TK WB">
+<a class="hash" aria-label="Link to Config_Column" href="#methods-Config_Column">#</a>
+<div data-for="TK WB"><code><b>Config_Column</b>(Column=0, Width=None, **Appearance)</code><small>From _Table_Edit_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Config_Get" data-for="TK WB">
+<a class="hash" aria-label="Link to Config_Get" href="#methods-Config_Get">#</a>
+<div data-for="TK WB"><code><b>Config_Get</b>(*Input)</code><small>From Table · TK WB</small></div>
+<p>Return a dictionary of requested settings. With no keys, return all settings.</p>
+</section>
+<section class="member" id="methods-Config_Heading" data-for="TK WB">
+<a class="hash" aria-label="Link to Config_Heading" href="#methods-Config_Heading">#</a>
+<div data-for="TK WB"><code><b>Config_Heading</b>(Row=0, Column=0, Background=None, Foreground=None, Font_Size=None, Font_Weight=None, Font_Family=None, Axis=None)</code><small>From _Table_Edit_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Config_Range" data-for="TK WB">
+<a class="hash" aria-label="Link to Config_Range" href="#methods-Config_Range">#</a>
+<div data-for="TK WB"><code><b>Config_Range</b>(Row=0, Column=0, End_Row=None, End_Column=None, **Appearance)</code><small>From _Table_Edit_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Config_Row" data-for="TK WB">
+<a class="hash" aria-label="Link to Config_Row" href="#methods-Config_Row">#</a>
+<div data-for="TK WB"><code><b>Config_Row</b>(Row=0, Height=None, **Appearance)</code><small>From _Table_Edit_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Copy" data-for="TK WB">
+<a class="hash" aria-label="Link to Copy" href="#methods-Copy">#</a>
+<div data-for="TK WB"><code><b>Copy</b>()</code><small>From Table · TK WB</small></div>
+<p>Copy the selected data or control using the arguments shown.</p>
+</section>
+<section class="member" id="methods-Copy_Selected" data-for="TK WB">
+<a class="hash" aria-label="Link to Copy_Selected" href="#methods-Copy_Selected">#</a>
+<div data-for="TK WB"><code><b>Copy_Selected</b>()</code><small>From _Table_Clipboard_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Create" data-for="TK WB">
+<a class="hash" aria-label="Link to Create" href="#methods-Create">#</a>
+<div data-for="TK WB"><code><b>Create</b>()</code><small>From Table · TK WB</small></div>
+<p>Build the control using its current configuration.</p>
+</section>
+<section class="member" id="methods-Cut" data-for="TK WB">
+<a class="hash" aria-label="Link to Cut" href="#methods-Cut">#</a>
+<div data-for="TK WB"><code><b>Cut</b>()</code><small>From _Table_Clipboard_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Delete" data-for="TK WB">
+<a class="hash" aria-label="Link to Delete" href="#methods-Delete">#</a>
+<div data-for="TK WB"><code><b>Delete</b>()</code><small>From Table · TK WB</small></div>
+<p>Release the control and detach it from the interface.</p>
+</section>
+<section class="member" id="methods-Delete_Columns" data-for="TK WB">
+<a class="hash" aria-label="Link to Delete_Columns" href="#methods-Delete_Columns">#</a>
+<div data-for="TK WB"><code><b>Delete_Columns</b>(Column=0, Count=1)</code><small>From _Table_Structure_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Delete_Rows" data-for="TK WB">
+<a class="hash" aria-label="Link to Delete_Rows" href="#methods-Delete_Rows">#</a>
+<div data-for="TK WB"><code><b>Delete_Rows</b>(Row=0, Count=1)</code><small>From _Table_Structure_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Delete_Selected" data-for="TK WB">
+<a class="hash" aria-label="Link to Delete_Selected" href="#methods-Delete_Selected">#</a>
+<div data-for="TK WB"><code><b>Delete_Selected</b>()</code><small>From _Table_Clipboard_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Disable" data-for="TK WB">
+<a class="hash" aria-label="Link to Disable" href="#methods-Disable">#</a>
+<div data-for="TK WB"><code><b>Disable</b>()</code><small>From Table · TK WB</small></div>
+</section>
+<section class="member" id="methods-Disable_Cell" data-for="TK WB">
+<a class="hash" aria-label="Link to Disable_Cell" href="#methods-Disable_Cell">#</a>
+<div data-for="TK WB"><code><b>Disable_Cell</b>(Row=0, Column=0)</code><small>From _Table_Edit_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Enable" data-for="TK WB">
+<a class="hash" aria-label="Link to Enable" href="#methods-Enable">#</a>
+<div data-for="TK WB"><code><b>Enable</b>()</code><small>From Table · TK WB</small></div>
+</section>
+<section class="member" id="methods-Enable_Cell" data-for="TK WB">
+<a class="hash" aria-label="Link to Enable_Cell" href="#methods-Enable_Cell">#</a>
+<div data-for="TK WB"><code><b>Enable_Cell</b>(Row=0, Column=0)</code><small>From _Table_Edit_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-End_Update" data-for="TK WB">
+<a class="hash" aria-label="Link to End_Update" href="#methods-End_Update">#</a>
+<div data-for="TK WB"><code><b>End_Update</b>()</code><small>From _Table_State_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Enlarge" data-for="TK WB">
+<a class="hash" aria-label="Link to Enlarge" href="#methods-Enlarge">#</a>
+<div data-for="TK WB"><code><b>Enlarge</b>(Value=None)</code><small>From Base_Widget · TK WB</small></div>
+</section>
+<section class="member" id="methods-Export" data-for="TK WB">
+<a class="hash" aria-label="Link to Export" href="#methods-Export">#</a>
+<div data-for="TK WB"><code><b>Export</b>()</code><small>From _Table_Edit_Mixin · TK WB</small></div>
+<p>Extract data from the control for reuse or storage.</p>
+</section>
+<section class="member" id="methods-Focus" data-for="TK WB">
+<a class="hash" aria-label="Link to Focus" href="#methods-Focus">#</a>
+<div data-for="TK WB"><code><b>Focus</b>()</code><small>From Table · TK WB</small></div>
+<p>Request keyboard focus.</p>
+</section>
+<section class="member" id="methods-Font" data-for="TK WB">
+<a class="hash" aria-label="Link to Font" href="#methods-Font">#</a>
+<div data-for="TK WB"><code><b>Font</b>(Size=None, Weight=None, Family=None, Align=None)</code><small>From Table · TK WB</small></div>
+</section>
+<section class="member" id="methods-Get" data-for="TK WB">
+<a class="hash" aria-label="Link to Get" href="#methods-Get">#</a>
+<div data-for="TK WB"><code><b>Get</b>(Row=0, Column=0)</code><small>From _Table_Edit_Mixin · TK WB</small></div>
+<p>Read the cell at a zero-based row and column.</p>
+</section>
+<section class="member" id="methods-Get_Heading" data-for="TK WB">
+<a class="hash" aria-label="Link to Get_Heading" href="#methods-Get_Heading">#</a>
+<div data-for="TK WB"><code><b>Get_Heading</b>(Row=0, Column=0, Axis=None)</code><small>From _Table_Edit_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Hide" data-for="TK WB">
+<a class="hash" aria-label="Link to Hide" href="#methods-Hide">#</a>
+<div data-for="TK WB"><code><b>Hide</b>()</code><small>From Table · TK WB</small></div>
+<p>Conceal the control while keeping its state.</p>
+</section>
+<section class="member" id="methods-Import" data-for="TK WB">
+<a class="hash" aria-label="Link to Import" href="#methods-Import">#</a>
+<div data-for="TK WB"><code><b>Import</b>(Data)</code><small>From _Table_Edit_Mixin · TK WB</small></div>
+<p>Load previously saved data into the control.</p>
+</section>
+<section class="member" id="methods-Import_Async" data-for="TK WB">
+<a class="hash" aria-label="Link to Import_Async" href="#methods-Import_Async">#</a>
+<div data-for="TK WB"><code><b>Import_Async</b>(Data, On_Finish=None)</code><small>From _Table_Load_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Insert_Columns" data-for="TK WB">
+<a class="hash" aria-label="Link to Insert_Columns" href="#methods-Insert_Columns">#</a>
+<div data-for="TK WB"><code><b>Insert_Columns</b>(Column=0, Count=1)</code><small>From _Table_Structure_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Insert_Rows" data-for="TK WB">
+<a class="hash" aria-label="Link to Insert_Rows" href="#methods-Insert_Rows">#</a>
+<div data-for="TK WB"><code><b>Insert_Rows</b>(Row=0, Count=1)</code><small>From _Table_Structure_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Merge" data-for="TK WB">
+<a class="hash" aria-label="Link to Merge" href="#methods-Merge">#</a>
+<div data-for="TK WB"><code><b>Merge</b>(Row=0, Column=0, End_Row=None, End_Column=None, Clear=False)</code><small>From _Table_Edit_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Merges" data-for="TK WB">
+<a class="hash" aria-label="Link to Merges" href="#methods-Merges">#</a>
+<div data-for="TK WB"><code><b>Merges</b>()</code><small>From _Table_Edit_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Move" data-for="TK WB">
+<a class="hash" aria-label="Link to Move" href="#methods-Move">#</a>
+<div data-for="TK WB"><code><b>Move</b>(Left=None, Top=None)</code><small>From Base_Widget · TK WB</small></div>
+</section>
+<section class="member" id="methods-On_Hover_In" data-for="TK WB">
+<a class="hash" aria-label="Link to On_Hover_In" href="#methods-On_Hover_In">#</a>
+<div data-for="TK WB"><code><b>On_Hover_In</b>(E=None)</code><small>From Base_Widget · TK WB</small></div>
+</section>
+<section class="member" id="methods-On_Hover_Out" data-for="TK WB">
+<a class="hash" aria-label="Link to On_Hover_Out" href="#methods-On_Hover_Out">#</a>
+<div data-for="TK WB"><code><b>On_Hover_Out</b>(E=None)</code><small>From Base_Widget · TK WB</small></div>
+</section>
+<section class="member" id="methods-Pack" data-for="TK WB">
+<a class="hash" aria-label="Link to Pack" href="#methods-Pack">#</a>
+<div data-for="TK WB"><code><b>Pack</b>(**Input)</code><small>From Table · TK WB</small></div>
+<p>Request flow layout and optionally adjust spacing.</p>
+</section>
+<section class="member" id="methods-Paste" data-for="TK WB">
+<a class="hash" aria-label="Link to Paste" href="#methods-Paste">#</a>
+<div data-for="TK WB"><code><b>Paste</b>(Text=None)</code><small>From _Table_Clipboard_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Place" data-for="TK WB">
+<a class="hash" aria-label="Link to Place" href="#methods-Place">#</a>
+<div data-for="TK WB"><code><b>Place</b>(Left=None, Top=None, Right=None, Bottom=None, Width=None, Height=None)</code><small>From Base_Widget · TK WB</small></div>
+<p>Position the control using parent-relative bounds.</p>
+</section>
+<section class="member" id="methods-Position" data-for="TK WB">
+<a class="hash" aria-label="Link to Position" href="#methods-Position">#</a>
+<div data-for="TK WB"><code><b>Position</b>(Left=None, Top=None, Right=None, Bottom=None)</code><small>From Base_Widget · TK WB</small></div>
+<p>Read the position or supply coordinates to move the control.</p>
+</section>
+<section class="member" id="methods-Radius" data-for="TK WB">
+<a class="hash" aria-label="Link to Radius" href="#methods-Radius">#</a>
+<div data-for="TK WB"><code><b>Radius</b>(Value=None)</code><small>From Base_Widget · TK WB</small></div>
+</section>
+<section class="member" id="methods-Ratio" data-for="TK WB">
+<a class="hash" aria-label="Link to Ratio" href="#methods-Ratio">#</a>
+<div data-for="TK WB"><code><b>Ratio</b>()</code><small>From Base_Widget · TK WB</small></div>
+</section>
+<section class="member" id="methods-Redo" data-for="TK WB">
+<a class="hash" aria-label="Link to Redo" href="#methods-Redo">#</a>
+<div data-for="TK WB"><code><b>Redo</b>()</code><small>From _Table_State_Mixin · TK WB</small></div>
+<p>Reapply an undone edit.</p>
+</section>
+<section class="member" id="methods-Select_Range" data-for="TK WB">
+<a class="hash" aria-label="Link to Select_Range" href="#methods-Select_Range">#</a>
+<div data-for="TK WB"><code><b>Select_Range</b>(Row=0, Column=0, End_Row=None, End_Column=None, Add=False)</code><small>From _Table_Edit_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Selected" data-for="TK WB">
+<a class="hash" aria-label="Link to Selected" href="#methods-Selected">#</a>
+<div data-for="TK WB"><code><b>Selected</b>()</code><small>From _Table_Edit_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Selected_Ranges" data-for="TK WB">
+<a class="hash" aria-label="Link to Selected_Ranges" href="#methods-Selected_Ranges">#</a>
+<div data-for="TK WB"><code><b>Selected_Ranges</b>()</code><small>From _Table_Edit_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Set" data-for="TK WB">
+<a class="hash" aria-label="Link to Set" href="#methods-Set">#</a>
+<div data-for="TK WB"><code><b>Set</b>(Value=&#x27;&#x27;, Row=0, Column=0)</code><small>From _Table_Edit_Mixin · TK WB</small></div>
+<p>Write Value at a zero-based row and column.</p>
+</section>
+<section class="member" id="methods-Set_Heading" data-for="TK WB">
+<a class="hash" aria-label="Link to Set_Heading" href="#methods-Set_Heading">#</a>
+<div data-for="TK WB"><code><b>Set_Heading</b>(Value=&#x27;&#x27;, Row=0, Column=0, Axis=None)</code><small>From _Table_Edit_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Set_Range" data-for="TK WB">
+<a class="hash" aria-label="Link to Set_Range" href="#methods-Set_Range">#</a>
+<div data-for="TK WB"><code><b>Set_Range</b>(Values, Row=0, Column=0, Expand=False)</code><small>From _Table_Edit_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Set_Range_Async" data-for="TK WB">
+<a class="hash" aria-label="Link to Set_Range_Async" href="#methods-Set_Range_Async">#</a>
+<div data-for="TK WB"><code><b>Set_Range_Async</b>(Values, Row=0, Column=0, Expand=False, On_Finish=None)</code><small>From _Table_Load_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Shadow" data-for="TK WB">
+<a class="hash" aria-label="Link to Shadow" href="#methods-Shadow">#</a>
+<div data-for="TK WB"><code><b>Shadow</b>(X=None, Y=None, Blur=None, Spread=None, Color=None)</code><small>From Base_Widget · TK WB</small></div>
+</section>
+<section class="member" id="methods-Shape" data-for="TK WB">
+<a class="hash" aria-label="Link to Shape" href="#methods-Shape">#</a>
+<div data-for="TK WB"><code><b>Shape</b>(Rows=None, Columns=None)</code><small>From _Table_Edit_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Show" data-for="TK WB">
+<a class="hash" aria-label="Link to Show" href="#methods-Show">#</a>
+<div data-for="TK WB"><code><b>Show</b>()</code><small>From Table · TK WB</small></div>
+<p>Make the control visible.</p>
+</section>
+<section class="member" id="methods-Shrink" data-for="TK WB">
+<a class="hash" aria-label="Link to Shrink" href="#methods-Shrink">#</a>
+<div data-for="TK WB"><code><b>Shrink</b>(Value=None)</code><small>From Base_Widget · TK WB</small></div>
+</section>
+<section class="member" id="methods-Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Size" href="#methods-Size">#</a>
+<div data-for="TK WB"><code><b>Size</b>(Width=False, Height=False)</code><small>From Base_Widget · TK WB</small></div>
+<p>Read or change dimensions.</p>
+</section>
+<section class="member" id="methods-Undo" data-for="TK WB">
+<a class="hash" aria-label="Link to Undo" href="#methods-Undo">#</a>
+<div data-for="TK WB"><code><b>Undo</b>()</code><small>From _Table_State_Mixin · TK WB</small></div>
+<p>Reverse the last recorded edit.</p>
+</section>
+<section class="member" id="methods-Unmerge" data-for="TK WB">
+<a class="hash" aria-label="Link to Unmerge" href="#methods-Unmerge">#</a>
+<div data-for="TK WB"><code><b>Unmerge</b>(Row=0, Column=0, End_Row=None, End_Column=None)</code><small>From _Table_Edit_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Widget" data-for="TK WB">
+<a class="hash" aria-label="Link to Widget" href="#methods-Widget">#</a>
+<div data-for="TK WB"><code><b>Widget</b>()</code><small>From Table · TK WB</small></div>
+<p>Access the underlying toolkit control.</p>
+</section>
+<h2 id="config">Configuration</h2>
+<p>Constructor and Config keywords with their initial values. Toolbox presets can override these defaults.</p>
+<section class="member" id="config-Animate_Ease" data-for="TK WB">
+<a class="hash" aria-label="Link to Animate_Ease" href="#config-Animate_Ease">#</a>
+<div data-for="TK WB"><code><b>Animate_Ease</b> = &#x27;cubic-bezier(0.22, 1, 0.36, 1)&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Animate_Height" data-for="TK WB">
+<a class="hash" aria-label="Link to Animate_Height" href="#config-Animate_Height">#</a>
+<div data-for="TK WB"><code><b>Animate_Height</b> = 0</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Animate_Left" data-for="TK WB">
+<a class="hash" aria-label="Link to Animate_Left" href="#config-Animate_Left">#</a>
+<div data-for="TK WB"><code><b>Animate_Left</b> = 0</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Animate_Time" data-for="TK WB">
+<a class="hash" aria-label="Link to Animate_Time" href="#config-Animate_Time">#</a>
+<div data-for="TK WB"><code><b>Animate_Time</b> = 1.0</code><small>Default · TK WB</small></div>
+<p>Declared animation duration. Actual animation support depends on the control.</p>
+</section>
+<section class="member" id="config-Animate_Top" data-for="TK WB">
+<a class="hash" aria-label="Link to Animate_Top" href="#config-Animate_Top">#</a>
+<div data-for="TK WB"><code><b>Animate_Top</b> = 0</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Animate_Width" data-for="TK WB">
+<a class="hash" aria-label="Link to Animate_Width" href="#config-Animate_Width">#</a>
+<div data-for="TK WB"><code><b>Animate_Width</b> = 0</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Background" data-for="TK WB">
+<a class="hash" aria-label="Link to Background" href="#config-Background">#</a>
+<div data-for="TK WB"><code><b>Background</b> = False</code><small>Default · TK WB</small></div>
+<p>Surface color. False can inherit from the parent.</p>
+</section>
+<section class="member" id="config-Border_Bottom_Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Border_Bottom_Size" href="#config-Border_Bottom_Size">#</a>
+<div data-for="TK WB"><code><b>Border_Bottom_Size</b> = None</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Border_Color" data-for="TK WB">
+<a class="hash" aria-label="Link to Border_Color" href="#config-Border_Color">#</a>
+<div data-for="TK WB"><code><b>Border_Color</b> = &#x27;#000000&#x27;</code><small>Default · TK WB</small></div>
+<p>Outline color.</p>
+</section>
+<section class="member" id="config-Border_Left_Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Border_Left_Size" href="#config-Border_Left_Size">#</a>
+<div data-for="TK WB"><code><b>Border_Left_Size</b> = None</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Border_Radius" data-for="TK WB">
+<a class="hash" aria-label="Link to Border_Radius" href="#config-Border_Radius">#</a>
+<div data-for="TK WB"><code><b>Border_Radius</b> = 0</code><small>Default · TK WB</small></div>
+<p>Corner rounding in pixels.</p>
+</section>
+<section class="member" id="config-Border_Right_Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Border_Right_Size" href="#config-Border_Right_Size">#</a>
+<div data-for="TK WB"><code><b>Border_Right_Size</b> = None</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Border_Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Border_Size" href="#config-Border_Size">#</a>
+<div data-for="TK WB"><code><b>Border_Size</b> = 0</code><small>Default · TK WB</small></div>
+<p>Outline thickness in pixels.</p>
+</section>
+<section class="member" id="config-Border_Top_Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Border_Top_Size" href="#config-Border_Top_Size">#</a>
+<div data-for="TK WB"><code><b>Border_Top_Size</b> = None</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Bottom" data-for="TK WB">
+<a class="hash" aria-label="Link to Bottom" href="#config-Bottom">#</a>
+<div data-for="TK WB"><code><b>Bottom</b> = None</code><small>Default · TK WB</small></div>
+<p>Bottom inset when Top is not specified.</p>
+</section>
+<section class="member" id="config-Cell_Align" data-for="TK WB">
+<a class="hash" aria-label="Link to Cell_Align" href="#config-Cell_Align">#</a>
+<div data-for="TK WB"><code><b>Cell_Align</b> = &#x27;Left&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Cell_Background" data-for="TK WB">
+<a class="hash" aria-label="Link to Cell_Background" href="#config-Cell_Background">#</a>
+<div data-for="TK WB"><code><b>Cell_Background</b> = &#x27;#ffffff&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Cell_Disable_Background" data-for="TK WB">
+<a class="hash" aria-label="Link to Cell_Disable_Background" href="#config-Cell_Disable_Background">#</a>
+<div data-for="TK WB"><code><b>Cell_Disable_Background</b> = &#x27;#e5e7eb&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Cell_Disable_Foreground" data-for="TK WB">
+<a class="hash" aria-label="Link to Cell_Disable_Foreground" href="#config-Cell_Disable_Foreground">#</a>
+<div data-for="TK WB"><code><b>Cell_Disable_Foreground</b> = &#x27;#7b7d7d&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Cell_Disable_Opacity" data-for="TK WB">
+<a class="hash" aria-label="Link to Cell_Disable_Opacity" href="#config-Cell_Disable_Opacity">#</a>
+<div data-for="TK WB"><code><b>Cell_Disable_Opacity</b> = 0.65</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Cell_Font_Family" data-for="TK WB">
+<a class="hash" aria-label="Link to Cell_Font_Family" href="#config-Cell_Font_Family">#</a>
+<div data-for="TK WB"><code><b>Cell_Font_Family</b> = &#x27;Helvetica&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Cell_Font_Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Cell_Font_Size" href="#config-Cell_Font_Size">#</a>
+<div data-for="TK WB"><code><b>Cell_Font_Size</b> = 12</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Cell_Font_Weight" data-for="TK WB">
+<a class="hash" aria-label="Link to Cell_Font_Weight" href="#config-Cell_Font_Weight">#</a>
+<div data-for="TK WB"><code><b>Cell_Font_Weight</b> = &#x27;normal&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Cell_Foreground" data-for="TK WB">
+<a class="hash" aria-label="Link to Cell_Foreground" href="#config-Cell_Foreground">#</a>
+<div data-for="TK WB"><code><b>Cell_Foreground</b> = &#x27;#000000&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Cell_Height" data-for="TK WB">
+<a class="hash" aria-label="Link to Cell_Height" href="#config-Cell_Height">#</a>
+<div data-for="TK WB"><code><b>Cell_Height</b> = 32</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Cell_Text_Mode" data-for="TK WB">
+<a class="hash" aria-label="Link to Cell_Text_Mode" href="#config-Cell_Text_Mode">#</a>
+<div data-for="TK WB"><code><b>Cell_Text_Mode</b> = &#x27;Overflow&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Cell_Vertical_Align" data-for="TK WB">
+<a class="hash" aria-label="Link to Cell_Vertical_Align" href="#config-Cell_Vertical_Align">#</a>
+<div data-for="TK WB"><code><b>Cell_Vertical_Align</b> = &#x27;Center&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Cell_Width" data-for="TK WB">
+<a class="hash" aria-label="Link to Cell_Width" href="#config-Cell_Width">#</a>
+<div data-for="TK WB"><code><b>Cell_Width</b> = 120</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Classes" data-for="TK WB">
+<a class="hash" aria-label="Link to Classes" href="#config-Classes">#</a>
+<div data-for="TK WB"><code><b>Classes</b> = &#x27;&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Clipboard_Cell_Limit" data-for="TK WB">
+<a class="hash" aria-label="Link to Clipboard_Cell_Limit" href="#config-Clipboard_Cell_Limit">#</a>
+<div data-for="TK WB"><code><b>Clipboard_Cell_Limit</b> = 1000000</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Column_Heading" data-for="TK WB">
+<a class="hash" aria-label="Link to Column_Heading" href="#config-Column_Heading">#</a>
+<div data-for="TK WB"><code><b>Column_Heading</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Column_Resize" data-for="TK WB">
+<a class="hash" aria-label="Link to Column_Resize" href="#config-Column_Resize">#</a>
+<div data-for="TK WB"><code><b>Column_Resize</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Columns" data-for="TK WB">
+<a class="hash" aria-label="Link to Columns" href="#config-Columns">#</a>
+<div data-for="TK WB"><code><b>Columns</b> = 5</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Context_Menu" data-for="TK WB">
+<a class="hash" aria-label="Link to Context_Menu" href="#config-Context_Menu">#</a>
+<div data-for="TK WB"><code><b>Context_Menu</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Custom_Scrollbars" data-for="TK WB">
+<a class="hash" aria-label="Link to Custom_Scrollbars" href="#config-Custom_Scrollbars">#</a>
+<div data-for="TK WB"><code><b>Custom_Scrollbars</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Disable" data-for="TK WB">
+<a class="hash" aria-label="Link to Disable" href="#config-Disable">#</a>
+<div data-for="TK WB"><code><b>Disable</b> = False</code><small>Default · TK WB</small></div>
+<p>Block normal user input when true.</p>
+</section>
+<section class="member" id="config-Display" data-for="TK WB">
+<a class="hash" aria-label="Link to Display" href="#config-Display">#</a>
+<div data-for="TK WB"><code><b>Display</b> = True</code><small>Default · TK WB</small></div>
+<p>Initial visibility.</p>
+</section>
+<section class="member" id="config-Edit_Background" data-for="TK WB">
+<a class="hash" aria-label="Link to Edit_Background" href="#config-Edit_Background">#</a>
+<div data-for="TK WB"><code><b>Edit_Background</b> = &#x27;#ffffff&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Edit_Foreground" data-for="TK WB">
+<a class="hash" aria-label="Link to Edit_Foreground" href="#config-Edit_Foreground">#</a>
+<div data-for="TK WB"><code><b>Edit_Foreground</b> = &#x27;#000000&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Editable" data-for="TK WB">
+<a class="hash" aria-label="Link to Editable" href="#config-Editable">#</a>
+<div data-for="TK WB"><code><b>Editable</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Event_Cell_Limit" data-for="TK WB">
+<a class="hash" aria-label="Link to Event_Cell_Limit" href="#config-Event_Cell_Limit">#</a>
+<div data-for="TK WB"><code><b>Event_Cell_Limit</b> = 10000</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Foreground" data-for="TK WB">
+<a class="hash" aria-label="Link to Foreground" href="#config-Foreground">#</a>
+<div data-for="TK WB"><code><b>Foreground</b> = &#x27;#000000&#x27;</code><small>Default · TK WB</small></div>
+<p>Color for text, marks or the active part of the control.</p>
+</section>
+<section class="member" id="config-Grid_Color" data-for="TK WB">
+<a class="hash" aria-label="Link to Grid_Color" href="#config-Grid_Color">#</a>
+<div data-for="TK WB"><code><b>Grid_Color</b> = &#x27;#d9d9d9&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Grid_Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Grid_Size" href="#config-Grid_Size">#</a>
+<div data-for="TK WB"><code><b>Grid_Size</b> = 1</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Heading_Background" data-for="TK WB">
+<a class="hash" aria-label="Link to Heading_Background" href="#config-Heading_Background">#</a>
+<div data-for="TK WB"><code><b>Heading_Background</b> = &#x27;#f3f4f6&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Heading_Font_Family" data-for="TK WB">
+<a class="hash" aria-label="Link to Heading_Font_Family" href="#config-Heading_Font_Family">#</a>
+<div data-for="TK WB"><code><b>Heading_Font_Family</b> = &#x27;Helvetica&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Heading_Font_Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Heading_Font_Size" href="#config-Heading_Font_Size">#</a>
+<div data-for="TK WB"><code><b>Heading_Font_Size</b> = 12</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Heading_Font_Weight" data-for="TK WB">
+<a class="hash" aria-label="Link to Heading_Font_Weight" href="#config-Heading_Font_Weight">#</a>
+<div data-for="TK WB"><code><b>Heading_Font_Weight</b> = &#x27;700&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Heading_Foreground" data-for="TK WB">
+<a class="hash" aria-label="Link to Heading_Foreground" href="#config-Heading_Foreground">#</a>
+<div data-for="TK WB"><code><b>Heading_Foreground</b> = &#x27;#000000&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Heading_Height" data-for="TK WB">
+<a class="hash" aria-label="Link to Heading_Height" href="#config-Heading_Height">#</a>
+<div data-for="TK WB"><code><b>Heading_Height</b> = 32</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Heading_Width" data-for="TK WB">
+<a class="hash" aria-label="Link to Heading_Width" href="#config-Heading_Width">#</a>
+<div data-for="TK WB"><code><b>Heading_Width</b> = 120</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Height" data-for="TK WB">
+<a class="hash" aria-label="Link to Height" href="#config-Height">#</a>
+<div data-for="TK WB"><code><b>Height</b> = 260</code><small>Default · TK WB</small></div>
+<p>Vertical size. The Designer inspector uses whole pixels.</p>
+</section>
+<section class="member" id="config-History_Limit" data-for="TK WB">
+<a class="hash" aria-label="Link to History_Limit" href="#config-History_Limit">#</a>
+<div data-for="TK WB"><code><b>History_Limit</b> = 100</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-History_Memory_Limit" data-for="TK WB">
+<a class="hash" aria-label="Link to History_Memory_Limit" href="#config-History_Memory_Limit">#</a>
+<div data-for="TK WB"><code><b>History_Memory_Limit</b> = 64</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Left" data-for="TK WB">
+<a class="hash" aria-label="Link to Left" href="#config-Left">#</a>
+<div data-for="TK WB"><code><b>Left</b> = None</code><small>Default · TK WB</small></div>
+<p>Distance from the parent’s left edge.</p>
+</section>
+<section class="member" id="config-Margin" data-for="TK WB">
+<a class="hash" aria-label="Link to Margin" href="#config-Margin">#</a>
+<div data-for="TK WB"><code><b>Margin</b> = 0</code><small>Default · TK WB</small></div>
+<p>Space outside a control in flow layout.</p>
+</section>
+<section class="member" id="config-Menu_Labels" data-for="TK WB">
+<a class="hash" aria-label="Link to Menu_Labels" href="#config-Menu_Labels">#</a>
+<div data-for="TK WB"><code><b>Menu_Labels</b> = {}</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Mode" data-for="TK WB">
+<a class="hash" aria-label="Link to Mode" href="#config-Mode">#</a>
+<div data-for="TK WB"><code><b>Mode</b> = &#x27;Flow&#x27;</code><small>Default · TK WB</small></div>
+<p>Use Place for coordinates or Flow for layout-managed placement.</p>
+</section>
+<section class="member" id="config-Name" data-for="TK WB">
+<a class="hash" aria-label="Link to Name" href="#config-Name">#</a>
+<div data-for="TK WB"><code><b>Name</b> = False</code><small>Default · TK WB</small></div>
+<p>Optional name on a direct UI parent. Designer stores names in app.widgets.</p>
+</section>
+<section class="member" id="config-Padding" data-for="TK WB">
+<a class="hash" aria-label="Link to Padding" href="#config-Padding">#</a>
+<div data-for="TK WB"><code><b>Padding</b> = 0</code><small>Default · TK WB</small></div>
+<p>Space inside the control.</p>
+</section>
+<section class="member" id="config-Right" data-for="TK WB">
+<a class="hash" aria-label="Link to Right" href="#config-Right">#</a>
+<div data-for="TK WB"><code><b>Right</b> = None</code><small>Default · TK WB</small></div>
+<p>Right inset when Left is not specified.</p>
+</section>
+<section class="member" id="config-Row_Heading" data-for="TK WB">
+<a class="hash" aria-label="Link to Row_Heading" href="#config-Row_Heading">#</a>
+<div data-for="TK WB"><code><b>Row_Heading</b> = False</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Row_Resize" data-for="TK WB">
+<a class="hash" aria-label="Link to Row_Resize" href="#config-Row_Resize">#</a>
+<div data-for="TK WB"><code><b>Row_Resize</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Rows" data-for="TK WB">
+<a class="hash" aria-label="Link to Rows" href="#config-Rows">#</a>
+<div data-for="TK WB"><code><b>Rows</b> = 5</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Scrollbar_Active" data-for="TK WB">
+<a class="hash" aria-label="Link to Scrollbar_Active" href="#config-Scrollbar_Active">#</a>
+<div data-for="TK WB"><code><b>Scrollbar_Active</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Scrollbar_Color" data-for="TK WB">
+<a class="hash" aria-label="Link to Scrollbar_Color" href="#config-Scrollbar_Color">#</a>
+<div data-for="TK WB"><code><b>Scrollbar_Color</b> = False</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Scrollbar_Hover_Color" data-for="TK WB">
+<a class="hash" aria-label="Link to Scrollbar_Hover_Color" href="#config-Scrollbar_Hover_Color">#</a>
+<div data-for="TK WB"><code><b>Scrollbar_Hover_Color</b> = False</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Scrollbar_Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Scrollbar_Size" href="#config-Scrollbar_Size">#</a>
+<div data-for="TK WB"><code><b>Scrollbar_Size</b> = 10</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Scrollbar_Track_Color" data-for="TK WB">
+<a class="hash" aria-label="Link to Scrollbar_Track_Color" href="#config-Scrollbar_Track_Color">#</a>
+<div data-for="TK WB"><code><b>Scrollbar_Track_Color</b> = False</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Selected_Background" data-for="TK WB">
+<a class="hash" aria-label="Link to Selected_Background" href="#config-Selected_Background">#</a>
+<div data-for="TK WB"><code><b>Selected_Background</b> = &#x27;#d0e4f5&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Selected_Foreground" data-for="TK WB">
+<a class="hash" aria-label="Link to Selected_Foreground" href="#config-Selected_Foreground">#</a>
+<div data-for="TK WB"><code><b>Selected_Foreground</b> = False</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Shadow_Blur" data-for="TK WB">
+<a class="hash" aria-label="Link to Shadow_Blur" href="#config-Shadow_Blur">#</a>
+<div data-for="TK WB"><code><b>Shadow_Blur</b> = 0</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Shadow_Color" data-for="TK WB">
+<a class="hash" aria-label="Link to Shadow_Color" href="#config-Shadow_Color">#</a>
+<div data-for="TK WB"><code><b>Shadow_Color</b> = &#x27;#000000&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Shadow_Spread" data-for="TK WB">
+<a class="hash" aria-label="Link to Shadow_Spread" href="#config-Shadow_Spread">#</a>
+<div data-for="TK WB"><code><b>Shadow_Spread</b> = 0</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Shadow_X" data-for="TK WB">
+<a class="hash" aria-label="Link to Shadow_X" href="#config-Shadow_X">#</a>
+<div data-for="TK WB"><code><b>Shadow_X</b> = 0</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Shadow_Y" data-for="TK WB">
+<a class="hash" aria-label="Link to Shadow_Y" href="#config-Shadow_Y">#</a>
+<div data-for="TK WB"><code><b>Shadow_Y</b> = 0</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Sticky_Heading" data-for="TK WB">
+<a class="hash" aria-label="Link to Sticky_Heading" href="#config-Sticky_Heading">#</a>
+<div data-for="TK WB"><code><b>Sticky_Heading</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Style" data-for="TK WB">
+<a class="hash" aria-label="Link to Style" href="#config-Style">#</a>
+<div data-for="TK WB"><code><b>Style</b> = &#x27;&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Tooltip_Delay" data-for="TK WB">
+<a class="hash" aria-label="Link to Tooltip_Delay" href="#config-Tooltip_Delay">#</a>
+<div data-for="TK WB"><code><b>Tooltip_Delay</b> = 0.5</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Top" data-for="TK WB">
+<a class="hash" aria-label="Link to Top" href="#config-Top">#</a>
+<div data-for="TK WB"><code><b>Top</b> = None</code><small>Default · TK WB</small></div>
+<p>Distance from the parent’s upper edge.</p>
+</section>
+<section class="member" id="config-Width" data-for="TK WB">
+<a class="hash" aria-label="Link to Width" href="#config-Width">#</a>
+<div data-for="TK WB"><code><b>Width</b> = None</code><small>Default · TK WB</small></div>
+<p>Horizontal size. Placed controls normally accept pixels or a percent string.</p>
+</section>
+<section class="member" id="config-Z_Index" data-for="TK WB">
+<a class="hash" aria-label="Link to Z_Index" href="#config-Z_Index">#</a>
+<div data-for="TK WB"><code><b>Z_Index</b> = None</code><small>Default · TK WB</small></div>
+<p>Optional stacking order among siblings.</p>
+</section></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/ui-tree.html">←  UI.Tree</a></div><div><a href="../html/ui-terminal.html">UI.Terminal  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#constructor">Constructor</a><a href="#example">Working example</a><a href="#methods">Methods</a><a href="#config">Configuration</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

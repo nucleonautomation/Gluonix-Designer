@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Try the Python examples · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html" aria-current="page">Designer</a><a href="../html/runtime.html">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">Designer <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>Get started</h3><a href="../index.html">Gluonix Designer</a><a href="../html/install.html">Install and launch</a><a href="../html/agent.html">Agent access with MCP</a><a href="../html/groups.html">Editor groups and floating tools</a><a href="../html/studio.html">Studio commands and workspace</a><a href="../html/templates.html" aria-current="page">Try the Python examples</a><a href="../html/tour.html">Tour the workspace</a><a href="../html/counter.html">Make a counter</a><a href="../html/template-catalog.html">Built-in template catalog</a><h3>Python</h3><a href="../html/template-code.html">Writing a template class</a><h3>Get started</h3><a href="../html/template-library.html">Reusable templates</a><h3>Build screens</h3><a href="../html/appearance.html">Automatic light and dark themes</a><a href="../html/components.html">Components and responsive layouts</a><a href="../html/containers.html">Panes, tabs and command search</a><a href="../html/layout.html">Place, resize and align</a><a href="../html/parent-child.html">Parents, children and duplicate panels</a><a href="../html/inputs.html">Forms and navigation</a><a href="../html/keyboard.html">On-screen keyboards</a><a href="../html/pickers.html">Color, date and time pickers</a><a href="../html/properties.html">Edit properties and images</a><a href="../html/tree.html">Tree rows and tooltips</a><a href="../html/screens.html">Screen navigation</a><a href="../html/events.html">Events and the code editor</a><a href="../html/python-files.html">Python tabs, Find and Replace</a><h3>Project files</h3><a href="../html/compare.html">Compare designs and copy between projects</a><a href="../html/projects.html">Save, reopen and recover</a><h3>Troubleshooting</h3><a href="../html/debug.html">Debug a running project</a><h3>Write Python</h3><a href="../html/development.html">Development tools</a><h3>Get started</h3><a href="../html/graphics.html">Native graphics and Mesa</a><h3>Project files</h3><a href="../html/trouble.html">Troubleshooting and shortcuts</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>Designer</span> / Get started</div>
+<article><h1>Try the Python examples</h1><p>Open <strong>Studio +</strong> and choose <strong>Welcome and templates</strong>. Open <strong>Examples</strong> and pick one of the examples below, then save it under a new name. Each template creates an editable project with a Main.py and a Screens folder. Photo Studio also has an Assets folder.</p>
+<p>In <strong>Settings</strong> → <strong>Run &amp; Debug</strong>, choose <strong>Native</strong> or <strong>Web app</strong> and save. Press <strong>Play</strong> on the top bar. To change the example, stop the preview, adjust a widget or open the Python editor, then press <strong>Play</strong> again.</p>
+<h2 id="fieldwork">Fieldwork</h2>
+<p>Explore an eight-screen maintenance app with 165,250 simulated SQLite records. Open <strong>Work orders</strong>, select a row and update its status. In <strong>Inventory</strong>, enter a stock adjustment with a reason and find the entry in <strong>Activity</strong>. <strong>Reports</strong> saves monthly totals as CSV.</p>
+<p>Allow a moment on the first run to create the database. Changes persist between launches on the same host. Set <code>FIELDWORK_DATA</code> to a separate folder before launching to try another dataset. Use a 1200 × 768 desktop viewport or larger.</p>
+<h2 id="touch_desk">Touch_Desk</h2>
+<p><img alt="Touch Desk with a shared keyboard and number pad" src="../assets/images/Touch_Desk.png" /></p>
+<p>Tap Customer and type a name with the full keyboard. Tap Phone and use the number pad. Choose <strong>Check</strong> to validate the name and phone. Try adding a tag, changing the service or selecting a different typeface for the notes. The example keeps the form in memory. See <a href="../html/inputs.html">forms and navigation</a> and <a href="../html/keyboard.html">on-screen keyboards</a>.</p>
+<h2 id="event_card">Event_Card</h2>
+<p><img alt="Event card with a live invitation preview" src="../assets/images/Event_Card.png" /></p>
+<p>Type an event name, choose a day and time and select a card color. The preview updates as you edit. Clear the time to see how the code handles an empty value. In Main.py, read the Update handler to see how <a href="../html/pickers.html">picker fields</a>, text and contrasting colors work together.</p>
+<h2 id="photo_studio">Photo_Studio</h2>
+<p><img alt="Photo Studio with a sample image and its editing tools" src="../assets/images/Photo_Studio.png" /></p>
+<p>Try Rotate right, Flip horizontally and Black and white. Brighten can be applied more than once. Reset restores the last image you opened. <strong>Save PNG</strong> creates a numbered copy in a folder you choose on the desktop. In a browser it downloads a copy. The original is unchanged.</p>
+<h2 id="video_player">Video_Player</h2>
+<p><img alt="Motion video player with a built-in loop" src="../assets/images/Video_Player.png" /></p>
+<p>Press <strong>Play</strong> to start the built-in ten-second animation. Press the picture to pause, click or drag the progress bar to seek, or choose <strong>Restart</strong>. Open video loads a local clip. Try a small H.264 MP4 if your OpenCV installation supports it. This example displays silent video only.</p>
+<p>Web file selection transfers a copy to the application host. Use small files you are comfortable sharing with that host. Both media examples work locally with the supplied Python dependencies.</p>
+<h2 id="run-a-template-directly">Run a template directly</h2>
+<p>From the Gluonix source directory, use either command below. Replace the folder name to try a different example.</p>
+<pre><code class="language-text">python -B Program/Photo_Studio/Main.py --base TK
+python -B Program/Photo_Studio/Main.py --base WB
+</code></pre></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/studio.html">←  Studio commands and workspace</a></div><div><a href="../html/tour.html">Tour the workspace  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#fieldwork">Fieldwork</a><a href="#touch_desk">Touch_Desk</a><a href="#event_card">Event_Card</a><a href="#photo_studio">Photo_Studio</a><a href="#video_player">Video_Player</a><a href="#run-a-template-directly">Run a template directly</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio commands and workspace · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html" aria-current="page">Designer</a><a href="../html/runtime.html">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">Designer <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>Get started</h3><a href="../index.html">Gluonix Designer</a><a href="../html/install.html">Install and launch</a><a href="../html/agent.html">Agent access with MCP</a><a href="../html/groups.html">Editor groups and floating tools</a><a href="../html/studio.html" aria-current="page">Studio commands and workspace</a><a href="../html/templates.html">Try the Python examples</a><a href="../html/tour.html">Tour the workspace</a><a href="../html/counter.html">Make a counter</a><a href="../html/template-catalog.html">Built-in template catalog</a><h3>Python</h3><a href="../html/template-code.html">Writing a template class</a><h3>Get started</h3><a href="../html/template-library.html">Reusable templates</a><h3>Build screens</h3><a href="../html/appearance.html">Automatic light and dark themes</a><a href="../html/components.html">Components and responsive layouts</a><a href="../html/containers.html">Panes, tabs and command search</a><a href="../html/layout.html">Place, resize and align</a><a href="../html/parent-child.html">Parents, children and duplicate panels</a><a href="../html/inputs.html">Forms and navigation</a><a href="../html/keyboard.html">On-screen keyboards</a><a href="../html/pickers.html">Color, date and time pickers</a><a href="../html/properties.html">Edit properties and images</a><a href="../html/tree.html">Tree rows and tooltips</a><a href="../html/screens.html">Screen navigation</a><a href="../html/events.html">Events and the code editor</a><a href="../html/python-files.html">Python tabs, Find and Replace</a><h3>Project files</h3><a href="../html/compare.html">Compare designs and copy between projects</a><a href="../html/projects.html">Save, reopen and recover</a><h3>Troubleshooting</h3><a href="../html/debug.html">Debug a running project</a><h3>Write Python</h3><a href="../html/development.html">Development tools</a><h3>Get started</h3><a href="../html/graphics.html">Native graphics and Mesa</a><h3>Project files</h3><a href="../html/trouble.html">Troubleshooting and shortcuts</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>Designer</span> / Get started</div>
+<article><h1>Studio commands and workspace</h1><p>Choose <strong>Studio +</strong> or click the Gluonix logo at the top left. With keyboard focus in Designer, press <strong>Ctrl+Shift+P</strong>. Type a few words, move with the arrow keys, then press <strong>Enter</strong>. You can also select a result and choose <strong>Open</strong>, or double-click it. Use <strong>Esc</strong> to dismiss the list.</p>
+<p><img alt="Searchable Studio commands in the native and web workspace" src="../assets/images/studio.png" /></p>
+<p>Use the <strong>Settings</strong> gear beside Help for <a href="../html/tour.html">Designer and project settings</a>. Studio finds commands. When a command opens a gallery, click a sample to choose it. Use the tabs to change categories. Longer lists have a filter or page controls. Use the mouse wheel to change pages and the arrow keys to highlight an item. Press Enter to open it. In a review, read the changes and choose the named button to confirm.</p>
+<p>See <a href="../html/groups.html">Editor groups and floating tools</a> for multiple monitors, independent views and layout presets. See <a href="../html/development.html">Development tools</a> for environments, Git, terminal and live updates.</p>
+<p>For <a href="../html/components.html">responsive layouts</a>, select one or more siblings and choose <strong>Responsive layout</strong>. Select a container to see <strong>Child layout</strong>. Choose whether its direct children or all descendants should follow it, then check <strong>Preview size</strong>.</p>
+<p>Use <a href="../html/agent.html">Agent access</a> to connect a local MCP client to the current Designer tab.</p>
+<h2 id="set-up-a-workspace">Set up a workspace</h2>
+<ol>
+<li>Choose <strong>Welcome and templates</strong>. Start a clean project, use <strong>Recent</strong> to reopen a folder or <strong>Examples</strong> to make a new copy of a <a href="../html/templates.html">supplied example</a>. Put your own saved Python project inside <code>Templates/Name/</code> in the projects folder to add a template.</li>
+<li>Choose <strong>Split</strong> above the artboard to see a screen beside its Python. The screen and file tabs sit above their respective panes. Choose <strong>Code</strong> for file tabs alone or <strong>Design</strong> for screen tabs. Select a widget and use <strong>Code → Widget code</strong> to find its handler. Use <strong>Show widget</strong> to return.</li>
+<li>Drag the dividers beside Toolbox and Explorer, between Explorer and Properties or above Output. A line shows where the panel edge will land. Release to apply the size or press Esc to cancel. <strong>Workspace layout</strong> collapses panels and resets sizes. On narrow windows the split view hides side panels to give both editors enough room.</li>
+<li>Choose <strong>Split</strong> beside Events for <a href="../html/tour.html">two full-height panels</a>. Choose <strong>Stack</strong> to restore the vertical layout. In the stacked layout, click the horizontal divider between Explorer and Properties to collapse Explorer. Click the small handle to reopen it. Choose <strong>Workspace layout</strong> and <strong>Panel settings</strong> for preset sizes. Drag a screen tab to reorder screens. The first screen is the application startup screen.</li>
+<li>Use the <a href="../html/containers.html">workspace controls</a> to add the same interactions to your own project.</li>
+<li>Save your projects before closing. Choose <strong>Restore saved workspace</strong> to reopen saved projects, screen selections, code positions, bookmarks and breakpoints after a normal close. Designer stores preferences privately under Temp for that projects folder. An open project has its own undo history.</li>
+<li>Choose <a href="../html/graphics.html">Graphics manager</a> to check native OpenGL, change the 3D renderer or prepare Mesa packs for offline exports.</li>
+</ol>
+<p><img alt="Design beside the live Python code editor" src="../assets/images/split.png" /></p>
+<p><img alt="Panel settings uses an accordion to select a panel and a size" src="../assets/images/panel-settings.png" /></p>
+<h2 id="choose-a-panel">Choose a panel</h2>
+<p>Use the three dots beside the bottom tabs to see every panel. <strong>Float</strong> opens the selected tool in a separate window. Use <strong>Dock panels</strong> in Studio for more placements. <strong>View Outline</strong> lists definitions with the current file first. <strong>View Dependencies</strong> lists imports and statically resolved links to other files. Select a row to jump to its source.</p>
+<p><strong>View Layout</strong> lists geometry and layout warnings for the current project. <strong>Refresh layout</strong> updates the list after a design change. <strong>Backend compatibility</strong> highlights optional controls and code that may rely on a particular platform. Run the project on both targets to verify its behavior.</p>
+<h2 id="follow-background-work">Follow background work</h2>
+<p>Click the activity on the bottom status bar or choose <strong>Studio → Background tasks</strong>. The panel lists running work and up to twelve recent results for this Designer session. Use the arrows to page through tasks. <strong>Show output</strong> opens the console. Hide the task panel with <strong>×</strong> or Esc.</p>
+<p>Builds, tools and exports report their status immediately. Quick searches and Python indexing stay quiet for the first half second. Longer tasks show elapsed time and file counts when available. Other operations include starting previews, checking packages, working with Git and setting up graphics. <strong>Cancel</strong> appears on tasks that support it. See <a href="../html/export.html">Track a build</a> for compilation and PyCeler.</p>
+<h2 id="find-a-file-or-a-symbol">Find a file or a symbol</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ctrl+P</td>
+<td>Search project screens and Python files. Choose a design row to open the screen. The Project tools tab contains file creation, assets and folder actions.</td>
+</tr>
+<tr>
+<td>Ctrl+Shift+F or Ctrl+Shift+H</td>
+<td><a href="../html/python-files.html">Search or replace across files</a>. Click a line and column in Search to select the match.</td>
+</tr>
+<tr>
+<td>F12 or Alt+F12</td>
+<td>Go to a definition or peek at its source. F12 also follows recognized widget paths to Design.</td>
+</tr>
+<tr>
+<td>Alt+Left or Alt+Right</td>
+<td>Return to a previous location or go forward again.</td>
+</tr>
+<tr>
+<td>Shift+F12</td>
+<td>Look for references to the symbol. Unresolved names fall back to whole-word project search.</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Review a symbol rename. Renaming a shared handler includes matching event bindings and shortcuts.</td>
+</tr>
+<tr>
+<td>Ctrl+Shift+Space</td>
+<td>Show Python suggestions on demand. Ctrl+Space opens the widget picker.</td>
+</tr>
+<tr>
+<td>Ctrl+.</td>
+<td>Review available quick fixes on this line.</td>
+</tr>
+<tr>
+<td>Ctrl+Alt+N or Ctrl+Shift+L</td>
+<td>Add the next occurrence or select all occurrences in this file. Type to edit the selected ranges. Esc ends multiple selection.</td>
+</tr>
+<tr>
+<td>Shift+Alt+F</td>
+<td>Format the current Python buffer using Ruff with isolated settings. Save to keep the result.</td>
+</tr>
+<tr>
+<td>Ctrl+/</td>
+<td>Comment or uncomment the selected lines.</td>
+</tr>
+<tr>
+<td>Ctrl+D</td>
+<td>Duplicate the current line or selection of lines.</td>
+</tr>
+<tr>
+<td>Alt+Up or Alt+Down</td>
+<td>Move the selected lines one row.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Some browsers and operating systems reserve shortcuts. The same commands are available through <strong>Studio +</strong>. Use <strong>Project outline</strong> for functions, classes and their first docstring line. <strong>Folded file outline</strong> lets you expand a function or class and jump to a source line. <strong>Toggle bookmark</strong> and <strong>Go to bookmark</strong> remember line numbers for the project.</p>
+<p><strong>Rename identifier by spelling</strong> matches spelling across all scopes. A local variable in another function may share that spelling. Check references first. Strings and comments stay intact. To rename a visual control, change <strong>Name</strong> in Properties. Use <strong>Undo</strong> to reverse a change.</p>
+<h2 id="keep-reusable-code-nearby">Keep reusable code nearby</h2>
+<p>Choose <strong>Insert snippet</strong> at a Python insertion point. You can extend the list with a file such as <code>Snippets/Examples.py</code> in your projects folder. Use a literal dictionary. Designer reads the strings without running the file.</p>
+<pre><code class="language-python">{&quot;Report current page&quot;: &quot;print(Root.Active)&quot;, &quot;Show main&quot;: &quot;Root.Show('Main')&quot;}
+</code></pre>
+<p>Review the inserted code in context. In a handler, <code>Root</code> is the running application. <a href="../html/services.html">Runtime services</a> covers timers, tasks and shortcuts.</p>
+<h2 id="recover-or-compare-work">Recover or compare work</h2>
+<p><strong>Local history</strong> keeps up to 30 earlier saved versions for a project path. Select a timestamp to view changes. Minus lines belong to the current version. Plus lines come from the earlier save. Restore one Python buffer or the whole project, review the result, then save. <strong>Undo</strong> reverses a restore.</p>
+<p><strong>New checkpoint</strong> saves a named milestone in the private history folder. Choose design and Python alone or include referenced assets. Named checkpoints remain outside the 30-save rotation. Select one to compare designs. Restoring an asset checkpoint creates a separate project so existing images remain intact.</p>
+<p>Automatic history records design and code in Temp. Images remain separate. Keep your complete project folder in source control. If another program edits the same project, reopen the clean tab to reload it or use <strong>Save as</strong> to preserve competing work. See <a href="../html/projects.html">project folders</a>, <a href="../html/components.html">responsive components</a> and <a href="../html/debug.html">debugging</a>.</p></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/groups.html">←  Editor groups and floating tools</a></div><div><a href="../html/templates.html">Try the Python examples  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#set-up-a-workspace">Set up a workspace</a><a href="#choose-a-panel">Choose a panel</a><a href="#follow-background-work">Follow background work</a><a href="#find-a-file-or-a-symbol">Find a file or a symbol</a><a href="#keep-reusable-code-nearby">Keep reusable code nearby</a><a href="#recover-or-compare-work">Recover or compare work</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

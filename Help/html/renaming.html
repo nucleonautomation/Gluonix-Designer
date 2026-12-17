@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Renaming safely · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html">Designer</a><a href="../html/runtime.html" aria-current="page">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">Runtime <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>How it works</h3><a href="../html/runtime.html">One project, two backends</a><a href="../html/callbacks.html">Root, Widget and Event</a><a href="../html/services.html">State, themes, timers and tasks</a><h3>Names and compatibility</h3><a href="../html/renaming.html" aria-current="page">Renaming safely</a><a href="../html/migration.html">Import a 7.7 design or runtime</a><h3>Delivery</h3><a href="../html/export.html">Export and distribute</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>Runtime</span> / Names and compatibility</div>
+<article><h1>Renaming safely</h1><p>Select a widget in Explorer, edit <strong>Name</strong> under Properties and choose <strong>Apply changes</strong>. To change a caption without affecting code, edit <strong>Value</strong> or <strong>Text</strong> instead.</p>
+<h2 id="name-rules">Name rules</h2>
+<p>Names are case-sensitive Python identifiers. Each name must be unique among children of the same parent. All screens are siblings under Root. A frame called Billing and a frame called Shipping can each have an Email entry. Avoid leading underscores, Python keywords and reserved runtime members such as Parent, Children, Path, Root and Show.</p>
+<h2 id="what-a-rename-changes">What a rename changes</h2>
+<p>Renaming <code>Email</code> to <code>Address</code> in Billing leaves Shipping unchanged.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Root.Main.Billing.Email.Get()</code></td>
+<td><code>Root.Main.Billing.Address.Get()</code></td>
+</tr>
+<tr>
+<td><code>Root.Main.Shipping.Email.Get()</code></td>
+<td><code>Root.Main.Shipping.Email.Get()</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Renaming a frame updates paths through that frame. Renaming a screen also updates literal <code>Root.Show("Main")</code> calls, page lookups and simple comparisons with <code>Root.Active</code>. Earlier flat references such as <code>App.Count</code> and <code>App.Widgets["Count"]</code> are updated when the name identifies the control.</p>
+<p>Designer checks all Python files before applying the change. Fix any syntax error reported in Output. Event mappings stay connected to the same functions. A handler may still have its original function name, which is useful when copies share it. Use toolbar <strong>Undo</strong> to revert the change.</p>
+<h2 id="review-relative-and-dynamic-code">Review relative and dynamic code</h2>
+<p>Check relative references such as <code>Widget.Parent.Status</code>, local aliases, strings built at runtime, dictionary keys and code outside the project. One shared function may serve several different frames. Renaming a sibling on one copy can break that function for that copy. Test each affected panel.</p>
+<p>Calling <code>Widget.Config(Name="New_Name")</code> changes the live widget's name for this run. Its parent and descendants reflect the new path. Use Properties to change the saved design and update Python references.</p></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/services.html">←  State, themes, timers and tasks</a></div><div><a href="../html/migration.html">Import a 7.7 design or runtime  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#name-rules">Name rules</a><a href="#what-a-rename-changes">What a rename changes</a><a href="#review-relative-and-dynamic-code">Review relative and dynamic code</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

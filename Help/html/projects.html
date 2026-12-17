@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Save, reopen and recover · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html" aria-current="page">Designer</a><a href="../html/runtime.html">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">Designer <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>Get started</h3><a href="../index.html">Gluonix Designer</a><a href="../html/install.html">Install and launch</a><a href="../html/agent.html">Agent access with MCP</a><a href="../html/groups.html">Editor groups and floating tools</a><a href="../html/studio.html">Studio commands and workspace</a><a href="../html/templates.html">Try the Python examples</a><a href="../html/tour.html">Tour the workspace</a><a href="../html/counter.html">Make a counter</a><a href="../html/template-catalog.html">Built-in template catalog</a><h3>Python</h3><a href="../html/template-code.html">Writing a template class</a><h3>Get started</h3><a href="../html/template-library.html">Reusable templates</a><h3>Build screens</h3><a href="../html/appearance.html">Automatic light and dark themes</a><a href="../html/components.html">Components and responsive layouts</a><a href="../html/containers.html">Panes, tabs and command search</a><a href="../html/layout.html">Place, resize and align</a><a href="../html/parent-child.html">Parents, children and duplicate panels</a><a href="../html/inputs.html">Forms and navigation</a><a href="../html/keyboard.html">On-screen keyboards</a><a href="../html/pickers.html">Color, date and time pickers</a><a href="../html/properties.html">Edit properties and images</a><a href="../html/tree.html">Tree rows and tooltips</a><a href="../html/screens.html">Screen navigation</a><a href="../html/events.html">Events and the code editor</a><a href="../html/python-files.html">Python tabs, Find and Replace</a><h3>Project files</h3><a href="../html/compare.html">Compare designs and copy between projects</a><a href="../html/projects.html" aria-current="page">Save, reopen and recover</a><h3>Troubleshooting</h3><a href="../html/debug.html">Debug a running project</a><h3>Write Python</h3><a href="../html/development.html">Development tools</a><h3>Get started</h3><a href="../html/graphics.html">Native graphics and Mesa</a><h3>Project files</h3><a href="../html/trouble.html">Troubleshooting and shortcuts</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>Designer</span> / Project files</div>
+<article><h1>Save, reopen and recover</h1><p>Choose <strong>Save</strong> and enter a name such as <code>Camera</code>. Set <strong>Location</strong> to the parent folder. Designer creates <code>Camera/Main.py</code> and a Python file for each screen. Keep the whole Camera folder together.</p>
+<p><strong>New</strong>, first <strong>Save</strong> and <strong>Save as</strong> let you choose a name and parent folder. Native Designer offers <strong>Browse</strong>. Web Designer saves inside the host workspace configured with <code>--projects</code>. Use a relative path there or a full path inside the workspace. To take a ZIP to your computer, save the project and search Studio for <strong>Download project</strong>. Later saves update the chosen project. To keep a separate copy, choose <strong>Save as</strong> and a free destination.</p>
+<p>Use <strong>New</strong> or <strong>Open</strong> to keep several projects in tabs. See <a href="../html/compare.html">Compare designs and copy between projects</a>. For a database-backed design or runtime, use <strong>Open</strong> and <strong>Import 7.x folder</strong> to <a href="../html/migration.html">create a converted copy</a>.</p>
+<h2 id="what-to-keep-in-git">What to keep in Git</h2>
+<p>Designer writes generated properties in a consistent order and uses separate lines for individual values. After an older project is first saved, you may see a one-time formatting diff. Review that change separately from design edits. Moving a widget by one pixel should then affect only the relevant coordinate. Widget stacking order, screen order and application data sequences stay intact. Designer skips unchanged files. See <a href="../html/development.html">Source Control and terminal commands</a>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What belongs there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Main.py</code></td>
+<td>The application name, screen and script lists, launcher and custom startup code.</td>
+</tr>
+<tr>
+<td><code>Screens/Main.py</code></td>
+<td>The Main screen, its widget tree, properties, event mappings and custom code. Each extra screen gets its own file.</td>
+</tr>
+<tr>
+<td><code>Components/Order_Card.py</code></td>
+<td>An optional <a href="../html/components.html">linked frame definition</a> with its custom Python.</td>
+</tr>
+<tr>
+<td><code>Scripts/Helpers.py</code></td>
+<td>An optional file created with <strong>+</strong> in <a href="../html/python-files.html">Code</a>.</td>
+</tr>
+<tr>
+<td><code>Assets/</code></td>
+<td>Referenced images. Include any extra resources your own Python needs separately.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Track these files in your application repository. Keep private sessions, recovery files and previews local. Use <code>python -B Designer.py --projects "My apps"</code> to choose a different parent folder for new projects.</p>
+<h2 id="edit-outside-designer">Edit outside Designer</h2>
+<ol>
+<li>Save the project. For a separate copy choose <strong>Save as</strong> and a fresh name. Use letters, numbers, spaces, underscores and hyphens.</li>
+<li>Add Python below <code># --- Custom Python ---</code> in Main.py or a screen file. The Code tabs show that portion. Helper tabs show the complete file. Keep the generated launcher and markers intact.</li>
+<li>Designer reads the class declarations without running them. You can change literal widget values such as <code>Width=220</code>. Keep the widget IDs and parent paths intact. Leave the declaration area to Designer for structural changes. Saving regenerates that area, including formatting and comments. Arbitrary Python scripts cannot be opened as visual designs.</li>
+<li>Choose <strong>Open</strong> again to load disk changes into a clean tab. If the tab also has edits, use <strong>Save as</strong> before merging. Designer checks the saved project before it writes over a changed file.</li>
+<li>Choose <strong>Check syntax</strong>, review the code and test both targets. Only run trusted projects.</li>
+</ol>
+<h2 id="recover-work">Recover work</h2>
+<p>Designer takes a recovery snapshot of changed project data approximately every four seconds under <code>Temp/Recovery</code>. Use <strong>Open</strong> and find a <strong>Recover</strong> entry in the same project folder. Keep the original image files available. Check the contents and save the recovered copy with a new name. A normal save clears that session's draft. Apply property edits before changing selections.</p>
+<h2 id="reopen-a-folder">Reopen a folder</h2>
+<pre><code class="language-powershell">python -B Designer.py &quot;Projects/Camera&quot;
+python -B Designer.py &quot;Projects/Camera/Main.py&quot; --base WB
+</code></pre>
+<p>Use <strong>Open</strong> to import an <a href="../html/export.html">exported application</a> from the list or choose its folder. It opens as a copy. Save under a new name to keep your edits.</p></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/compare.html">←  Compare designs and copy between projects</a></div><div><a href="../html/debug.html">Debug a running project  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#what-to-keep-in-git">What to keep in Git</a><a href="#edit-outside-designer">Edit outside Designer</a><a href="#recover-work">Recover work</a><a href="#reopen-a-folder">Reopen a folder</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

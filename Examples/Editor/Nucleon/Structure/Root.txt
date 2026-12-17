@@ -1,7 +1,0 @@
-
-      Root
-          Choice
-          Canvas
-          Option
-              Label
-              Value

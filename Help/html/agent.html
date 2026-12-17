@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent access with MCP · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html" aria-current="page">Designer</a><a href="../html/runtime.html">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">Designer <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>Get started</h3><a href="../index.html">Gluonix Designer</a><a href="../html/install.html">Install and launch</a><a href="../html/agent.html" aria-current="page">Agent access with MCP</a><a href="../html/groups.html">Editor groups and floating tools</a><a href="../html/studio.html">Studio commands and workspace</a><a href="../html/templates.html">Try the Python examples</a><a href="../html/tour.html">Tour the workspace</a><a href="../html/counter.html">Make a counter</a><a href="../html/template-catalog.html">Built-in template catalog</a><h3>Python</h3><a href="../html/template-code.html">Writing a template class</a><h3>Get started</h3><a href="../html/template-library.html">Reusable templates</a><h3>Build screens</h3><a href="../html/appearance.html">Automatic light and dark themes</a><a href="../html/components.html">Components and responsive layouts</a><a href="../html/containers.html">Panes, tabs and command search</a><a href="../html/layout.html">Place, resize and align</a><a href="../html/parent-child.html">Parents, children and duplicate panels</a><a href="../html/inputs.html">Forms and navigation</a><a href="../html/keyboard.html">On-screen keyboards</a><a href="../html/pickers.html">Color, date and time pickers</a><a href="../html/properties.html">Edit properties and images</a><a href="../html/tree.html">Tree rows and tooltips</a><a href="../html/screens.html">Screen navigation</a><a href="../html/events.html">Events and the code editor</a><a href="../html/python-files.html">Python tabs, Find and Replace</a><h3>Project files</h3><a href="../html/compare.html">Compare designs and copy between projects</a><a href="../html/projects.html">Save, reopen and recover</a><h3>Troubleshooting</h3><a href="../html/debug.html">Debug a running project</a><h3>Write Python</h3><a href="../html/development.html">Development tools</a><h3>Get started</h3><a href="../html/graphics.html">Native graphics and Mesa</a><h3>Project files</h3><a href="../html/trouble.html">Troubleshooting and shortcuts</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>Designer</span> / Get started</div>
+<article><h1>Agent access with MCP</h1><p>An MCP client can inspect the current project and navigate the open Designer on TK or WB. Give it edit access to build screens and write Python in the same tabs you use. Access starts <strong>off</strong>.</p>
+<h2 id="connect-a-client">Connect a client</h2>
+<ol>
+<li>For a source checkout, install the <a href="../html/install.html">standard requirements</a> and run <code>python -m pip install "mcp&gt;=1.23,&lt;3"</code> with the Python interpreter the client will use. For a published release, use <code>python -m pip install "GluonixDesigner[agent]==10.1.0"</code>. The normal Designer and exported apps do not require MCP.</li>
+<li>Open the project in Designer. Choose <strong>Studio + → Agent access</strong> and select a permission level. Check the MCP indicator in the lower left.</li>
+<li>In your agent client, add a local <strong>stdio</strong> server. Use an absolute Python executable, the Gluonix source folder as the working directory and the arguments shown below. Replace the example paths for your installation. The client launches the server. No URL or browser sign-in is required.</li>
+<li>Ask the agent to inspect the open screen, explain its controls and select one by name. Check the selection and the operation name in Output before granting more access.</li>
+</ol>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;gluonix&quot;: {
+      &quot;command&quot;: &quot;C:/Example/Python/python.exe&quot;,
+      &quot;cwd&quot;: &quot;C:/Example/Gluonix&quot;,
+      &quot;args&quot;: [&quot;-B&quot;, &quot;-m&quot;, &quot;App.A_MCP&quot;]
+    }
+  }
+}
+</code></pre>
+<p>Clients use different configuration formats. For a Designer installation built with the <code>agent</code> extra, use the installed <code>GluonixAgent</code> command with no arguments. Keep the client and Designer on the same computer and operating system account.</p>
+<h2 id="choose-access">Choose access</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>What a connected client can do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inspect and navigate</td>
+<td>Read project screens, properties and unsaved Python, list widget options, check design issues, select widgets and open Design, Code or Split.</td>
+</tr>
+<tr>
+<td>Edit</td>
+<td>Also open a new project tab, add screens, add or edit controls, remove unlocked leaf controls, edit bindings and replace Python source. Normal recovery and configured autosave still apply.</td>
+</tr>
+<tr>
+<td>Edit and save</td>
+<td>Also save through Designer. A new project creates a new folder under the configured projects folder. A name collision or external change requires review in Designer.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Use only trusted local clients.</strong> While access is enabled, processes that can read the current account's <code>~/.gluonix/agent.json</code> can connect to the local Designer. Keep this temporary access file private. The most recently enabled window receives connections. An agent provider may receive any project data its client reads. To work without sharing existing sources, start with an empty project and disable independent file and shell access in the client.</p>
+<p>Select the <strong>MCP</strong> indicator and choose <strong>Disconnect agent</strong> to revoke access. Switching to a different project manually or closing Designer also ends access. A new project created by the agent becomes its active tab. Reconnect explicitly to work on another existing project.</p>
+<h2 id="build-and-check">Build and check</h2>
+<p>Try asking the agent to create a counter with an Add button, a Reset button and a label. Ask it to inspect and audit the result before saving. Each accepted screen edit appears on the canvas and creates one undo step. Updates use the revision returned by Designer. If you edit during a request, ask the agent to inspect again before retrying. Finish any open dialog or pending property edit first.</p>
+<p>Use <strong>Live property updates</strong> for supported visual changes in an explicitly started <a href="../html/debug.html">preview</a>. New widgets, structural changes and Python require a fresh Run. Agent saves do not restart your preview. Review generated Python before you run it.</p>
+<p>The server has no shell, package installation, source-tree browsing, Git, build, deployment or Run tool. It cannot simulate runtime clicks. The design audit checks static references, handlers and layout bounds. Exercise the app to check behavior.</p>
+<h2 id="tool-reference">Tool reference</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inspect_designer</code></td>
+<td>Read the current revision and screen. Request an exact source name to read its Python.</td>
+</tr>
+<tr>
+<td><code>widget_catalog</code></td>
+<td>List available kinds or inspect defaults and editable fields.</td>
+</tr>
+<tr>
+<td><code>navigate</code></td>
+<td>Open a screen and optionally select a widget by full path.</td>
+</tr>
+<tr>
+<td><code>new_app</code></td>
+<td>Open a blank Main screen in another tab.</td>
+</tr>
+<tr>
+<td><code>edit_screen</code></td>
+<td>Apply one batch of properties, widgets, events and optional screen Python. Create parent paths first. Removing a widget keeps its Python.</td>
+</tr>
+<tr>
+<td><code>edit_source</code></td>
+<td>Replace one listed Python buffer after a syntax check.</td>
+</tr>
+<tr>
+<td><code>audit_design</code></td>
+<td>Review routes, missing handlers and potential clipping at different window sizes.</td>
+</tr>
+<tr>
+<td><code>undo_edit</code></td>
+<td>Reverse the last agent edit if no other edit intervened.</td>
+</tr>
+<tr>
+<td><code>save_app</code></td>
+<td>Save the active project with explicit save access.</td>
+</tr>
+</tbody>
+</table></div></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/install.html">←  Install and launch</a></div><div><a href="../html/groups.html">Editor groups and floating tools  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#connect-a-client">Connect a client</a><a href="#choose-access">Choose access</a><a href="#build-and-check">Build and check</a><a href="#tool-reference">Tool reference</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

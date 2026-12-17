@@ -1,5 +1,0 @@
-
-      Root
-          Canvas
-          Add
-          Output

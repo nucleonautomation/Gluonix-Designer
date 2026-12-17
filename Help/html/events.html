@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Events and the code editor · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html" aria-current="page">Designer</a><a href="../html/runtime.html">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">Designer <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>Get started</h3><a href="../index.html">Gluonix Designer</a><a href="../html/install.html">Install and launch</a><a href="../html/agent.html">Agent access with MCP</a><a href="../html/groups.html">Editor groups and floating tools</a><a href="../html/studio.html">Studio commands and workspace</a><a href="../html/templates.html">Try the Python examples</a><a href="../html/tour.html">Tour the workspace</a><a href="../html/counter.html">Make a counter</a><a href="../html/template-catalog.html">Built-in template catalog</a><h3>Python</h3><a href="../html/template-code.html">Writing a template class</a><h3>Get started</h3><a href="../html/template-library.html">Reusable templates</a><h3>Build screens</h3><a href="../html/appearance.html">Automatic light and dark themes</a><a href="../html/components.html">Components and responsive layouts</a><a href="../html/containers.html">Panes, tabs and command search</a><a href="../html/layout.html">Place, resize and align</a><a href="../html/parent-child.html">Parents, children and duplicate panels</a><a href="../html/inputs.html">Forms and navigation</a><a href="../html/keyboard.html">On-screen keyboards</a><a href="../html/pickers.html">Color, date and time pickers</a><a href="../html/properties.html">Edit properties and images</a><a href="../html/tree.html">Tree rows and tooltips</a><a href="../html/screens.html">Screen navigation</a><a href="../html/events.html" aria-current="page">Events and the code editor</a><a href="../html/python-files.html">Python tabs, Find and Replace</a><h3>Project files</h3><a href="../html/compare.html">Compare designs and copy between projects</a><a href="../html/projects.html">Save, reopen and recover</a><h3>Troubleshooting</h3><a href="../html/debug.html">Debug a running project</a><h3>Write Python</h3><a href="../html/development.html">Development tools</a><h3>Get started</h3><a href="../html/graphics.html">Native graphics and Mesa</a><h3>Project files</h3><a href="../html/trouble.html">Troubleshooting and shortcuts</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>Designer</span> / Build screens</div>
+<article><h1>Events and the code editor</h1><p>Events connect a widget to a named Python function. A saved mapping such as <code>On_Click → Add_Glass</code> tells the runtime which function to call.</p>
+<p><img alt="Events for the Add button with its Add_Glass handler" src="../assets/images/events.png" /></p>
+<h2 id="connect-or-disconnect">Connect or disconnect</h2>
+<ol>
+<li>Select the widget and choose <strong>Events</strong>.</li>
+<li>Click <strong>+ Handler</strong> for the event. Designer adds a function when needed and opens Code.</li>
+<li>Replace the generated pass statement. Preserve the function name and its three arguments.</li>
+<li>Choose <strong>Design</strong> and run. The design surface uses pointer input for editing.</li>
+<li>To detach a mapping, press <strong>×</strong> beside it. The Python function remains available to other widgets.</li>
+</ol>
+<p>When you <a href="../html/layout.html">delete a widget</a>, Designer checks its event mappings for unused handlers. Shared functions stay in the project. You can keep or remove an edited handler that has no other known use.</p>
+<p>To add an action visually, click the small <strong>+</strong> beside the event. Choose <strong>Widget and code</strong> to open the Python handler or change a widget. <strong>Window</strong> contains actions such as maximize and close. <strong>Screens and themes</strong> lists destinations and palettes. When an action is added to an event with an existing handler, that handler runs first.</p>
+<h2 id="pick-an-event">Pick an event</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Click, Release</td>
+<td>Start a command on press or finish it on release.</td>
+</tr>
+<tr>
+<td>Double Click, Right Click</td>
+<td>Open a detailed view or a context menu.</td>
+</tr>
+<tr>
+<td>Change</td>
+<td>React to changes in a value control such as Entry.</td>
+</tr>
+<tr>
+<td>Hover In, Hover Out</td>
+<td>Update a hint while the pointer is over the widget.</td>
+</tr>
+<tr>
+<td>Key</td>
+<td>Inspect a keyboard event when the control has focus.</td>
+</tr>
+<tr>
+<td>Focus In, Focus Out</td>
+<td>Display guidance or validate an input when focus moves.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Support and event fields vary by control. A callback can receive None when a control reports a programmatic update. Prefer reading the named control directly when possible.</p>
+<h2 id="jump-between-a-widget-and-its-code">Jump between a widget and its code</h2>
+<p>Select <strong>Add</strong> in the water tracker, choose <strong>Code</strong>, then <strong>Widget code</strong>. Designer selects <code>Add_Glass</code> in its file. You can also right-click a widget in Design and choose <strong>Go to widget code</strong>.</p>
+<p><img alt="Widget code selects Add_Glass in Screens/Main.py with Add highlighted in Explorer" src="../assets/images/code.png" /></p>
+<ul>
+<li>If the widget has several handlers, choose an event. For a widget without a handler, Designer looks for references such as <code>Root.Main.Summary.Count</code>. If neither exists, you can open the screen file or explicitly create a handler.</li>
+<li>To go back, place the cursor on a widget path or inside a connected handler and choose <strong>Show widget</strong>. A path on the line takes priority. If several widgets share the handler, choose the screen and widget from the list. In Split, a match on the current screen stays beside your code.</li>
+<li>Designer reads the source without running it. Unfinished Python and names computed at runtime can prevent a match. Use <a href="../html/python-files.html">project search</a> to look for the name directly.</li>
+</ul>
+<p>Save, Export and Run collect all files. The workspace Undo and Redo actions track up to 100 changes.</p>
+<h2 id="insert-a-widget-call">Insert a widget call</h2>
+<p>Type a dot after a screen, frame or control to see its children and methods. Use Tab or Enter to accept. See <a href="../html/parent-child.html">Parents and children</a> for working examples.</p>
+<p>Place the cursor inside a function that receives <code>Root</code>. In a new project, choose <strong>On_Start</strong> in the Code toolbar. Designer opens the startup function or creates it and selects <code>pass</code> so the first call replaces it. Startup runs after Designer connects the saved events.</p>
+<p>Choose <strong>Insert code</strong> or press <strong>Ctrl+Space</strong>. Clicking a widget in <strong>Explorer</strong> while Code is open also opens the picker for that widget.</p>
+<p><img alt="The Bind tab shows the existing Add_Glass handler, an inline binding and the Open handler button" src="../assets/images/code-picker.png" /></p>
+<ol>
+<li>Find a control by widget name, type or screen on the left. All screens in the project are available.</li>
+<li>Choose <strong>Methods</strong>, <strong>Bind</strong> or <strong>Options</strong>. Filter by name on the right. The arrows above each list change pages.</li>
+<li>Review the preview and choose <strong>Insert</strong>. The expression replaces the selected text or goes at the cursor. Type over the highlighted argument. <strong>Insert name</strong> inserts only the widget reference, such as <code>Root.Main.Summary.Count</code>.</li>
+<li>Use <strong>Undo</strong> in the Code toolbar to reverse the insertion. While searching, use Up and Down to choose a row, Enter to confirm and Escape to cancel.</li>
+</ol>
+<p>Try typing <code>Root.Main.Summary.Count.Se</code> in the water tracker and pressing <strong>Ctrl+Space</strong>, then Enter. Designer completes the <code>Set</code> call and selects its value. Replace that value with <code>"Ready"</code>. The result is <code>Root.Main.Summary.Count.Set("Ready")</code>. Choosing <strong>Options</strong> and filtering for <code>Foreground</code> gives a <code>Config</code> call with the current design color or the widget default.</p>
+<h2 id="choose-a-binding">Choose a binding</h2>
+<p>For a project event, choose <strong>Create handler</strong> to connect a named function and jump to its body. <strong>Open handler</strong> jumps to the existing function. These actions update or reuse the Events mapping without inserting a second binding at the cursor.</p>
+<p>For a binding controlled by Python, choose <strong>Insert</strong> on the Bind tab. Replace <code>None</code> in the generated lambda with an expression. Some widgets supply a different number of arguments, so the picker uses <code>*Args</code> for those callbacks. Place the binding in <code>On_Start</code> to register it once per application instance.</p>
+<pre><code class="language-python">def On_Start(Root):
+    Root.Main.Add.Bind(On_Hover_In=lambda Event: Root.Main.Hint.Set(&quot;Click to add a glass&quot;))
+</code></pre>
+<p>A direct binding can replace an existing handler for the same event. Check the connected name in the Bind list before inserting one.</p>
+<p>For initialization, define <a href="../html/callbacks.html">On_Start</a>. To control a widget after renaming it, review <a href="../html/renaming.html">Names and references</a>.</p></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/screens.html">←  Screen navigation</a></div><div><a href="../html/python-files.html">Python tabs, Find and Replace  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#connect-or-disconnect">Connect or disconnect</a><a href="#pick-an-event">Pick an event</a><a href="#jump-between-a-widget-and-its-code">Jump between a widget and its code</a><a href="#insert-a-widget-call">Insert a widget call</a><a href="#choose-a-binding">Choose a binding</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

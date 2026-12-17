@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Place, resize and align · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html" aria-current="page">Designer</a><a href="../html/runtime.html">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">Designer <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>Get started</h3><a href="../index.html">Gluonix Designer</a><a href="../html/install.html">Install and launch</a><a href="../html/agent.html">Agent access with MCP</a><a href="../html/groups.html">Editor groups and floating tools</a><a href="../html/studio.html">Studio commands and workspace</a><a href="../html/templates.html">Try the Python examples</a><a href="../html/tour.html">Tour the workspace</a><a href="../html/counter.html">Make a counter</a><a href="../html/template-catalog.html">Built-in template catalog</a><h3>Python</h3><a href="../html/template-code.html">Writing a template class</a><h3>Get started</h3><a href="../html/template-library.html">Reusable templates</a><h3>Build screens</h3><a href="../html/appearance.html">Automatic light and dark themes</a><a href="../html/components.html">Components and responsive layouts</a><a href="../html/containers.html">Panes, tabs and command search</a><a href="../html/layout.html" aria-current="page">Place, resize and align</a><a href="../html/parent-child.html">Parents, children and duplicate panels</a><a href="../html/inputs.html">Forms and navigation</a><a href="../html/keyboard.html">On-screen keyboards</a><a href="../html/pickers.html">Color, date and time pickers</a><a href="../html/properties.html">Edit properties and images</a><a href="../html/tree.html">Tree rows and tooltips</a><a href="../html/screens.html">Screen navigation</a><a href="../html/events.html">Events and the code editor</a><a href="../html/python-files.html">Python tabs, Find and Replace</a><h3>Project files</h3><a href="../html/compare.html">Compare designs and copy between projects</a><a href="../html/projects.html">Save, reopen and recover</a><h3>Troubleshooting</h3><a href="../html/debug.html">Debug a running project</a><h3>Write Python</h3><a href="../html/development.html">Development tools</a><h3>Get started</h3><a href="../html/graphics.html">Native graphics and Mesa</a><h3>Project files</h3><a href="../html/trouble.html">Troubleshooting and shortcuts</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>Designer</span> / Build screens</div>
+<article><h1>Place, resize and align</h1><p>The artboard shows one screen at a time. The selected screen's <strong>Width</strong> and <strong>Height</strong> are the design dimensions. Zoom changes how you see those pixels.</p>
+<h2 id="position-a-widget">Position a widget</h2>
+<p>Drag from Toolbox to put a widget near the pointer. Clicking a toolbox item inserts it near the center. Click the body of a widget or container to select it. Drag the four-way grip on the selection rectangle to move it. Drag a corner to resize. The outline follows during the drag. Press Esc to cancel. Type exact <strong>Left</strong>, <strong>Top</strong>, <strong>Width</strong> and <strong>Height</strong> values for precise positioning.</p>
+<p><strong>Snap</strong> rounds movement in four-pixel increments. To nudge a selection, give the design surface focus and press an arrow key. Hold Shift for ten pixels. Move carefully near a parent's edge because children can be clipped.</p>
+<p><img alt="A frame selected with its move grip above the outline and four resize handles" src="../assets/images/selection.png" /></p>
+<h2 id="work-with-frames">Work with frames</h2>
+<p>Insert a Frame and then click a toolbox item with the Frame selected. You can also drop a control onto the frame. Explorer indents the child. The child's Left and Top are offsets from the parent. Moving the parent moves the children. Renaming the frame updates those parent references.</p>
+<p>Copying or duplicating a frame <a href="../html/parent-child.html">preserves its child names</a>. Only a conflicting name under the destination parent changes. The copied controls retain their event mappings. Check callbacks that refer to the original controls by name before using both copies.</p>
+<h2 id="copy-between-screens">Copy between screens</h2>
+<p>Right-click a selected widget or container and choose <strong>Copy</strong> or <strong>Cut</strong>. Switch screens, then right-click the destination container or blank screen and choose <strong>Paste</strong>. The same commands work for a group. Ctrl+C, Ctrl+X and Ctrl+V work with the design surface focused. Right-click also offers Undo, Redo, Duplicate, Delete and Templates.</p>
+<p><img alt="Context menu for two selected buttons with a shared move grip" src="../assets/images/context-menu.png" /></p>
+<h2 id="delete-a-widget-or-container">Delete a widget or container</h2>
+<p>Select one or more controls and press <strong>Delete</strong>. A container includes all its children. Designer removes unused, unchanged handler stubs and starter handlers along with the controls. <strong>Cut</strong> keeps the Python available for Paste.</p>
+<p>If you edited a handler or template class, review the names and files in the dialog. <strong>Delete controls and code</strong> removes the listed code. <strong>Delete controls only</strong> keeps the Python. Press <strong>Esc</strong> to cancel.</p>
+<p><img alt="Delete Add dialog listing the edited Add_Glass handler and Screens/Main.py" src="../assets/images/delete-controls.png" /></p>
+<p>Designer keeps handlers used by other controls, shortcuts or recognizable Python calls. It warns about remaining widget references and leaves those lines for you to edit. Check names constructed at runtime yourself. Unfinished or ambiguous definitions are left in place.</p>
+<p>Designer keeps the project entry point and screen files. An extra script can be removed when the deleted code was its only content and no other use was found. <strong>Save</strong> updates the project folder. One <strong>Undo</strong> restores the controls and removed Python together. If you already saved, save again after Undo to restore the files on disk.</p>
+<h2 id="choose-a-layout">Choose a layout</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>How Designer positions the control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Place</td>
+<td>Uses your pixel coordinates. This is the starting mode for inserted controls.</td>
+</tr>
+<tr>
+<td>Flow</td>
+<td>Stacks Flow siblings vertically in insertion order with 12 pixels of inset and an 8-pixel gap.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Find <strong>Mode</strong> in Properties and use the arrow to switch. Dragging a Flow item switches it to Place. Avoid overlapping placed controls with the flow column. Direct UI also has its own layout behavior. <a href="../html/direct-layout.html">See direct layout</a>.</p>
+<h2 id="align-and-zoom">Align and zoom</h2>
+<p>Hold Ctrl and drag with the left mouse button from empty space in a container or on the screen. Surround sibling widgets or containers in the same pane. Use the shared move grip to move them together. Only fully enclosed, visible, unlocked children are added. Hold Ctrl or Shift to keep the current selection. Ctrl-click or Shift-click individual controls on the canvas or in Explorer to toggle them. On the canvas, Ctrl+A selects unlocked siblings in the current pane. Esc clears the selection.</p>
+<p>The last selection has a violet outline. The other controls have teal outlines. Choose <strong>Align</strong> to match the reference's left, right, top, bottom, horizontal center, vertical center, both centers, width, height or size. Controls with different sizes keep their dimensions during alignment. <strong>Arrange</strong> also lets you group, lock, change stacking order, center the selection within its parent or remove gaps. Use at least three controls to distribute equal gaps between the two outer controls. One Undo reverses the arrangement. While dragging, watch the alignment guides and the status bar for distances to nearby siblings. Groups keep their spacing at the parent's edge.</p>
+<p>Use Place mode and choose visible siblings in the same pane. Return to Design size before arranging them. A message in Output explains when a change would clip a control or leave too little room.</p>
+<p>Hold Ctrl and roll the mouse wheel over the design to zoom around the pointer. Drag the dotted background to pan. <strong>Fit</strong> or Ctrl+0 on the canvas recenters it. <strong>Zoom to selection</strong> frames all visible selected controls. These operations preserve screen size, widget geometry and project history. In the code editor, Ctrl+wheel changes only the editing font and Ctrl+0 resets it to 15 px.</p></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/containers.html">←  Panes, tabs and command search</a></div><div><a href="../html/parent-child.html">Parents, children and duplicate panels  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#position-a-widget">Position a widget</a><a href="#work-with-frames">Work with frames</a><a href="#copy-between-screens">Copy between screens</a><a href="#delete-a-widget-or-container">Delete a widget or container</a><a href="#choose-a-layout">Choose a layout</a><a href="#align-and-zoom">Align and zoom</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

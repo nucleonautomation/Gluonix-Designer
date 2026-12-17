@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI.Scene · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html">Designer</a><a href="../html/runtime.html">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html" aria-current="page">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">UI reference <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>Start here</h3><a href="../html/reference.html">Class and method index</a><h3>Windows and layout</h3><a href="../html/ui-gui.html">GUI</a><a href="../html/ui-popup.html">Popup</a><a href="../html/ui-frame.html">Frame</a><a href="../html/ui-splitter.html">Splitter</a><a href="../html/ui-dock.html">Dock</a><a href="../html/ui-workspace.html">Workspace</a><a href="../html/ui-document_tabs.html">Document_Tabs</a><a href="../html/ui-dock_manager.html">Dock_Manager</a><a href="../html/ui-tabs.html">Tabs</a><a href="../html/ui-accordion.html">Accordion</a><a href="../html/ui-command_palette.html">Command_Palette</a><a href="../html/ui-line.html">Line</a><a href="../html/ui-menu.html">Menu</a><h3>Text and actions</h3><a href="../html/ui-label.html">Label</a><a href="../html/ui-button.html">Button</a><a href="../html/ui-entry.html">Entry</a><a href="../html/ui-text.html">Text</a><a href="../html/ui-code.html">Code</a><a href="../html/ui-compound.html">Compound</a><h3>Pickers</h3><a href="../html/ui-color_picker.html">Color_Picker</a><a href="../html/ui-date_picker.html">Date_Picker</a><a href="../html/ui-time_picker.html">Time_Picker</a><a href="../html/ui-date_time_picker.html">Date_Time_Picker</a><h3>Fields and keyboards</h3><a href="../html/ui-number.html">Number</a><a href="../html/ui-combo_box.html">Combo_Box</a><a href="../html/ui-masked_entry.html">Masked_Entry</a><a href="../html/ui-tags.html">Tags</a><a href="../html/ui-font_picker.html">Font_Picker</a><a href="../html/ui-property_grid.html">Property_Grid</a><a href="../html/ui-toolbar.html">Toolbar</a><a href="../html/ui-status_bar.html">Status_Bar</a><a href="../html/ui-breadcrumb.html">Breadcrumb</a><a href="../html/ui-led.html">LED</a><a href="../html/ui-keyboard.html">Keyboard</a><a href="../html/ui-number_pad.html">Number_Pad</a><h3>Choices and values</h3><a href="../html/ui-check.html">Check</a><a href="../html/ui-switch.html">Switch</a><a href="../html/ui-radio.html">Radio</a><a href="../html/ui-variable.html">Variable</a><a href="../html/ui-select.html">Select</a><a href="../html/ui-list.html">List</a><a href="../html/ui-scale.html">Scale</a><a href="../html/ui-knob.html">Knob</a><a href="../html/ui-bar.html">Bar</a><a href="../html/ui-circular.html">Circular</a><h3>Data and diagrams</h3><a href="../html/ui-tree.html">Tree</a><a href="../html/ui-table.html">Table</a><a href="../html/ui-terminal.html">Terminal</a><a href="../html/ui-log.html">Log</a><a href="../html/ui-chart.html">Chart</a><a href="../html/ui-flowchart.html">Flowchart</a><h3>Media and utilities</h3><a href="../html/ui-image.html">Image</a><a href="../html/ui-dynamic.html">Dynamic</a><a href="../html/ui-editor.html">Editor</a><a href="../html/ui-scene.html" aria-current="page">Scene</a><a href="../html/ui-explorer.html">Explorer</a><a href="../html/ui-network.html">Network</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>UI reference</span> / Media and utilities</div>
+<article><h1>UI.Scene</h1><p class="lead">View 3D geometry, meshes and point clouds.</p><p>The Designer uses a placeholder so the artboard retains drag gestures. Run with a working OpenGL 3.3 driver on Windows or WebGL 2 in the browser. If the runtime shows an unavailable label, Scene methods will not be present on it. Check with hasattr before calling Add_Box.</p>
+<h2 id="constructor">Constructor</h2><span class="badge">Toolbox and Python</span>
+<pre><code>UI.Scene(Main, *args, **kwargs)</code></pre>
+<h2 id="example">Working example</h2>
+<pre><code class="language-python">import UI
+
+Root = UI.GUI(Base=&quot;TK&quot;, Title=&quot;Gluonix&quot;, Width=600, Height=380,
+              IP=&quot;127.0.0.1&quot;, Port=0, HTTPS=False)
+
+def _Build():
+    Scene = UI.Scene(Root, Left=20, Top=20, Width=480, Height=300).Create()
+    Scene.Add_Box(Width=1, Depth=1, Height=1, Color=&#x27;#5549E8&#x27;)
+    Scene.Reset_Camera()
+
+Root.Page(_Build)
+Root.Start()</code></pre>
+<p>Change Base to WB for a browser session. <a href="../html/direct.html">Python setup</a></p>
+<div class="filters"><input id="member" type="search" aria-label="Filter methods and options" placeholder="Filter methods and options">
+<button data-mode="TK" aria-pressed="true">TK</button><button data-mode="WB" aria-pressed="false">WB</button></div>
+<small id="count" role="status"></small>
+<h2 id="methods">Methods</h2>
+<section class="member" id="methods-Add_Arrow_3D" data-for="TK WB">
+<a class="hash" aria-label="Link to Add_Arrow_3D" href="#methods-Add_Arrow_3D">#</a>
+<div data-for="TK WB"><code><b>Add_Arrow_3D</b>(Point_A=None, Point_B=None, Name=False, Color=None, Opacity=None, Line_Width=3.0, Points=None, X1=None, Y1=None, Z1=None, X2=None, Y2=None, Z2=None, RX=0.0, RY=0.0, RZ=0.0, Rotation=None, Scale=None, Radius=None, Size=None, Degrees=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Add_Box" data-for="TK WB">
+<a class="hash" aria-label="Link to Add_Box" href="#methods-Add_Box">#</a>
+<div data-for="TK WB"><code><b>Add_Box</b>(Center=None, Size=None, Width=None, Depth=None, Height=None, Name=False, Color=None, Opacity=None, Edge_Color=None, Edge_Opacity=None, X=None, Y=None, Z=None, RX=0.0, RY=0.0, RZ=0.0, Rotation=None, Scale=None, Degrees=True, Wireframe=None, Line_Width=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Add_Cross_3D" data-for="TK WB">
+<a class="hash" aria-label="Link to Add_Cross_3D" href="#methods-Add_Cross_3D">#</a>
+<div data-for="TK WB"><code><b>Add_Cross_3D</b>(Center=None, Size=25.0, Name=False, Color=None, Opacity=None, X=None, Y=None, Z=None, RX=0.0, RY=0.0, RZ=0.0, Rotation=None, Scale=None, Line_Width=3.0, Axis_Colors=None, Degrees=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Add_Cylinder" data-for="TK WB">
+<a class="hash" aria-label="Link to Add_Cylinder" href="#methods-Add_Cylinder">#</a>
+<div data-for="TK WB"><code><b>Add_Cylinder</b>(Center=None, Radius=1.0, Height=1.0, Axis=&#x27;Z&#x27;, Name=False, Color=None, Opacity=None, Edge_Color=None, Edge_Opacity=None, X=None, Y=None, Z=None, RX=0.0, RY=0.0, RZ=0.0, Rotation=None, Scale=None, Segments=48, Degrees=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Add_GLTF" data-for="TK WB">
+<a class="hash" aria-label="Link to Add_GLTF" href="#methods-Add_GLTF">#</a>
+<div data-for="TK WB"><code><b>Add_GLTF</b>(Source, Name=False, Color=None, Opacity=None, Side=None, X=0.0, Y=0.0, Z=0.0, RX=0.0, RY=0.0, RZ=0.0, Scale=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Add_Line_3D" data-for="TK WB">
+<a class="hash" aria-label="Link to Add_Line_3D" href="#methods-Add_Line_3D">#</a>
+<div data-for="TK WB"><code><b>Add_Line_3D</b>(Point_A=None, Point_B=None, Name=False, Color=None, Opacity=None, Line_Width=3.0, Points=None, X1=None, Y1=None, Z1=None, X2=None, Y2=None, Z2=None, RX=0.0, RY=0.0, RZ=0.0, Rotation=None, Scale=None, Radius=None, Size=None, Degrees=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Add_OBJ" data-for="TK WB">
+<a class="hash" aria-label="Link to Add_OBJ" href="#methods-Add_OBJ">#</a>
+<div data-for="TK WB"><code><b>Add_OBJ</b>(Source, Name=False, Edges=True, Edge_Color=None, Edge_Opacity=None, Edge_Limit=None, X=0.0, Y=0.0, Z=0.0, RX=0.0, RY=0.0, RZ=0.0, Scale=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Add_Plane_3D" data-for="TK WB">
+<a class="hash" aria-label="Link to Add_Plane_3D" href="#methods-Add_Plane_3D">#</a>
+<div data-for="TK WB"><code><b>Add_Plane_3D</b>(Points=None, Center=None, Normal=None, Axis_X=None, Width=1.0, Height=1.0, Name=False, Color=None, Opacity=None, Line_Width=2.0, Radius=4.0, RX=0.0, RY=0.0, RZ=0.0, Rotation=None, Scale=None, Degrees=True, Fill=False, Wireframe=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Add_Point_3D" data-for="TK WB">
+<a class="hash" aria-label="Link to Add_Point_3D" href="#methods-Add_Point_3D">#</a>
+<div data-for="TK WB"><code><b>Add_Point_3D</b>(Center=None, Radius=4.0, Name=False, Color=None, Opacity=None, X=None, Y=None, Z=None, RX=0.0, RY=0.0, RZ=0.0, Rotation=None, Scale=None, Segments=18, Size=None, Line_Width=3.0, Degrees=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Add_Point_Cloud" data-for="TK WB">
+<a class="hash" aria-label="Link to Add_Point_Cloud" href="#methods-Add_Point_Cloud">#</a>
+<div data-for="TK WB"><code><b>Add_Point_Cloud</b>(Points, Name=False, Colors=None, Point_Size=None, Color=None, Point_Data=None, X=0.0, Y=0.0, Z=0.0, RX=0.0, RY=0.0, RZ=0.0, Rotation=None, Scale=None, Degrees=True, Intensity=None, Color_Source=&#x27;Solid&#x27;, Palette=&#x27;Grayscale&#x27;, Minimum=None, Maximum=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Add_Point_Cloud_Fast" data-for="TK WB">
+<a class="hash" aria-label="Link to Add_Point_Cloud_Fast" href="#methods-Add_Point_Cloud_Fast">#</a>
+<div data-for="TK WB"><code><b>Add_Point_Cloud_Fast</b>(Points, Name=False, Colors=None, Point_Size=None, Color=None, Point_Data=None, X=0.0, Y=0.0, Z=0.0, RX=0.0, RY=0.0, RZ=0.0, Rotation=None, Scale=None, Degrees=True, Intensity=None, Color_Source=&#x27;Solid&#x27;, Palette=&#x27;Grayscale&#x27;, Minimum=None, Maximum=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Add_Shape" data-for="TK WB">
+<a class="hash" aria-label="Link to Add_Shape" href="#methods-Add_Shape">#</a>
+<div data-for="TK WB"><code><b>Add_Shape</b>(Shape, Name=False, Color=None, Opacity=None, Edge_Color=None, Edge_Opacity=None, Degrees=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Add_Shape_3D" data-for="TK WB">
+<a class="hash" aria-label="Link to Add_Shape_3D" href="#methods-Add_Shape_3D">#</a>
+<div data-for="TK WB"><code><b>Add_Shape_3D</b>(Points=None, Center=None, Name=False, Color=None, Opacity=None, Line_Width=2.0, Radius=4.0, RX=0.0, RY=0.0, RZ=0.0, Rotation=None, Scale=None, Degrees=True, Fill=False, Wireframe=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Add_Sphere" data-for="TK WB">
+<a class="hash" aria-label="Link to Add_Sphere" href="#methods-Add_Sphere">#</a>
+<div data-for="TK WB"><code><b>Add_Sphere</b>(Center=None, Radius=1.0, Name=False, Color=None, Opacity=None, Edge_Color=None, Edge_Opacity=None, X=None, Y=None, Z=None, RX=0.0, RY=0.0, RZ=0.0, Rotation=None, Scale=None, Segments=48, Degrees=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Add_STL" data-for="TK WB">
+<a class="hash" aria-label="Link to Add_STL" href="#methods-Add_STL">#</a>
+<div data-for="TK WB"><code><b>Add_STL</b>(Source, Name=False, Wireframe=None, Edges=None, Edge_Color=None, Edge_Opacity=None, Edge_Limit=None, Color=None, Opacity=None, Side=None, X=0.0, Y=0.0, Z=0.0, RX=0.0, RY=0.0, RZ=0.0, Scale=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Add_Z_Height" data-for="TK WB">
+<a class="hash" aria-label="Link to Add_Z_Height" href="#methods-Add_Z_Height">#</a>
+<div data-for="TK WB"><code><b>Add_Z_Height</b>(Image, Name=False, X_Step=1.0, Y_Step=1.0, X_Offset=0.0, Y_Offset=0.0, Colors=None, Point_Size=None, Color=None, Image_Order=&#x27;XY&#x27;, X=0.0, Y=0.0, Z=0.0, RX=0.0, RY=0.0, RZ=0.0, Rotation=None, Scale=None, Degrees=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Align_Current_Face" data-for="TK WB">
+<a class="hash" aria-label="Link to Align_Current_Face" href="#methods-Align_Current_Face">#</a>
+<div data-for="TK WB"><code><b>Align_Current_Face</b>(Object_Id=False, Camera=None, Distance=None, Duration=0.35, Local_Radius=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Align_To_Face" data-for="TK WB">
+<a class="hash" aria-label="Link to Align_To_Face" href="#methods-Align_To_Face">#</a>
+<div data-for="TK WB"><code><b>Align_To_Face</b>(Object_Id=False, Camera=None, Distance=None, Duration=0.35, Local_Radius=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Align_To_Picked_Points" data-for="TK WB">
+<a class="hash" aria-label="Link to Align_To_Picked_Points" href="#methods-Align_To_Picked_Points">#</a>
+<div data-for="TK WB"><code><b>Align_To_Picked_Points</b>(Camera=None, Distance=None, Duration=0.35, Clear=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Align_To_Points" data-for="TK WB">
+<a class="hash" aria-label="Link to Align_To_Points" href="#methods-Align_To_Points">#</a>
+<div data-for="TK WB"><code><b>Align_To_Points</b>(Points, Camera=None, Distance=None, Duration=0.35)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Align_View_Direction" data-for="TK WB">
+<a class="hash" aria-label="Link to Align_View_Direction" href="#methods-Align_View_Direction">#</a>
+<div data-for="TK WB"><code><b>Align_View_Direction</b>(Camera=None, Distance=None, Duration=0.35)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Aligned_Face" data-for="TK WB">
+<a class="hash" aria-label="Link to Aligned_Face" href="#methods-Aligned_Face">#</a>
+<div data-for="TK WB"><code><b>Aligned_Face</b>()</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Aligned_Face_View" data-for="TK WB">
+<a class="hash" aria-label="Link to Aligned_Face_View" href="#methods-Aligned_Face_View">#</a>
+<div data-for="TK WB"><code><b>Aligned_Face_View</b>(Direction=&#x27;Top&#x27;, Distance=None, Duration=0.35)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Animate" data-for="TK WB">
+<a class="hash" aria-label="Link to Animate" href="#methods-Animate">#</a>
+<div data-for="TK WB"><code><b>Animate</b>(Widget=None, Hide=False, Thread=True)</code><small>From Base_Widget · TK WB</small></div>
+</section>
+<section class="member" id="methods-Animate_Cancel" data-for="TK WB">
+<a class="hash" aria-label="Link to Animate_Cancel" href="#methods-Animate_Cancel">#</a>
+<div data-for="TK WB"><code><b>Animate_Cancel</b>()</code><small>From Base_Widget · TK WB</small></div>
+<p>Stop the pending animation timer if one exists.</p>
+</section>
+<section class="member" id="methods-BBox" data-for="TK WB">
+<a class="hash" aria-label="Link to BBox" href="#methods-BBox">#</a>
+<div data-for="TK WB"><code><b>BBox</b>(Object_Id=False, Numpy=False, DType=&#x27;float32&#x27;)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Bind" data-for="TK WB">
+<a class="hash" aria-label="Link to Bind" href="#methods-Bind">#</a>
+<div data-for="TK WB"><code><b>Bind</b>(**Input)</code><small>From Scene · TK WB</small></div>
+<p>Associate event keywords with Python callbacks.</p>
+</section>
+<section class="member" id="methods-Body" data-for="TK WB">
+<a class="hash" aria-label="Link to Body" href="#methods-Body">#</a>
+<div data-for="TK WB"><code><b>Body</b>()</code><small>From Base_Widget · TK WB</small></div>
+<p>Access the inner area used for child controls.</p>
+</section>
+<section class="member" id="methods-Box" data-for="TK WB">
+<a class="hash" aria-label="Link to Box" href="#methods-Box">#</a>
+<div data-for="TK WB"><code><b>Box</b>()</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Camera" data-for="TK WB">
+<a class="hash" aria-label="Link to Camera" href="#methods-Camera">#</a>
+<div data-for="TK WB"><code><b>Camera</b>(Camera=None, Duration=0.5, **Input)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Camera_Frame" data-for="TK WB">
+<a class="hash" aria-label="Link to Camera_Frame" href="#methods-Camera_Frame">#</a>
+<div data-for="TK WB"><code><b>Camera_Frame</b>(Aspect=1.7777778, Display=True, Color=None, Line_Width=2.0, Margin=0.0)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Camera_Get" data-for="TK WB">
+<a class="hash" aria-label="Link to Camera_Get" href="#methods-Camera_Get">#</a>
+<div data-for="TK WB"><code><b>Camera_Get</b>()</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Camera_Set" data-for="TK WB">
+<a class="hash" aria-label="Link to Camera_Set" href="#methods-Camera_Set">#</a>
+<div data-for="TK WB"><code><b>Camera_Set</b>(Camera=None, **Input)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Camera_Update" data-for="TK WB">
+<a class="hash" aria-label="Link to Camera_Update" href="#methods-Camera_Update">#</a>
+<div data-for="TK WB"><code><b>Camera_Update</b>(Timeout=4.0)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Cancel_Shape_Arrow_Drag" data-for="TK WB">
+<a class="hash" aria-label="Link to Cancel_Shape_Arrow_Drag" href="#methods-Cancel_Shape_Arrow_Drag">#</a>
+<div data-for="TK WB"><code><b>Cancel_Shape_Arrow_Drag</b>()</code><small>From _Scene_Arrows · TK WB</small></div>
+</section>
+<section class="member" id="methods-Center" data-for="TK WB">
+<a class="hash" aria-label="Link to Center" href="#methods-Center">#</a>
+<div data-for="TK WB"><code><b>Center</b>(Left=None, Top=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Clear" data-for="TK WB">
+<a class="hash" aria-label="Link to Clear" href="#methods-Clear">#</a>
+<div data-for="TK WB"><code><b>Clear</b>()</code><small>From Scene · TK WB</small></div>
+<p>Remove the contents of this control.</p>
+</section>
+<section class="member" id="methods-Clear_Camera_Frame" data-for="TK WB">
+<a class="hash" aria-label="Link to Clear_Camera_Frame" href="#methods-Clear_Camera_Frame">#</a>
+<div data-for="TK WB"><code><b>Clear_Camera_Frame</b>(Render=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Clear_Work_Plane" data-for="TK WB">
+<a class="hash" aria-label="Link to Clear_Work_Plane" href="#methods-Clear_Work_Plane">#</a>
+<div data-for="TK WB"><code><b>Clear_Work_Plane</b>(Render=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Cloud" data-for="TK WB">
+<a class="hash" aria-label="Link to Cloud" href="#methods-Cloud">#</a>
+<div data-for="TK WB"><code><b>Cloud</b>(Object_Id=False, Numpy=True, DType=&#x27;float32&#x27;, Transformed=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Colors" data-for="TK WB">
+<a class="hash" aria-label="Link to Colors" href="#methods-Colors">#</a>
+<div data-for="TK WB"><code><b>Colors</b>(Background=None, Foreground=None, Border_Color=None)</code><small>From Base_Widget · TK WB</small></div>
+</section>
+<section class="member" id="methods-Config" data-for="TK WB">
+<a class="hash" aria-label="Link to Config" href="#methods-Config">#</a>
+<div data-for="TK WB"><code><b>Config</b>(**Input)</code><small>From Scene · TK WB</small></div>
+<p>Update supported properties by keyword.</p>
+</section>
+<section class="member" id="methods-Config_Get" data-for="TK WB">
+<a class="hash" aria-label="Link to Config_Get" href="#methods-Config_Get">#</a>
+<div data-for="TK WB"><code><b>Config_Get</b>(*Input)</code><small>From Scene · TK WB</small></div>
+<p>Return a dictionary of requested settings. With no keys, return all settings.</p>
+</section>
+<section class="member" id="methods-Copy" data-for="TK WB">
+<a class="hash" aria-label="Link to Copy" href="#methods-Copy">#</a>
+<div data-for="TK WB"><code><b>Copy</b>(Name=False, Main=False)</code><small>From Base_Widget · TK WB</small></div>
+<p>Copy the selected data or control using the arguments shown.</p>
+</section>
+<section class="member" id="methods-Create" data-for="TK WB">
+<a class="hash" aria-label="Link to Create" href="#methods-Create">#</a>
+<div data-for="TK WB"><code><b>Create</b>()</code><small>From Scene · TK WB</small></div>
+<p>Build the control using its current configuration.</p>
+</section>
+<section class="member" id="methods-Delete" data-for="TK WB">
+<a class="hash" aria-label="Link to Delete" href="#methods-Delete">#</a>
+<div data-for="TK WB"><code><b>Delete</b>()</code><small>From Scene · TK WB</small></div>
+<p>Release the control and detach it from the interface.</p>
+</section>
+<section class="member" id="methods-Delete_Object" data-for="TK WB">
+<a class="hash" aria-label="Link to Delete_Object" href="#methods-Delete_Object">#</a>
+<div data-for="TK WB"><code><b>Delete_Object</b>(Object_Id, Render=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Deselect" data-for="TK WB">
+<a class="hash" aria-label="Link to Deselect" href="#methods-Deselect">#</a>
+<div data-for="TK WB"><code><b>Deselect</b>(Render=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Disable" data-for="TK WB">
+<a class="hash" aria-label="Link to Disable" href="#methods-Disable">#</a>
+<div data-for="TK WB"><code><b>Disable</b>(Value=True)</code><small>From Base_Widget · TK WB</small></div>
+</section>
+<section class="member" id="methods-Enable" data-for="TK WB">
+<a class="hash" aria-label="Link to Enable" href="#methods-Enable">#</a>
+<div data-for="TK WB"><code><b>Enable</b>()</code><small>From Base_Widget · TK WB</small></div>
+</section>
+<section class="member" id="methods-Enlarge" data-for="TK WB">
+<a class="hash" aria-label="Link to Enlarge" href="#methods-Enlarge">#</a>
+<div data-for="TK WB"><code><b>Enlarge</b>(Value=None)</code><small>From Base_Widget · TK WB</small></div>
+</section>
+<section class="member" id="methods-Fit_Plane_To_Picked_Points" data-for="TK WB">
+<a class="hash" aria-label="Link to Fit_Plane_To_Picked_Points" href="#methods-Fit_Plane_To_Picked_Points">#</a>
+<div data-for="TK WB"><code><b>Fit_Plane_To_Picked_Points</b>(**Kwargs)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Fit_Plane_To_Points" data-for="TK WB">
+<a class="hash" aria-label="Link to Fit_Plane_To_Points" href="#methods-Fit_Plane_To_Points">#</a>
+<div data-for="TK WB"><code><b>Fit_Plane_To_Points</b>(Points=None, **Kwargs)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Fit_Work_Plane" data-for="TK WB">
+<a class="hash" aria-label="Link to Fit_Work_Plane" href="#methods-Fit_Work_Plane">#</a>
+<div data-for="TK WB"><code><b>Fit_Work_Plane</b>(Points=None, Object_Id=None, Clear=False, Name=&#x27;Scene Plane&#x27;, Color=None, Opacity=0.28, Edge_Color=None, Edge_Opacity=1.0, Width=None, Height=None, Line_Width=2.0, Radius=4.0, Manipulate=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Focus" data-for="TK WB">
+<a class="hash" aria-label="Link to Focus" href="#methods-Focus">#</a>
+<div data-for="TK WB"><code><b>Focus</b>()</code><small>From Scene · TK WB</small></div>
+<p>Request keyboard focus.</p>
+</section>
+<section class="member" id="methods-Font" data-for="TK WB">
+<a class="hash" aria-label="Link to Font" href="#methods-Font">#</a>
+<div data-for="TK WB"><code><b>Font</b>(Size=None, Weight=None, Family=None, Align=None)</code><small>From Base_Widget · TK WB</small></div>
+</section>
+<section class="member" id="methods-Full_Scene_Mouse" data-for="TK WB">
+<a class="hash" aria-label="Link to Full_Scene_Mouse" href="#methods-Full_Scene_Mouse">#</a>
+<div data-for="TK WB"><code><b>Full_Scene_Mouse</b>()</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Get" data-for="TK WB">
+<a class="hash" aria-label="Link to Get" href="#methods-Get">#</a>
+<div data-for="TK WB"><code><b>Get</b>()</code><small>From Base_Widget · TK WB</small></div>
+<p>Read the current value or selection.</p>
+</section>
+<section class="member" id="methods-Get_Camera" data-for="TK WB">
+<a class="hash" aria-label="Link to Get_Camera" href="#methods-Get_Camera">#</a>
+<div data-for="TK WB"><code><b>Get_Camera</b>()</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Get_Point_Cloud" data-for="TK WB">
+<a class="hash" aria-label="Link to Get_Point_Cloud" href="#methods-Get_Point_Cloud">#</a>
+<div data-for="TK WB"><code><b>Get_Point_Cloud</b>(Object_Id=False, Numpy=True, DType=&#x27;float32&#x27;, Transformed=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Get_Shape" data-for="TK WB">
+<a class="hash" aria-label="Link to Get_Shape" href="#methods-Get_Shape">#</a>
+<div data-for="TK WB"><code><b>Get_Shape</b>(Object_Id)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Get_Z_Height" data-for="TK WB">
+<a class="hash" aria-label="Link to Get_Z_Height" href="#methods-Get_Z_Height">#</a>
+<div data-for="TK WB"><code><b>Get_Z_Height</b>(Object_Id=False, Width=320, Height=240, Camera=None, Numpy=True, Empty_Value=None, Image_Order=&#x27;XY&#x27;, DType=&#x27;float32&#x27;)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Get_Z_Height_Image" data-for="TK WB">
+<a class="hash" aria-label="Link to Get_Z_Height_Image" href="#methods-Get_Z_Height_Image">#</a>
+<div data-for="TK WB"><code><b>Get_Z_Height_Image</b>(Object_Id=False, Width=320, Height=240, Camera=None, Numpy=True, Empty_Value=None, Image_Order=&#x27;XY&#x27;, DType=&#x27;float32&#x27;)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Hide" data-for="TK WB">
+<a class="hash" aria-label="Link to Hide" href="#methods-Hide">#</a>
+<div data-for="TK WB"><code><b>Hide</b>(Object_Id=None)</code><small>From Scene · TK WB</small></div>
+<p>Conceal the control while keeping its state.</p>
+</section>
+<section class="member" id="methods-Hide_Object" data-for="TK WB">
+<a class="hash" aria-label="Link to Hide_Object" href="#methods-Hide_Object">#</a>
+<div data-for="TK WB"><code><b>Hide_Object</b>(Object_Id)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Manipulate" data-for="TK WB">
+<a class="hash" aria-label="Link to Manipulate" href="#methods-Manipulate">#</a>
+<div data-for="TK WB"><code><b>Manipulate</b>(Object_Id=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Manipulate_Object" data-for="TK WB">
+<a class="hash" aria-label="Link to Manipulate_Object" href="#methods-Manipulate_Object">#</a>
+<div data-for="TK WB"><code><b>Manipulate_Object</b>(Object_Id=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Manipulate_Shape" data-for="TK WB">
+<a class="hash" aria-label="Link to Manipulate_Shape" href="#methods-Manipulate_Shape">#</a>
+<div data-for="TK WB"><code><b>Manipulate_Shape</b>(Object_Id=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Measure_Picked_Points" data-for="TK WB">
+<a class="hash" aria-label="Link to Measure_Picked_Points" href="#methods-Measure_Picked_Points">#</a>
+<div data-for="TK WB"><code><b>Measure_Picked_Points</b>()</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Measure_Points" data-for="TK WB">
+<a class="hash" aria-label="Link to Measure_Points" href="#methods-Measure_Points">#</a>
+<div data-for="TK WB"><code><b>Measure_Points</b>(Points)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Measurement_Set" data-for="TK WB">
+<a class="hash" aria-label="Link to Measurement_Set" href="#methods-Measurement_Set">#</a>
+<div data-for="TK WB"><code><b>Measurement_Set</b>(Items=None, Render=True)</code><small>From Scene_Measurement_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Move" data-for="TK WB">
+<a class="hash" aria-label="Link to Move" href="#methods-Move">#</a>
+<div data-for="TK WB"><code><b>Move</b>(Left=None, Top=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Move_Camera" data-for="TK WB">
+<a class="hash" aria-label="Link to Move_Camera" href="#methods-Move_Camera">#</a>
+<div data-for="TK WB"><code><b>Move_Camera</b>(X=None, Y=None, Z=None, Look_At_X=None, Look_At_Y=None, Look_At_Z=None, Up_X=None, Up_Y=None, Up_Z=None, Duration=0.5)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Move_Object" data-for="TK WB">
+<a class="hash" aria-label="Link to Move_Object" href="#methods-Move_Object">#</a>
+<div data-for="TK WB"><code><b>Move_Object</b>(Object_Id, X=None, Y=None, Z=None, DX=0.0, DY=0.0, DZ=0.0, Relative=False, Refresh=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Navigation_Pivot_Clear" data-for="TK WB">
+<a class="hash" aria-label="Link to Navigation_Pivot_Clear" href="#methods-Navigation_Pivot_Clear">#</a>
+<div data-for="TK WB"><code><b>Navigation_Pivot_Clear</b>(Render=True, Notify=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Navigation_Pivot_Point" data-for="TK WB">
+<a class="hash" aria-label="Link to Navigation_Pivot_Point" href="#methods-Navigation_Pivot_Point">#</a>
+<div data-for="TK WB"><code><b>Navigation_Pivot_Point</b>()</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Navigation_Pivot_Start" data-for="TK WB">
+<a class="hash" aria-label="Link to Navigation_Pivot_Start" href="#methods-Navigation_Pivot_Start">#</a>
+<div data-for="TK WB"><code><b>Navigation_Pivot_Start</b>(Callback=None, Clear=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Normal_To_Work_Plane" data-for="TK WB">
+<a class="hash" aria-label="Link to Normal_To_Work_Plane" href="#methods-Normal_To_Work_Plane">#</a>
+<div data-for="TK WB"><code><b>Normal_To_Work_Plane</b>(Distance=None, Duration=0.35, Reverse=False)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Object" data-for="TK WB">
+<a class="hash" aria-label="Link to Object" href="#methods-Object">#</a>
+<div data-for="TK WB"><code><b>Object</b>(Object_Id=False)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Object_Color" data-for="TK WB">
+<a class="hash" aria-label="Link to Object_Color" href="#methods-Object_Color">#</a>
+<div data-for="TK WB"><code><b>Object_Color</b>(Object_Id, Color=None, Refresh=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Object_Get_Shape" data-for="TK WB">
+<a class="hash" aria-label="Link to Object_Get_Shape" href="#methods-Object_Get_Shape">#</a>
+<div data-for="TK WB"><code><b>Object_Get_Shape</b>(Object_Id)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Object_Opacity" data-for="TK WB">
+<a class="hash" aria-label="Link to Object_Opacity" href="#methods-Object_Opacity">#</a>
+<div data-for="TK WB"><code><b>Object_Opacity</b>(Object_Id, Opacity=None, Refresh=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Object_Pickable" data-for="TK WB">
+<a class="hash" aria-label="Link to Object_Pickable" href="#methods-Object_Pickable">#</a>
+<div data-for="TK WB"><code><b>Object_Pickable</b>(Object_Id, Value=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Object_Transform" data-for="TK WB">
+<a class="hash" aria-label="Link to Object_Transform" href="#methods-Object_Transform">#</a>
+<div data-for="TK WB"><code><b>Object_Transform</b>(Object_Id=False, Degrees=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Object_Visible" data-for="TK WB">
+<a class="hash" aria-label="Link to Object_Visible" href="#methods-Object_Visible">#</a>
+<div data-for="TK WB"><code><b>Object_Visible</b>(Object_Id, Value=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Objects" data-for="TK WB">
+<a class="hash" aria-label="Link to Objects" href="#methods-Objects">#</a>
+<div data-for="TK WB"><code><b>Objects</b>()</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-On_Hover_In" data-for="TK WB">
+<a class="hash" aria-label="Link to On_Hover_In" href="#methods-On_Hover_In">#</a>
+<div data-for="TK WB"><code><b>On_Hover_In</b>(E=None)</code><small>From Base_Widget · TK WB</small></div>
+</section>
+<section class="member" id="methods-On_Hover_Out" data-for="TK WB">
+<a class="hash" aria-label="Link to On_Hover_Out" href="#methods-On_Hover_Out">#</a>
+<div data-for="TK WB"><code><b>On_Hover_Out</b>(E=None)</code><small>From Base_Widget · TK WB</small></div>
+</section>
+<section class="member" id="methods-Operation_End" data-for="TK WB">
+<a class="hash" aria-label="Link to Operation_End" href="#methods-Operation_End">#</a>
+<div data-for="TK WB"><code><b>Operation_End</b>(Text=None, Key=&#x27;Scene&#x27;, Delay=0, Status=&#x27;Done&#x27;, Data=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Operation_Error" data-for="TK WB">
+<a class="hash" aria-label="Link to Operation_Error" href="#methods-Operation_Error">#</a>
+<div data-for="TK WB"><code><b>Operation_Error</b>(Text=&#x27;Operation failed&#x27;, Key=&#x27;Scene&#x27;, Delay=2500, Data=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Operation_Start" data-for="TK WB">
+<a class="hash" aria-label="Link to Operation_Start" href="#methods-Operation_Start">#</a>
+<div data-for="TK WB"><code><b>Operation_Start</b>(Text=&#x27;Working&#x27;, Progress=None, Key=&#x27;Scene&#x27;, Type=None, Data=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Operation_Update" data-for="TK WB">
+<a class="hash" aria-label="Link to Operation_Update" href="#methods-Operation_Update">#</a>
+<div data-for="TK WB"><code><b>Operation_Update</b>(Text=None, Progress=None, Key=&#x27;Scene&#x27;, Type=None, Data=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Pack" data-for="TK WB">
+<a class="hash" aria-label="Link to Pack" href="#methods-Pack">#</a>
+<div data-for="TK WB"><code><b>Pack</b>(Classes=None, Style=None, Margin=None, Padding=None)</code><small>From Base_Widget · TK WB</small></div>
+<p>Request flow layout and optionally adjust spacing.</p>
+</section>
+<section class="member" id="methods-Place" data-for="TK WB">
+<a class="hash" aria-label="Link to Place" href="#methods-Place">#</a>
+<div data-for="TK WB"><code><b>Place</b>(Left=None, Top=None, Right=None, Bottom=None, Width=None, Height=None)</code><small>From Scene · TK WB</small></div>
+<p>Position the control using parent-relative bounds.</p>
+</section>
+<section class="member" id="methods-Point_Cloud" data-for="TK WB">
+<a class="hash" aria-label="Link to Point_Cloud" href="#methods-Point_Cloud">#</a>
+<div data-for="TK WB"><code><b>Point_Cloud</b>(Object_Id=False, Numpy=True, DType=&#x27;float32&#x27;, Transformed=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Point_Pick_Clear" data-for="TK WB">
+<a class="hash" aria-label="Link to Point_Pick_Clear" href="#methods-Point_Pick_Clear">#</a>
+<div data-for="TK WB"><code><b>Point_Pick_Clear</b>(Render=True, Notify=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Point_Pick_Points" data-for="TK WB">
+<a class="hash" aria-label="Link to Point_Pick_Points" href="#methods-Point_Pick_Points">#</a>
+<div data-for="TK WB"><code><b>Point_Pick_Points</b>()</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Point_Pick_Result" data-for="TK WB">
+<a class="hash" aria-label="Link to Point_Pick_Result" href="#methods-Point_Pick_Result">#</a>
+<div data-for="TK WB"><code><b>Point_Pick_Result</b>()</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Point_Pick_Start" data-for="TK WB">
+<a class="hash" aria-label="Link to Point_Pick_Start" href="#methods-Point_Pick_Start">#</a>
+<div data-for="TK WB"><code><b>Point_Pick_Start</b>(Mode=&#x27;Measure&#x27;, Callback=None, Clear=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Point_Pick_Stop" data-for="TK WB">
+<a class="hash" aria-label="Link to Point_Pick_Stop" href="#methods-Point_Pick_Stop">#</a>
+<div data-for="TK WB"><code><b>Point_Pick_Stop</b>(Clear=False)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Point_Pick_Undo" data-for="TK WB">
+<a class="hash" aria-label="Link to Point_Pick_Undo" href="#methods-Point_Pick_Undo">#</a>
+<div data-for="TK WB"><code><b>Point_Pick_Undo</b>()</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Position" data-for="TK WB">
+<a class="hash" aria-label="Link to Position" href="#methods-Position">#</a>
+<div data-for="TK WB"><code><b>Position</b>(Left=None, Top=None, Right=None, Bottom=None)</code><small>From Scene · TK WB</small></div>
+<p>Read the position or supply coordinates to move the control.</p>
+</section>
+<section class="member" id="methods-Prepare_Point_Cloud" data-for="TK WB">
+<a class="hash" aria-label="Link to Prepare_Point_Cloud" href="#methods-Prepare_Point_Cloud">#</a>
+<div data-for="TK WB"><code><b>Prepare_Point_Cloud</b>(Points)</code><small>From Scene_LOD_Mixin · TK WB</small></div>
+</section>
+<section class="member" id="methods-Radius" data-for="TK WB">
+<a class="hash" aria-label="Link to Radius" href="#methods-Radius">#</a>
+<div data-for="TK WB"><code><b>Radius</b>(Value=None)</code><small>From Base_Widget · TK WB</small></div>
+</section>
+<section class="member" id="methods-Ratio" data-for="TK WB">
+<a class="hash" aria-label="Link to Ratio" href="#methods-Ratio">#</a>
+<div data-for="TK WB"><code><b>Ratio</b>()</code><small>From Base_Widget · TK WB</small></div>
+</section>
+<section class="member" id="methods-Refresh" data-for="TK WB">
+<a class="hash" aria-label="Link to Refresh" href="#methods-Refresh">#</a>
+<div data-for="TK WB"><code><b>Refresh</b>(Render=True)</code><small>From Scene · TK WB</small></div>
+<p>Request an updated view.</p>
+</section>
+<section class="member" id="methods-Refresh_Fast_Point_Clouds" data-for="TK WB">
+<a class="hash" aria-label="Link to Refresh_Fast_Point_Clouds" href="#methods-Refresh_Fast_Point_Clouds">#</a>
+<div data-for="TK WB"><code><b>Refresh_Fast_Point_Clouds</b>()</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Reset_Camera" data-for="TK WB">
+<a class="hash" aria-label="Link to Reset_Camera" href="#methods-Reset_Camera">#</a>
+<div data-for="TK WB"><code><b>Reset_Camera</b>(Render=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Rotate_Current_View" data-for="TK WB">
+<a class="hash" aria-label="Link to Rotate_Current_View" href="#methods-Rotate_Current_View">#</a>
+<div data-for="TK WB"><code><b>Rotate_Current_View</b>(Angle=0.0, Duration=0.0)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Rotate_Object" data-for="TK WB">
+<a class="hash" aria-label="Link to Rotate_Object" href="#methods-Rotate_Object">#</a>
+<div data-for="TK WB"><code><b>Rotate_Object</b>(Object_Id, RX=None, RY=None, RZ=None, DRX=0.0, DRY=0.0, DRZ=0.0, Relative=False, Degrees=True, Refresh=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Scale_Object" data-for="TK WB">
+<a class="hash" aria-label="Link to Scale_Object" href="#methods-Scale_Object">#</a>
+<div data-for="TK WB"><code><b>Scale_Object</b>(Object_Id, Scale=None, SX=None, SY=None, SZ=None, Refresh=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Scene_Widget" data-for="TK WB">
+<a class="hash" aria-label="Link to Scene_Widget" href="#methods-Scene_Widget">#</a>
+<div data-for="TK WB"><code><b>Scene_Widget</b>()</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Selected_Face" data-for="TK WB">
+<a class="hash" aria-label="Link to Selected_Face" href="#methods-Selected_Face">#</a>
+<div data-for="TK WB"><code><b>Selected_Face</b>()</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Selected_Object" data-for="TK WB">
+<a class="hash" aria-label="Link to Selected_Object" href="#methods-Selected_Object">#</a>
+<div data-for="TK WB"><code><b>Selected_Object</b>()</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Set" data-for="TK WB">
+<a class="hash" aria-label="Link to Set" href="#methods-Set">#</a>
+<div data-for="TK WB"><code><b>Set</b>(Value=&#x27;&#x27;)</code><small>From Base_Widget · TK WB</small></div>
+<p>Assign the value using the parameters shown.</p>
+</section>
+<section class="member" id="methods-Set_Camera" data-for="TK WB">
+<a class="hash" aria-label="Link to Set_Camera" href="#methods-Set_Camera">#</a>
+<div data-for="TK WB"><code><b>Set_Camera</b>(Camera=None, X=None, Y=None, Z=None, Look_At_X=None, Look_At_Y=None, Look_At_Z=None, Up_X=None, Up_Y=None, Up_Z=None, Duration=0.5, Orthographic_Size=None, Projection=None, **Input)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Set_Camera_Pose" data-for="TK WB">
+<a class="hash" aria-label="Link to Set_Camera_Pose" href="#methods-Set_Camera_Pose">#</a>
+<div data-for="TK WB"><code><b>Set_Camera_Pose</b>(Camera=None, Duration=0.5, **Input)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Set_Object_Color" data-for="TK WB">
+<a class="hash" aria-label="Link to Set_Object_Color" href="#methods-Set_Object_Color">#</a>
+<div data-for="TK WB"><code><b>Set_Object_Color</b>(Object_Id, Color=None, Refresh=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Set_Object_Opacity" data-for="TK WB">
+<a class="hash" aria-label="Link to Set_Object_Opacity" href="#methods-Set_Object_Opacity">#</a>
+<div data-for="TK WB"><code><b>Set_Object_Opacity</b>(Object_Id, Opacity=1.0, Refresh=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Set_Object_Style" data-for="TK WB">
+<a class="hash" aria-label="Link to Set_Object_Style" href="#methods-Set_Object_Style">#</a>
+<div data-for="TK WB"><code><b>Set_Object_Style</b>(Object_Id, Color=None, Opacity=None, Edge_Color=None, Edge_Opacity=None, Refresh=True, Wireframe=None, Line_Width=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Set_Object_Transform" data-for="TK WB">
+<a class="hash" aria-label="Link to Set_Object_Transform" href="#methods-Set_Object_Transform">#</a>
+<div data-for="TK WB"><code><b>Set_Object_Transform</b>(Object_Id, X=None, Y=None, Z=None, RX=None, RY=None, RZ=None, Translation=None, Rotation=None, Scale=None, SX=None, SY=None, SZ=None, Degrees=True, Refresh=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Set_Orthographic_View_From_Bounds" data-for="TK WB">
+<a class="hash" aria-label="Link to Set_Orthographic_View_From_Bounds" href="#methods-Set_Orthographic_View_From_Bounds">#</a>
+<div data-for="TK WB"><code><b>Set_Orthographic_View_From_Bounds</b>(Minimum=None, Maximum=None, X=None, Y=None, Z=None, Look_At_X=None, Look_At_Y=None, Look_At_Z=None, Up_X=None, Up_Y=None, Up_Z=None, Margin=1.18, Duration=0.0)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Set_Point_Cloud" data-for="TK WB">
+<a class="hash" aria-label="Link to Set_Point_Cloud" href="#methods-Set_Point_Cloud">#</a>
+<div data-for="TK WB"><code><b>Set_Point_Cloud</b>(Object_Id, Points, Colors=None, Point_Size=None, Color=None, Point_Data=None, Fast=True, Refresh=True, Intensity=None, Color_Source=&#x27;Solid&#x27;, Palette=&#x27;Grayscale&#x27;, Minimum=None, Maximum=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Set_Point_Cloud_Colors" data-for="TK WB">
+<a class="hash" aria-label="Link to Set_Point_Cloud_Colors" href="#methods-Set_Point_Cloud_Colors">#</a>
+<div data-for="TK WB"><code><b>Set_Point_Cloud_Colors</b>(Object_Id, Colors)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Set_Point_Cloud_Values" data-for="TK WB">
+<a class="hash" aria-label="Link to Set_Point_Cloud_Values" href="#methods-Set_Point_Cloud_Values">#</a>
+<div data-for="TK WB"><code><b>Set_Point_Cloud_Values</b>(Object_Id, Intensity=None, Source=&#x27;Height&#x27;, Palette=&#x27;Grayscale&#x27;, Minimum=None, Maximum=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Set_Work_Plane" data-for="TK WB">
+<a class="hash" aria-label="Link to Set_Work_Plane" href="#methods-Set_Work_Plane">#</a>
+<div data-for="TK WB"><code><b>Set_Work_Plane</b>(Shape=None, Object_Id=None, Name=&#x27;Scene Plane&#x27;, Color=None, Opacity=0.28, Edge_Color=None, Edge_Opacity=1.0, Manipulate=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Shadow" data-for="TK WB">
+<a class="hash" aria-label="Link to Shadow" href="#methods-Shadow">#</a>
+<div data-for="TK WB"><code><b>Shadow</b>(X=None, Y=None, Blur=None, Spread=None, Color=None)</code><small>From Base_Widget · TK WB</small></div>
+</section>
+<section class="member" id="methods-Shape" data-for="TK WB">
+<a class="hash" aria-label="Link to Shape" href="#methods-Shape">#</a>
+<div data-for="TK WB"><code><b>Shape</b>(Object_Id)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Shape_Arrows" data-for="TK WB">
+<a class="hash" aria-label="Link to Shape_Arrows" href="#methods-Shape_Arrows">#</a>
+<div data-for="TK WB"><code><b>Shape_Arrows</b>(Object_Id=None, Action=&#x27;Resize&#x27;, Enabled=True, Locked_Axes=None, Style=None)</code><small>From _Scene_Arrows · TK WB</small></div>
+</section>
+<section class="member" id="methods-Show" data-for="TK WB">
+<a class="hash" aria-label="Link to Show" href="#methods-Show">#</a>
+<div data-for="TK WB"><code><b>Show</b>(Object_Id=None)</code><small>From Scene · TK WB</small></div>
+<p>Make the control visible.</p>
+</section>
+<section class="member" id="methods-Show_Object" data-for="TK WB">
+<a class="hash" aria-label="Link to Show_Object" href="#methods-Show_Object">#</a>
+<div data-for="TK WB"><code><b>Show_Object</b>(Object_Id)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Shrink" data-for="TK WB">
+<a class="hash" aria-label="Link to Shrink" href="#methods-Shrink">#</a>
+<div data-for="TK WB"><code><b>Shrink</b>(Value=None)</code><small>From Base_Widget · TK WB</small></div>
+</section>
+<section class="member" id="methods-Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Size" href="#methods-Size">#</a>
+<div data-for="TK WB"><code><b>Size</b>(Width=False, Height=False)</code><small>From Scene · TK WB</small></div>
+<p>Read or change dimensions.</p>
+</section>
+<section class="member" id="methods-Standard_View" data-for="TK WB">
+<a class="hash" aria-label="Link to Standard_View" href="#methods-Standard_View">#</a>
+<div data-for="TK WB"><code><b>Standard_View</b>(Direction=&#x27;Top&#x27;, Distance=None, Duration=0.5)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Stop_Object_Manipulation" data-for="TK WB">
+<a class="hash" aria-label="Link to Stop_Object_Manipulation" href="#methods-Stop_Object_Manipulation">#</a>
+<div data-for="TK WB"><code><b>Stop_Object_Manipulation</b>(Object_Id=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Toggle_Object" data-for="TK WB">
+<a class="hash" aria-label="Link to Toggle_Object" href="#methods-Toggle_Object">#</a>
+<div data-for="TK WB"><code><b>Toggle_Object</b>(Object_Id)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Toggle_Visible" data-for="TK WB">
+<a class="hash" aria-label="Link to Toggle_Visible" href="#methods-Toggle_Visible">#</a>
+<div data-for="TK WB"><code><b>Toggle_Visible</b>(Object_Id)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Top_View_From_Selected_Plane" data-for="TK WB">
+<a class="hash" aria-label="Link to Top_View_From_Selected_Plane" href="#methods-Top_View_From_Selected_Plane">#</a>
+<div data-for="TK WB"><code><b>Top_View_From_Selected_Plane</b>(Distance=None, Duration=0.5, Reverse=False)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Top_View_Selected_Plane" data-for="TK WB">
+<a class="hash" aria-label="Link to Top_View_Selected_Plane" href="#methods-Top_View_Selected_Plane">#</a>
+<div data-for="TK WB"><code><b>Top_View_Selected_Plane</b>(Distance=None, Duration=0.5, Reverse=False)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Update_Point_Cloud" data-for="TK WB">
+<a class="hash" aria-label="Link to Update_Point_Cloud" href="#methods-Update_Point_Cloud">#</a>
+<div data-for="TK WB"><code><b>Update_Point_Cloud</b>(Object_Id, Points, Colors=None, Point_Size=None, Color=None, Point_Data=None, Fast=True, Refresh=True, Intensity=None, Color_Source=&#x27;Solid&#x27;, Palette=&#x27;Grayscale&#x27;, Minimum=None, Maximum=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Update_Shape" data-for="TK WB">
+<a class="hash" aria-label="Link to Update_Shape" href="#methods-Update_Shape">#</a>
+<div data-for="TK WB"><code><b>Update_Shape</b>(Object_Id, Shape, Refresh=True, Degrees=True)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-View_Work_Plane_Normal" data-for="TK WB">
+<a class="hash" aria-label="Link to View_Work_Plane_Normal" href="#methods-View_Work_Plane_Normal">#</a>
+<div data-for="TK WB"><code><b>View_Work_Plane_Normal</b>(Distance=None, Duration=0.35, Reverse=False)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-View_Z_Height" data-for="TK WB">
+<a class="hash" aria-label="Link to View_Z_Height" href="#methods-View_Z_Height">#</a>
+<div data-for="TK WB"><code><b>View_Z_Height</b>(Width=320, Height=240, Object_Id=False, Camera=None, Numpy=False, Empty_Value=None, Image_Order=&#x27;YX&#x27;, DType=&#x27;float32&#x27;)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-View_Z_Height_Cloud" data-for="TK WB">
+<a class="hash" aria-label="Link to View_Z_Height_Cloud" href="#methods-View_Z_Height_Cloud">#</a>
+<div data-for="TK WB"><code><b>View_Z_Height_Cloud</b>(Width=320, Height=240, Object_Id=False, Camera=None, Point_Size=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Visible" data-for="TK WB">
+<a class="hash" aria-label="Link to Visible" href="#methods-Visible">#</a>
+<div data-for="TK WB"><code><b>Visible</b>(Object_Id, Value=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Widget" data-for="TK WB">
+<a class="hash" aria-label="Link to Widget" href="#methods-Widget">#</a>
+<div data-for="TK WB"><code><b>Widget</b>()</code><small>From Scene · TK WB</small></div>
+<p>Access the underlying toolkit control.</p>
+</section>
+<section class="member" id="methods-Work_Plane" data-for="TK WB">
+<a class="hash" aria-label="Link to Work_Plane" href="#methods-Work_Plane">#</a>
+<div data-for="TK WB"><code><b>Work_Plane</b>(Object_Id=None)</code><small>From Scene · TK WB</small></div>
+</section>
+<section class="member" id="methods-Z_Height" data-for="TK WB">
+<a class="hash" aria-label="Link to Z_Height" href="#methods-Z_Height">#</a>
+<div data-for="TK WB"><code><b>Z_Height</b>(Object_Id=False, Width=320, Height=240, Camera=None, Numpy=True, Empty_Value=None, Image_Order=&#x27;XY&#x27;, DType=&#x27;float32&#x27;)</code><small>From Scene · TK WB</small></div>
+</section>
+<h2 id="config">Configuration</h2>
+<p>Constructor and Config keywords with their initial values. Toolbox presets can override these defaults.</p>
+<section class="member" id="config-Adaptive_Rendering" data-for="TK WB">
+<a class="hash" aria-label="Link to Adaptive_Rendering" href="#config-Adaptive_Rendering">#</a>
+<div data-for="TK WB"><code><b>Adaptive_Rendering</b> = False</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Align_Max_Points" data-for="TK WB">
+<a class="hash" aria-label="Link to Align_Max_Points" href="#config-Align_Max_Points">#</a>
+<div data-for="TK WB"><code><b>Align_Max_Points</b> = 16000</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Auto_Camera" data-for="TK WB">
+<a class="hash" aria-label="Link to Auto_Camera" href="#config-Auto_Camera">#</a>
+<div data-for="TK WB"><code><b>Auto_Camera</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Axis_Display" data-for="TK WB">
+<a class="hash" aria-label="Link to Axis_Display" href="#config-Axis_Display">#</a>
+<div data-for="TK WB"><code><b>Axis_Display</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Axis_Object_Display" data-for="TK WB">
+<a class="hash" aria-label="Link to Axis_Object_Display" href="#config-Axis_Object_Display">#</a>
+<div data-for="TK WB"><code><b>Axis_Object_Display</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Axis_Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Axis_Size" href="#config-Axis_Size">#</a>
+<div data-for="TK WB"><code><b>Axis_Size</b> = 112</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Axis_Text_Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Axis_Text_Size" href="#config-Axis_Text_Size">#</a>
+<div data-for="TK WB"><code><b>Axis_Text_Size</b> = 12</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Background" data-for="TK WB">
+<a class="hash" aria-label="Link to Background" href="#config-Background">#</a>
+<div data-for="TK WB"><code><b>Background</b> = &#x27;#111827&#x27;</code><small>Default · TK WB</small></div>
+<p>Surface color. False can inherit from the parent.</p>
+</section>
+<section class="member" id="config-Border_Bottom_Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Border_Bottom_Size" href="#config-Border_Bottom_Size">#</a>
+<div data-for="TK WB"><code><b>Border_Bottom_Size</b> = None</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Border_Color" data-for="TK WB">
+<a class="hash" aria-label="Link to Border_Color" href="#config-Border_Color">#</a>
+<div data-for="TK WB"><code><b>Border_Color</b> = &#x27;#1e293b&#x27;</code><small>Default · TK WB</small></div>
+<p>Outline color.</p>
+</section>
+<section class="member" id="config-Border_Left_Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Border_Left_Size" href="#config-Border_Left_Size">#</a>
+<div data-for="TK WB"><code><b>Border_Left_Size</b> = None</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Border_Radius" data-for="TK WB">
+<a class="hash" aria-label="Link to Border_Radius" href="#config-Border_Radius">#</a>
+<div data-for="TK WB"><code><b>Border_Radius</b> = 0</code><small>Default · TK WB</small></div>
+<p>Corner rounding in pixels.</p>
+</section>
+<section class="member" id="config-Border_Right_Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Border_Right_Size" href="#config-Border_Right_Size">#</a>
+<div data-for="TK WB"><code><b>Border_Right_Size</b> = None</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Border_Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Border_Size" href="#config-Border_Size">#</a>
+<div data-for="TK WB"><code><b>Border_Size</b> = 0</code><small>Default · TK WB</small></div>
+<p>Outline thickness in pixels.</p>
+</section>
+<section class="member" id="config-Border_Top_Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Border_Top_Size" href="#config-Border_Top_Size">#</a>
+<div data-for="TK WB"><code><b>Border_Top_Size</b> = None</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Bottom" data-for="TK WB">
+<a class="hash" aria-label="Link to Bottom" href="#config-Bottom">#</a>
+<div data-for="TK WB"><code><b>Bottom</b> = None</code><small>Default · TK WB</small></div>
+<p>Bottom inset when Top is not specified.</p>
+</section>
+<section class="member" id="config-Callback" data-for="TK WB">
+<a class="hash" aria-label="Link to Callback" href="#config-Callback">#</a>
+<div data-for="TK WB"><code><b>Callback</b> = False</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Camera_X" data-for="TK WB">
+<a class="hash" aria-label="Link to Camera_X" href="#config-Camera_X">#</a>
+<div data-for="TK WB"><code><b>Camera_X</b> = 5</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Camera_Y" data-for="TK WB">
+<a class="hash" aria-label="Link to Camera_Y" href="#config-Camera_Y">#</a>
+<div data-for="TK WB"><code><b>Camera_Y</b> = -8</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Camera_Z" data-for="TK WB">
+<a class="hash" aria-label="Link to Camera_Z" href="#config-Camera_Z">#</a>
+<div data-for="TK WB"><code><b>Camera_Z</b> = 5</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Canvas_Height" data-for="TK WB">
+<a class="hash" aria-label="Link to Canvas_Height" href="#config-Canvas_Height">#</a>
+<div data-for="TK WB"><code><b>Canvas_Height</b> = 800</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Canvas_Width" data-for="TK WB">
+<a class="hash" aria-label="Link to Canvas_Width" href="#config-Canvas_Width">#</a>
+<div data-for="TK WB"><code><b>Canvas_Width</b> = 1200</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Classes" data-for="TK WB">
+<a class="hash" aria-label="Link to Classes" href="#config-Classes">#</a>
+<div data-for="TK WB"><code><b>Classes</b> = &#x27;&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Click_Move_Threshold" data-for="TK WB">
+<a class="hash" aria-label="Link to Click_Move_Threshold" href="#config-Click_Move_Threshold">#</a>
+<div data-for="TK WB"><code><b>Click_Move_Threshold</b> = 4</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Display" data-for="TK WB">
+<a class="hash" aria-label="Link to Display" href="#config-Display">#</a>
+<div data-for="TK WB"><code><b>Display</b> = True</code><small>Default · TK WB</small></div>
+<p>Initial visibility.</p>
+</section>
+<section class="member" id="config-Foreground" data-for="TK WB">
+<a class="hash" aria-label="Link to Foreground" href="#config-Foreground">#</a>
+<div data-for="TK WB"><code><b>Foreground</b> = &#x27;#e5e7eb&#x27;</code><small>Default · TK WB</small></div>
+<p>Color for text, marks or the active part of the control.</p>
+</section>
+<section class="member" id="config-Grid" data-for="TK WB">
+<a class="hash" aria-label="Link to Grid" href="#config-Grid">#</a>
+<div data-for="TK WB"><code><b>Grid</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Grid_Color" data-for="TK WB">
+<a class="hash" aria-label="Link to Grid_Color" href="#config-Grid_Color">#</a>
+<div data-for="TK WB"><code><b>Grid_Color</b> = &#x27;#334155&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Grid_Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Grid_Size" href="#config-Grid_Size">#</a>
+<div data-for="TK WB"><code><b>Grid_Size</b> = 10</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Height" data-for="TK WB">
+<a class="hash" aria-label="Link to Height" href="#config-Height">#</a>
+<div data-for="TK WB"><code><b>Height</b> = 400</code><small>Default · TK WB</small></div>
+<p>Vertical size. The Designer inspector uses whole pixels.</p>
+</section>
+<section class="member" id="config-Interaction_FPS" data-for="TK WB">
+<a class="hash" aria-label="Link to Interaction_FPS" href="#config-Interaction_FPS">#</a>
+<div data-for="TK WB"><code><b>Interaction_FPS</b> = 30</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Interaction_Pixel_Step" data-for="TK WB">
+<a class="hash" aria-label="Link to Interaction_Pixel_Step" href="#config-Interaction_Pixel_Step">#</a>
+<div data-for="TK WB"><code><b>Interaction_Pixel_Step</b> = 3</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Interaction_Point_Reduce" data-for="TK WB">
+<a class="hash" aria-label="Link to Interaction_Point_Reduce" href="#config-Interaction_Point_Reduce">#</a>
+<div data-for="TK WB"><code><b>Interaction_Point_Reduce</b> = 1</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Interaction_Roll_Scale" data-for="TK WB">
+<a class="hash" aria-label="Link to Interaction_Roll_Scale" href="#config-Interaction_Roll_Scale">#</a>
+<div data-for="TK WB"><code><b>Interaction_Roll_Scale</b> = 0.22</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Interaction_Rotate_Scale" data-for="TK WB">
+<a class="hash" aria-label="Link to Interaction_Rotate_Scale" href="#config-Interaction_Rotate_Scale">#</a>
+<div data-for="TK WB"><code><b>Interaction_Rotate_Scale</b> = 0.18</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Left" data-for="TK WB">
+<a class="hash" aria-label="Link to Left" href="#config-Left">#</a>
+<div data-for="TK WB"><code><b>Left</b> = None</code><small>Default · TK WB</small></div>
+<p>Distance from the parent’s left edge.</p>
+</section>
+<section class="member" id="config-Look_At_X" data-for="TK WB">
+<a class="hash" aria-label="Link to Look_At_X" href="#config-Look_At_X">#</a>
+<div data-for="TK WB"><code><b>Look_At_X</b> = 0</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Look_At_Y" data-for="TK WB">
+<a class="hash" aria-label="Link to Look_At_Y" href="#config-Look_At_Y">#</a>
+<div data-for="TK WB"><code><b>Look_At_Y</b> = 0</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Look_At_Z" data-for="TK WB">
+<a class="hash" aria-label="Link to Look_At_Z" href="#config-Look_At_Z">#</a>
+<div data-for="TK WB"><code><b>Look_At_Z</b> = 0</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Manipulate_Move_Scale" data-for="TK WB">
+<a class="hash" aria-label="Link to Manipulate_Move_Scale" href="#config-Manipulate_Move_Scale">#</a>
+<div data-for="TK WB"><code><b>Manipulate_Move_Scale</b> = 1.0</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Manipulate_Rotate_Scale" data-for="TK WB">
+<a class="hash" aria-label="Link to Manipulate_Rotate_Scale" href="#config-Manipulate_Rotate_Scale">#</a>
+<div data-for="TK WB"><code><b>Manipulate_Rotate_Scale</b> = 0.25</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Margin" data-for="TK WB">
+<a class="hash" aria-label="Link to Margin" href="#config-Margin">#</a>
+<div data-for="TK WB"><code><b>Margin</b> = 0</code><small>Default · TK WB</small></div>
+<p>Space outside a control in flow layout.</p>
+</section>
+<section class="member" id="config-Mode" data-for="TK WB">
+<a class="hash" aria-label="Link to Mode" href="#config-Mode">#</a>
+<div data-for="TK WB"><code><b>Mode</b> = &#x27;Flow&#x27;</code><small>Default · TK WB</small></div>
+<p>Use Place for coordinates or Flow for layout-managed placement.</p>
+</section>
+<section class="member" id="config-Model_Color" data-for="TK WB">
+<a class="hash" aria-label="Link to Model_Color" href="#config-Model_Color">#</a>
+<div data-for="TK WB"><code><b>Model_Color</b> = &#x27;#e5e7eb&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Model_Edge_Color" data-for="TK WB">
+<a class="hash" aria-label="Link to Model_Edge_Color" href="#config-Model_Edge_Color">#</a>
+<div data-for="TK WB"><code><b>Model_Edge_Color</b> = &#x27;#38bdf8&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Model_Edge_Opacity" data-for="TK WB">
+<a class="hash" aria-label="Link to Model_Edge_Opacity" href="#config-Model_Edge_Opacity">#</a>
+<div data-for="TK WB"><code><b>Model_Edge_Opacity</b> = 1.0</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Model_Edges" data-for="TK WB">
+<a class="hash" aria-label="Link to Model_Edges" href="#config-Model_Edges">#</a>
+<div data-for="TK WB"><code><b>Model_Edges</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Model_Opacity" data-for="TK WB">
+<a class="hash" aria-label="Link to Model_Opacity" href="#config-Model_Opacity">#</a>
+<div data-for="TK WB"><code><b>Model_Opacity</b> = 1.0</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Model_Scale" data-for="TK WB">
+<a class="hash" aria-label="Link to Model_Scale" href="#config-Model_Scale">#</a>
+<div data-for="TK WB"><code><b>Model_Scale</b> = 1.0</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Model_Wireframe" data-for="TK WB">
+<a class="hash" aria-label="Link to Model_Wireframe" href="#config-Model_Wireframe">#</a>
+<div data-for="TK WB"><code><b>Model_Wireframe</b> = False</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Multi_Select" data-for="TK WB">
+<a class="hash" aria-label="Link to Multi_Select" href="#config-Multi_Select">#</a>
+<div data-for="TK WB"><code><b>Multi_Select</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Name" data-for="TK WB">
+<a class="hash" aria-label="Link to Name" href="#config-Name">#</a>
+<div data-for="TK WB"><code><b>Name</b> = False</code><small>Default · TK WB</small></div>
+<p>Optional name on a direct UI parent. Designer stores names in app.widgets.</p>
+</section>
+<section class="member" id="config-Orthographic_Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Orthographic_Size" href="#config-Orthographic_Size">#</a>
+<div data-for="TK WB"><code><b>Orthographic_Size</b> = 0.0</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Padding" data-for="TK WB">
+<a class="hash" aria-label="Link to Padding" href="#config-Padding">#</a>
+<div data-for="TK WB"><code><b>Padding</b> = 0</code><small>Default · TK WB</small></div>
+<p>Space inside the control.</p>
+</section>
+<section class="member" id="config-Point_Color" data-for="TK WB">
+<a class="hash" aria-label="Link to Point_Color" href="#config-Point_Color">#</a>
+<div data-for="TK WB"><code><b>Point_Color</b> = &#x27;#b8bcc4&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Point_Opacity" data-for="TK WB">
+<a class="hash" aria-label="Link to Point_Opacity" href="#config-Point_Opacity">#</a>
+<div data-for="TK WB"><code><b>Point_Opacity</b> = 0.82</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Point_Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Point_Size" href="#config-Point_Size">#</a>
+<div data-for="TK WB"><code><b>Point_Size</b> = 1</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Point_Size_Min" data-for="TK WB">
+<a class="hash" aria-label="Link to Point_Size_Min" href="#config-Point_Size_Min">#</a>
+<div data-for="TK WB"><code><b>Point_Size_Min</b> = 1.0</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Projection" data-for="TK WB">
+<a class="hash" aria-label="Link to Projection" href="#config-Projection">#</a>
+<div data-for="TK WB"><code><b>Projection</b> = &#x27;Orthographic&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Remote_OffScreen" data-for="TK WB">
+<a class="hash" aria-label="Link to Remote_OffScreen" href="#config-Remote_OffScreen">#</a>
+<div data-for="TK WB"><code><b>Remote_OffScreen</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Remote_Show_Window" data-for="TK WB">
+<a class="hash" aria-label="Link to Remote_Show_Window" href="#config-Remote_Show_Window">#</a>
+<div data-for="TK WB"><code><b>Remote_Show_Window</b> = False</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Render_Max_Points" data-for="TK WB">
+<a class="hash" aria-label="Link to Render_Max_Points" href="#config-Render_Max_Points">#</a>
+<div data-for="TK WB"><code><b>Render_Max_Points</b> = 650000</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Render_Moving_Points" data-for="TK WB">
+<a class="hash" aria-label="Link to Render_Moving_Points" href="#config-Render_Moving_Points">#</a>
+<div data-for="TK WB"><code><b>Render_Moving_Points</b> = 180000</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Right" data-for="TK WB">
+<a class="hash" aria-label="Link to Right" href="#config-Right">#</a>
+<div data-for="TK WB"><code><b>Right</b> = None</code><small>Default · TK WB</small></div>
+<p>Right inset when Left is not specified.</p>
+</section>
+<section class="member" id="config-Rotate_Around_Selected" data-for="TK WB">
+<a class="hash" aria-label="Link to Rotate_Around_Selected" href="#config-Rotate_Around_Selected">#</a>
+<div data-for="TK WB"><code><b>Rotate_Around_Selected</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Select_Face" data-for="TK WB">
+<a class="hash" aria-label="Link to Select_Face" href="#config-Select_Face">#</a>
+<div data-for="TK WB"><code><b>Select_Face</b> = False</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Selected_Auto_Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Selected_Auto_Size" href="#config-Selected_Auto_Size">#</a>
+<div data-for="TK WB"><code><b>Selected_Auto_Size</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Selected_Color" data-for="TK WB">
+<a class="hash" aria-label="Link to Selected_Color" href="#config-Selected_Color">#</a>
+<div data-for="TK WB"><code><b>Selected_Color</b> = &#x27;#f97316&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Selected_Max_Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Selected_Max_Size" href="#config-Selected_Max_Size">#</a>
+<div data-for="TK WB"><code><b>Selected_Max_Size</b> = 0.35</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Selected_Min_Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Selected_Min_Size" href="#config-Selected_Min_Size">#</a>
+<div data-for="TK WB"><code><b>Selected_Min_Size</b> = 0.025</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Selected_Opacity" data-for="TK WB">
+<a class="hash" aria-label="Link to Selected_Opacity" href="#config-Selected_Opacity">#</a>
+<div data-for="TK WB"><code><b>Selected_Opacity</b> = 0.16</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Selected_Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Selected_Size" href="#config-Selected_Size">#</a>
+<div data-for="TK WB"><code><b>Selected_Size</b> = 0.18</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Selected_Size_Reference_Distance" data-for="TK WB">
+<a class="hash" aria-label="Link to Selected_Size_Reference_Distance" href="#config-Selected_Size_Reference_Distance">#</a>
+<div data-for="TK WB"><code><b>Selected_Size_Reference_Distance</b> = 8.0</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Selection_Brighten" data-for="TK WB">
+<a class="hash" aria-label="Link to Selection_Brighten" href="#config-Selection_Brighten">#</a>
+<div data-for="TK WB"><code><b>Selection_Brighten</b> = 0.16</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Selection_Dim_Opacity" data-for="TK WB">
+<a class="hash" aria-label="Link to Selection_Dim_Opacity" href="#config-Selection_Dim_Opacity">#</a>
+<div data-for="TK WB"><code><b>Selection_Dim_Opacity</b> = 0.34</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Selection_Point_Size_Scale" data-for="TK WB">
+<a class="hash" aria-label="Link to Selection_Point_Size_Scale" href="#config-Selection_Point_Size_Scale">#</a>
+<div data-for="TK WB"><code><b>Selection_Point_Size_Scale</b> = 2.0</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Shadow_Blur" data-for="TK WB">
+<a class="hash" aria-label="Link to Shadow_Blur" href="#config-Shadow_Blur">#</a>
+<div data-for="TK WB"><code><b>Shadow_Blur</b> = 0</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Shadow_Color" data-for="TK WB">
+<a class="hash" aria-label="Link to Shadow_Color" href="#config-Shadow_Color">#</a>
+<div data-for="TK WB"><code><b>Shadow_Color</b> = &#x27;#000000&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Shadow_Spread" data-for="TK WB">
+<a class="hash" aria-label="Link to Shadow_Spread" href="#config-Shadow_Spread">#</a>
+<div data-for="TK WB"><code><b>Shadow_Spread</b> = 0</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Shadow_X" data-for="TK WB">
+<a class="hash" aria-label="Link to Shadow_X" href="#config-Shadow_X">#</a>
+<div data-for="TK WB"><code><b>Shadow_X</b> = 0</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Shadow_Y" data-for="TK WB">
+<a class="hash" aria-label="Link to Shadow_Y" href="#config-Shadow_Y">#</a>
+<div data-for="TK WB"><code><b>Shadow_Y</b> = 0</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Style" data-for="TK WB">
+<a class="hash" aria-label="Link to Style" href="#config-Style">#</a>
+<div data-for="TK WB"><code><b>Style</b> = &#x27;&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Top" data-for="TK WB">
+<a class="hash" aria-label="Link to Top" href="#config-Top">#</a>
+<div data-for="TK WB"><code><b>Top</b> = None</code><small>Default · TK WB</small></div>
+<p>Distance from the parent’s upper edge.</p>
+</section>
+<section class="member" id="config-Up_X" data-for="TK WB">
+<a class="hash" aria-label="Link to Up_X" href="#config-Up_X">#</a>
+<div data-for="TK WB"><code><b>Up_X</b> = 0</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Up_Y" data-for="TK WB">
+<a class="hash" aria-label="Link to Up_Y" href="#config-Up_Y">#</a>
+<div data-for="TK WB"><code><b>Up_Y</b> = 0</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Up_Z" data-for="TK WB">
+<a class="hash" aria-label="Link to Up_Z" href="#config-Up_Z">#</a>
+<div data-for="TK WB"><code><b>Up_Z</b> = 1</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Width" data-for="TK WB">
+<a class="hash" aria-label="Link to Width" href="#config-Width">#</a>
+<div data-for="TK WB"><code><b>Width</b> = 600</code><small>Default · TK WB</small></div>
+<p>Horizontal size. Placed controls normally accept pixels or a percent string.</p>
+</section>
+<section class="member" id="config-Z_Index" data-for="TK WB">
+<a class="hash" aria-label="Link to Z_Index" href="#config-Z_Index">#</a>
+<div data-for="TK WB"><code><b>Z_Index</b> = None</code><small>Default · TK WB</small></div>
+<p>Optional stacking order among siblings.</p>
+</section></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/ui-editor.html">←  UI.Editor</a></div><div><a href="../html/ui-explorer.html">UI.Explorer  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#constructor">Constructor</a><a href="#example">Working example</a><a href="#methods">Methods</a><a href="#config">Configuration</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

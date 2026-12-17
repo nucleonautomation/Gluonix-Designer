@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parents, children and duplicate panels · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html" aria-current="page">Designer</a><a href="../html/runtime.html">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">Designer <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>Get started</h3><a href="../index.html">Gluonix Designer</a><a href="../html/install.html">Install and launch</a><a href="../html/agent.html">Agent access with MCP</a><a href="../html/groups.html">Editor groups and floating tools</a><a href="../html/studio.html">Studio commands and workspace</a><a href="../html/templates.html">Try the Python examples</a><a href="../html/tour.html">Tour the workspace</a><a href="../html/counter.html">Make a counter</a><a href="../html/template-catalog.html">Built-in template catalog</a><h3>Python</h3><a href="../html/template-code.html">Writing a template class</a><h3>Get started</h3><a href="../html/template-library.html">Reusable templates</a><h3>Build screens</h3><a href="../html/appearance.html">Automatic light and dark themes</a><a href="../html/components.html">Components and responsive layouts</a><a href="../html/containers.html">Panes, tabs and command search</a><a href="../html/layout.html">Place, resize and align</a><a href="../html/parent-child.html" aria-current="page">Parents, children and duplicate panels</a><a href="../html/inputs.html">Forms and navigation</a><a href="../html/keyboard.html">On-screen keyboards</a><a href="../html/pickers.html">Color, date and time pickers</a><a href="../html/properties.html">Edit properties and images</a><a href="../html/tree.html">Tree rows and tooltips</a><a href="../html/screens.html">Screen navigation</a><a href="../html/events.html">Events and the code editor</a><a href="../html/python-files.html">Python tabs, Find and Replace</a><h3>Project files</h3><a href="../html/compare.html">Compare designs and copy between projects</a><a href="../html/projects.html">Save, reopen and recover</a><h3>Troubleshooting</h3><a href="../html/debug.html">Debug a running project</a><h3>Write Python</h3><a href="../html/development.html">Development tools</a><h3>Get started</h3><a href="../html/graphics.html">Native graphics and Mesa</a><h3>Project files</h3><a href="../html/trouble.html">Troubleshooting and shortcuts</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>Designer</span> / Build screens</div>
+<article><h1>Parents, children and duplicate panels</h1><p>Give controls a name that makes sense inside their frame. Two frames can both contain <code>Start</code>, <code>Stop</code> and <code>Status</code>. The path from <code>Root</code> identifies which one you mean.</p>
+<p><img alt="Camera 2 is running while Camera 1 is stopped" src="../assets/images/camera-panels.png" /></p>
+<h2 id="try-the-sample">Try the sample</h2>
+<p>From the Gluonix folder, open the example using either command.</p>
+<pre><code class="language-powershell">python -B Designer.py Program/Camera_Panels/Main.py
+python -B Designer.py --base WB Program/Camera_Panels/Main.py
+</code></pre>
+<p>Choose <strong>Save as</strong> to work on your own copy. Run the project. Click <strong>Start</strong> on the second panel. Only its status changes. The sample simulates a status display and uses no camera hardware.</p>
+<h2 id="duplicate-an-entire-frame">Duplicate an entire frame</h2>
+<ol>
+<li>In Explorer, select <code>Camera_2</code>, the frame that contains the four child controls.</li>
+<li>Choose <strong>Duplicate</strong>. The new frame becomes <code>Camera_3</code>. Its children keep their names, positions inside the frame, properties and event bindings.</li>
+<li>Move the new frame away from the original. Increase the screen width or height first if you need more room. Select its <code>Title</code> label and change <strong>Value</strong> to <code>Camera 3</code>.</li>
+<li>Run again. All three panels use the same Python handlers. Duplicate also works on frames inside frames.</li>
+</ol>
+<p>To copy a branch into another frame, use <strong>Copy</strong>, select a different destination frame and choose <strong>Paste</strong>. Only a name that conflicts with another child at the destination needs to change. The editor stores separate IDs for each copy, including children that keep their display names.</p>
+<h2 id="choose-between-a-fixed-path-and-a-relative-path">Choose between a fixed path and a relative path</h2>
+<p>Use an absolute path to address a particular panel. In a shared function use <code>Widget.Parent</code> to reach the panel that received the click.</p>
+<pre><code class="language-python">def Start_Click(Root, Widget, Event):
+    Camera = Widget.Parent
+    Camera.Status.Set(&quot;Running&quot;)
+    Widget.Disable()
+    Camera.Stop.Enable()
+</code></pre>
+<p>If this function always used <code>Root.Main.Camera_1.Status</code>, clicking a button in any copy would update Camera 1. Duplicating controls preserves their handler connections. It does not rewrite the logic inside a shared function.</p>
+<h2 id="complete-a-path">Complete a path</h2>
+<p>Type <code>Root.Main.Camera_2.</code> inside a function. The suggestion list shows that frame's children and methods. Keep typing to filter. Use the arrow keys and Tab or Enter to accept a result. Escape closes the list.</p>
+<p><img alt="Member suggestions for Camera 2 with its own Title, Status, Start and Stop" src="../assets/images/child-completion.png" /></p>
+<p>Use <strong>Ctrl+Space</strong> for the full <a href="../html/events.html">widget picker</a>. The parent path distinguishes identically named controls. For a shared handler, type <code>Widget.Parent.</code> to find siblings. The editor uses a connected widget as the example. Verify that all copies contain the sibling your function needs.</p>
+<p>See <a href="../html/callbacks.html">Root, Widget and Event</a> for navigation and <a href="../html/renaming.html">Renaming safely</a> for changes to existing projects.</p></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/layout.html">←  Place, resize and align</a></div><div><a href="../html/inputs.html">Forms and navigation  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#try-the-sample">Try the sample</a><a href="#duplicate-an-entire-frame">Duplicate an entire frame</a><a href="#choose-between-a-fixed-path-and-a-relative-path">Choose between a fixed path and a relative path</a><a href="#complete-a-path">Complete a path</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

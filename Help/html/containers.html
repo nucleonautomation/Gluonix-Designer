@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panes, tabs and command search · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html" aria-current="page">Designer</a><a href="../html/runtime.html">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">Designer <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>Get started</h3><a href="../index.html">Gluonix Designer</a><a href="../html/install.html">Install and launch</a><a href="../html/agent.html">Agent access with MCP</a><a href="../html/groups.html">Editor groups and floating tools</a><a href="../html/studio.html">Studio commands and workspace</a><a href="../html/templates.html">Try the Python examples</a><a href="../html/tour.html">Tour the workspace</a><a href="../html/counter.html">Make a counter</a><a href="../html/template-catalog.html">Built-in template catalog</a><h3>Python</h3><a href="../html/template-code.html">Writing a template class</a><h3>Get started</h3><a href="../html/template-library.html">Reusable templates</a><h3>Build screens</h3><a href="../html/appearance.html">Automatic light and dark themes</a><a href="../html/components.html">Components and responsive layouts</a><a href="../html/containers.html" aria-current="page">Panes, tabs and command search</a><a href="../html/layout.html">Place, resize and align</a><a href="../html/parent-child.html">Parents, children and duplicate panels</a><a href="../html/inputs.html">Forms and navigation</a><a href="../html/keyboard.html">On-screen keyboards</a><a href="../html/pickers.html">Color, date and time pickers</a><a href="../html/properties.html">Edit properties and images</a><a href="../html/tree.html">Tree rows and tooltips</a><a href="../html/screens.html">Screen navigation</a><a href="../html/events.html">Events and the code editor</a><a href="../html/python-files.html">Python tabs, Find and Replace</a><h3>Project files</h3><a href="../html/compare.html">Compare designs and copy between projects</a><a href="../html/projects.html">Save, reopen and recover</a><h3>Troubleshooting</h3><a href="../html/debug.html">Debug a running project</a><h3>Write Python</h3><a href="../html/development.html">Development tools</a><h3>Get started</h3><a href="../html/graphics.html">Native graphics and Mesa</a><h3>Project files</h3><a href="../html/trouble.html">Troubleshooting and shortcuts</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>Designer</span> / Build screens</div>
+<article><h1>Panes, tabs and command search</h1><p>Find the <strong>Workspace</strong> group in Toolbox or search by widget name. Splitter, Dock, Tabs and Accordion contain other controls. Command_Palette displays searchable actions.</p>
+<p><img alt="Five shared controls in a running Gluonix application" src="../assets/images/containers.png" /></p>
+<h2 id="build-a-two-pane-application">Build a two-pane application</h2>
+<ol>
+<li>Start a new project. Search for <strong>Splitter</strong> and insert it. In Properties, set <strong>Width</strong> to 480 and <strong>Height</strong> to 320. Enter <code>40%</code> in <strong>Split</strong>. Choose <strong>Apply changes</strong>.</li>
+<li>Select the splitter in Explorer. Click <strong>Label</strong> in Toolbox. It becomes a child in <strong>First</strong>. Set <strong>Value</strong> to <code>Navigation</code>.</li>
+<li>Select the splitter again, then add <strong>Entry</strong>. Use the arrow beside its <strong>Pane</strong> property to choose <strong>Second</strong>. Set <strong>Left</strong> and <strong>Top</strong> to 12. You can also drag a control from Toolbox into the destination pane.</li>
+<li>Run the app. Drag the divider. Click it and press the arrow keys for ten-pixel steps. Hold Shift for a one-pixel adjustment. Try <strong>Vertical</strong> in <strong>Orientation</strong> to stack the panes.</li>
+<li>Save and reopen the project. The saved <strong>Split</strong> setting defines the next starting position. To remember an end user's changes, handle <strong>On_Change</strong> and persist the reported size in your own application.</li>
+</ol>
+<p>Each control's position is relative to its pane. Explorer shows the container as its parent. Pane names do not add another level to the runtime widget path. For example, <code>Root.Main.Splitter_1.Entry_1</code> refers to the entry in this example. Names must be unique among children of the same container, including children on different pages. For repeated names, place a separate named Frame on each page.</p>
+<h2 id="choose-the-right-container">Choose the right container</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Widget</th>
+<th>Controls to try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Splitter</td>
+<td><strong>First</strong> and <strong>Second</strong> share the space. <strong>Minimum</strong> and <strong>Other_Minimum</strong> reserve room on either side.</td>
+</tr>
+<tr>
+<td>Dock</td>
+<td>Choose <strong>Left</strong>, <strong>Right</strong>, <strong>Top</strong> or <strong>Bottom</strong> for <strong>Side</strong>. Put tools in <strong>Panel</strong> and content in <strong>Main</strong>. Click the grip in a running app to collapse or restore the panel.</td>
+</tr>
+<tr>
+<td>Tabs</td>
+<td>Enter comma-separated page names in <strong>Choices</strong>. Click a tab in Designer or change <strong>Active</strong>. Assign each child to its <strong>Pane</strong>. Drag a tab at runtime to reorder it.</td>
+</tr>
+<tr>
+<td>Accordion</td>
+<td>Set <strong>Choices</strong> and <strong>Active</strong> as for Tabs. Turn on <strong>Multiple</strong> to allow several open sections. Click the headings in the running app.</td>
+</tr>
+</tbody>
+</table></div>
+<p>In Designer, changing <strong>Active</strong> chooses the initial page. A rename in <strong>Choices</strong> can update the corresponding child pane at the same list position. Move children out of a page before removing it. Turning on <strong>Closable</strong> allows a running Tabs control to delete a page and its contents. Leave it off for forms that hold unsaved data.</p>
+<h2 id="add-command-search">Add command search</h2>
+<ol>
+<li>Add <strong>Command_Palette</strong>. Set <strong>Title</strong>, <strong>Placeholder</strong> and <strong>Choices</strong>. Try <code>Open, Save, Help</code>.</li>
+<li>Select <strong>Events</strong> and create an <strong>On_Change</strong> handler. Keep the generated function name and parameters. In the body, check <code>Event.value</code> to identify the chosen command.</li>
+<li>Run the app. Type <code>sav</code>, press Enter and inspect Output. Arrow keys change the highlighted command. Esc hides the palette. Call <code>Widget.Show()</code> and <code>Widget.Focus()</code> from another action to reopen it.</li>
+</ol>
+<pre><code class="language-python">def Command_Palette_1_On_Change(Root, Widget, Event):
+    if Event.value == &quot;Save&quot;:
+        print(&quot;Save requested&quot;)
+</code></pre>
+<p>A command label alone does not perform file operations. Connect it to your own handler. For dynamic search, custom callbacks and direct layout examples, see <a href="../html/workspace.html">Shared layout widgets in Python</a>.</p>
+<h2 id="check-both-targets">Check both targets</h2>
+<p>Give the container a <strong>Responsive layout</strong> rule such as <strong>Stretch both</strong>. Then open <strong>Studio +</strong> and <a href="../html/components.html">Child layout</a>. Choose <strong>Direct children inherit</strong> to follow that rule one level down or <strong>All descendants inherit</strong> to include nested items. Existing rules stay in effect until you clear their overrides.</p>
+<p>Use <strong>Preview size</strong> to check the result. Percentage splits share the available space. Children measure percentages from their own pane. End-user resizing, switching and collapse affect the running instance. They leave the saved design intact.</p></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/components.html">←  Components and responsive layouts</a></div><div><a href="../html/layout.html">Place, resize and align  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#build-a-two-pane-application">Build a two-pane application</a><a href="#choose-the-right-container">Choose the right container</a><a href="#add-command-search">Add command search</a><a href="#check-both-targets">Check both targets</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

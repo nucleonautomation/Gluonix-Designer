@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI.GUI · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html">Designer</a><a href="../html/runtime.html">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html" aria-current="page">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">UI reference <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>Start here</h3><a href="../html/reference.html">Class and method index</a><h3>Windows and layout</h3><a href="../html/ui-gui.html" aria-current="page">GUI</a><a href="../html/ui-popup.html">Popup</a><a href="../html/ui-frame.html">Frame</a><a href="../html/ui-splitter.html">Splitter</a><a href="../html/ui-dock.html">Dock</a><a href="../html/ui-workspace.html">Workspace</a><a href="../html/ui-document_tabs.html">Document_Tabs</a><a href="../html/ui-dock_manager.html">Dock_Manager</a><a href="../html/ui-tabs.html">Tabs</a><a href="../html/ui-accordion.html">Accordion</a><a href="../html/ui-command_palette.html">Command_Palette</a><a href="../html/ui-line.html">Line</a><a href="../html/ui-menu.html">Menu</a><h3>Text and actions</h3><a href="../html/ui-label.html">Label</a><a href="../html/ui-button.html">Button</a><a href="../html/ui-entry.html">Entry</a><a href="../html/ui-text.html">Text</a><a href="../html/ui-code.html">Code</a><a href="../html/ui-compound.html">Compound</a><h3>Pickers</h3><a href="../html/ui-color_picker.html">Color_Picker</a><a href="../html/ui-date_picker.html">Date_Picker</a><a href="../html/ui-time_picker.html">Time_Picker</a><a href="../html/ui-date_time_picker.html">Date_Time_Picker</a><h3>Fields and keyboards</h3><a href="../html/ui-number.html">Number</a><a href="../html/ui-combo_box.html">Combo_Box</a><a href="../html/ui-masked_entry.html">Masked_Entry</a><a href="../html/ui-tags.html">Tags</a><a href="../html/ui-font_picker.html">Font_Picker</a><a href="../html/ui-property_grid.html">Property_Grid</a><a href="../html/ui-toolbar.html">Toolbar</a><a href="../html/ui-status_bar.html">Status_Bar</a><a href="../html/ui-breadcrumb.html">Breadcrumb</a><a href="../html/ui-led.html">LED</a><a href="../html/ui-keyboard.html">Keyboard</a><a href="../html/ui-number_pad.html">Number_Pad</a><h3>Choices and values</h3><a href="../html/ui-check.html">Check</a><a href="../html/ui-switch.html">Switch</a><a href="../html/ui-radio.html">Radio</a><a href="../html/ui-variable.html">Variable</a><a href="../html/ui-select.html">Select</a><a href="../html/ui-list.html">List</a><a href="../html/ui-scale.html">Scale</a><a href="../html/ui-knob.html">Knob</a><a href="../html/ui-bar.html">Bar</a><a href="../html/ui-circular.html">Circular</a><h3>Data and diagrams</h3><a href="../html/ui-tree.html">Tree</a><a href="../html/ui-table.html">Table</a><a href="../html/ui-terminal.html">Terminal</a><a href="../html/ui-log.html">Log</a><a href="../html/ui-chart.html">Chart</a><a href="../html/ui-flowchart.html">Flowchart</a><h3>Media and utilities</h3><a href="../html/ui-image.html">Image</a><a href="../html/ui-dynamic.html">Dynamic</a><a href="../html/ui-editor.html">Editor</a><a href="../html/ui-scene.html">Scene</a><a href="../html/ui-explorer.html">Explorer</a><a href="../html/ui-network.html">Network</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>UI reference</span> / Windows and layout</div>
+<article><h1>UI.GUI</h1><p class="lead">Create the application window and choose its backend.</p><p>Select TK or WB once, before accessing concrete widget classes. Register Page before Start. In WB the page builder runs for each connected client. After delays are milliseconds. Use a free port for each server.</p>
+<h2 id="constructor">Constructor</h2><span class="badge">Python</span>
+<pre><code>UI.GUI(*Args, Base=None, **KArgs)</code></pre>
+<h2 id="example">Working example</h2>
+<pre><code class="language-python">import UI
+
+Root = UI.GUI(Base=&quot;TK&quot;, Title=&quot;Gluonix&quot;, Width=600, Height=380,
+              IP=&quot;127.0.0.1&quot;, Port=0, HTTPS=False)
+
+def _Build():
+    UI.Label(Root, Left=24, Top=24, Width=250, Value=&#x27;Hello from Gluonix&#x27;).Create()
+
+Root.Page(_Build)
+Root.Start()</code></pre>
+<p>Change Base to WB for a browser session. <a href="../html/direct.html">Python setup</a></p>
+<div class="filters"><input id="member" type="search" aria-label="Filter methods and options" placeholder="Filter methods and options">
+<button data-mode="TK" aria-pressed="true">TK</button><button data-mode="WB" aria-pressed="false">WB</button></div>
+<small id="count" role="status"></small>
+<h2 id="methods">Methods</h2>
+<section class="member" id="methods-Address" data-for="TK WB">
+<a class="hash" aria-label="Link to Address" href="#methods-Address">#</a>
+<div data-for="TK WB"><code><b>Address</b>(IP=None, Port=None)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-After" data-for="TK WB">
+<a class="hash" aria-label="Link to After" href="#methods-After">#</a>
+<div data-for="TK"><code><b>After</b>(Delay, Function)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>After</b>(Delay, Function)</code><small>From Browser_Window · WB</small></div>
+<p>Schedule a callable once, with a delay in milliseconds. Keep the returned ID for cancellation.</p>
+</section>
+<section class="member" id="methods-After_Cancel" data-for="TK WB">
+<a class="hash" aria-label="Link to After_Cancel" href="#methods-After_Cancel">#</a>
+<div data-for="TK WB"><code><b>After_Cancel</b>(After_Id)</code><small>From _CommonGUI · TK WB</small></div>
+<p>Cancel work scheduled by After using its returned ID.</p>
+</section>
+<section class="member" id="methods-Always_On_Top" data-for="TK WB">
+<a class="hash" aria-label="Link to Always_On_Top" href="#methods-Always_On_Top">#</a>
+<div data-for="TK WB"><code><b>Always_On_Top</b>(Toggle=True)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Always_On_Top_Toggle" data-for="TK WB">
+<a class="hash" aria-label="Link to Always_On_Top_Toggle" href="#methods-Always_On_Top_Toggle">#</a>
+<div data-for="TK WB"><code><b>Always_On_Top_Toggle</b>()</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Bind" data-for="TK WB">
+<a class="hash" aria-label="Link to Bind" href="#methods-Bind">#</a>
+<div data-for="TK WB"><code><b>Bind</b>(**Input)</code><small>From _CommonGUI · TK WB</small></div>
+<p>Register window event handlers, for example On_Close.</p>
+</section>
+<section class="member" id="methods-Body" data-for="TK WB">
+<a class="hash" aria-label="Link to Body" href="#methods-Body">#</a>
+<div data-for="TK WB"><code><b>Body</b>()</code><small>From _CommonGUI · TK WB</small></div>
+<p>Access the inner area used for child controls.</p>
+</section>
+<section class="member" id="methods-Clear_File" data-for="TK WB">
+<a class="hash" aria-label="Link to Clear_File" href="#methods-Clear_File">#</a>
+<div data-for="TK"><code><b>Clear_File</b>(Input=None)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Clear_File</b>(Input=None)</code><small>From Sessions · WB</small></div>
+</section>
+<section class="member" id="methods-Closable" data-for="TK WB">
+<a class="hash" aria-label="Link to Closable" href="#methods-Closable">#</a>
+<div data-for="TK WB"><code><b>Closable</b>(Value=None)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Close" data-for="TK WB">
+<a class="hash" aria-label="Link to Close" href="#methods-Close">#</a>
+<div data-for="TK WB"><code><b>Close</b>()</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Color" data-for="TK WB">
+<a class="hash" aria-label="Link to Color" href="#methods-Color">#</a>
+<div data-for="TK WB"><code><b>Color</b>(Target=None, Function=None, Value=None, Close=True, Custom_Colors=None, Save_Function=None, Custom_Limit=20)</code><small>From _CommonGUI · TK WB</small></div>
+<p>Open the color picker with an optional initial value and completion callback.</p>
+</section>
+<section class="member" id="methods-Config" data-for="TK WB">
+<a class="hash" aria-label="Link to Config" href="#methods-Config">#</a>
+<div data-for="TK WB"><code><b>Config</b>(**Input)</code><small>From _CommonGUI · TK WB</small></div>
+<p>Update supported properties by keyword.</p>
+</section>
+<section class="member" id="methods-Config_Get" data-for="TK WB">
+<a class="hash" aria-label="Link to Config_Get" href="#methods-Config_Get">#</a>
+<div data-for="TK WB"><code><b>Config_Get</b>(*Input)</code><small>From _CommonGUI · TK WB</small></div>
+<p>Return a dictionary of requested settings. With no keys, return all settings.</p>
+</section>
+<section class="member" id="methods-Create" data-for="TK WB">
+<a class="hash" aria-label="Link to Create" href="#methods-Create">#</a>
+<div data-for="TK"><code><b>Create</b>()</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Create</b>()</code><small>From Browser_Window · WB</small></div>
+<p>Build the control using its current configuration.</p>
+</section>
+<section class="member" id="methods-Date" data-for="TK WB">
+<a class="hash" aria-label="Link to Date" href="#methods-Date">#</a>
+<div data-for="TK WB"><code><b>Date</b>(Target=None, Function=None, Value=None, Close=True, Width=290, Minimal=True, Height=None)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Download" data-for="TK WB">
+<a class="hash" aria-label="Link to Download" href="#methods-Download">#</a>
+<div data-for="TK"><code><b>Download</b>(Path=&#x27;&#x27;, Name=&#x27;&#x27;, Progress=None, Function=None, Loading_Bar=False, Once=True)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Download</b>(Path=&#x27;&#x27;, Name=&#x27;&#x27;, Progress=None, Function=None, Loading_Bar=False, Once=True)</code><small>From Sessions · WB</small></div>
+</section>
+<section class="member" id="methods-Error" data-for="TK WB">
+<a class="hash" aria-label="Link to Error" href="#methods-Error">#</a>
+<div data-for="TK"><code><b>Error</b>(*Arg, **KArgs)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Error</b>(*Arg, **KArgs)</code><small>From Browser_Window · WB</small></div>
+<p>Record and optionally display diagnostic details.</p>
+</section>
+<section class="member" id="methods-File" data-for="TK WB">
+<a class="hash" aria-label="Link to File" href="#methods-File">#</a>
+<div data-for="TK"><code><b>File</b>(Multiple=False, Accept=&#x27;&#x27;, Timeout=300)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>File</b>(Multiple=False, Accept=&#x27;&#x27;, Timeout=300)</code><small>From Sessions · WB</small></div>
+<p>Ask for a file. The browser backend stages uploads on the Python host.</p>
+</section>
+<section class="member" id="methods-Focus_Check" data-for="TK WB">
+<a class="hash" aria-label="Link to Focus_Check" href="#methods-Focus_Check">#</a>
+<div data-for="TK WB"><code><b>Focus_Check</b>(Widget=None, Type=None)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Focus_Clear" data-for="TK WB">
+<a class="hash" aria-label="Link to Focus_Clear" href="#methods-Focus_Clear">#</a>
+<div data-for="TK WB"><code><b>Focus_Clear</b>(Widget=None)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Focus_Get" data-for="TK WB">
+<a class="hash" aria-label="Link to Focus_Get" href="#methods-Focus_Get">#</a>
+<div data-for="TK WB"><code><b>Focus_Get</b>()</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Focus_Set" data-for="TK WB">
+<a class="hash" aria-label="Link to Focus_Set" href="#methods-Focus_Set">#</a>
+<div data-for="TK WB"><code><b>Focus_Set</b>(Widget=None, Type=None)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Folder" data-for="TK WB">
+<a class="hash" aria-label="Link to Folder" href="#methods-Folder">#</a>
+<div data-for="TK"><code><b>Folder</b>(Accept=&#x27;&#x27;, Timeout=300)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Folder</b>(Accept=&#x27;&#x27;, Timeout=300)</code><small>From Sessions · WB</small></div>
+<p>Choose a directory. In WB the selected files are transferred to a session folder.</p>
+</section>
+<section class="member" id="methods-Font_Family_Value" data-for="TK WB">
+<a class="hash" aria-label="Link to Font_Family_Value" href="#methods-Font_Family_Value">#</a>
+<div data-for="TK WB"><code><b>Font_Family_Value</b>(Family=None)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Font_Size_CSS" data-for="TK WB">
+<a class="hash" aria-label="Link to Font_Size_CSS" href="#methods-Font_Size_CSS">#</a>
+<div data-for="TK WB"><code><b>Font_Size_CSS</b>(Size=12, Minimum=1)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Font_Size_Value" data-for="TK WB">
+<a class="hash" aria-label="Link to Font_Size_Value" href="#methods-Font_Size_Value">#</a>
+<div data-for="TK WB"><code><b>Font_Size_Value</b>(Size=12, Minimum=1)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Font_Weight_Value" data-for="TK WB">
+<a class="hash" aria-label="Link to Font_Weight_Value" href="#methods-Font_Weight_Value">#</a>
+<div data-for="TK WB"><code><b>Font_Weight_Value</b>(Weight=&#x27;normal&#x27;)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Full_Screen" data-for="TK WB">
+<a class="hash" aria-label="Link to Full_Screen" href="#methods-Full_Screen">#</a>
+<div data-for="TK WB"><code><b>Full_Screen</b>(Toggle=True)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Full_Screen_Toggle" data-for="TK WB">
+<a class="hash" aria-label="Link to Full_Screen_Toggle" href="#methods-Full_Screen_Toggle">#</a>
+<div data-for="TK WB"><code><b>Full_Screen_Toggle</b>()</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Ghost" data-for="TK WB">
+<a class="hash" aria-label="Link to Ghost" href="#methods-Ghost">#</a>
+<div data-for="TK WB"><code><b>Ghost</b>(Event=None, Widget=None, Callback=None, Destination=None, Width=None, Height=None, Zoom=None, Anchor=&#x27;Pointer&#x27;)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Hide" data-for="TK WB">
+<a class="hash" aria-label="Link to Hide" href="#methods-Hide">#</a>
+<div data-for="TK WB"><code><b>Hide</b>()</code><small>From _CommonGUI · TK WB</small></div>
+<p>Conceal the control while keeping its state.</p>
+</section>
+<section class="member" id="methods-Hide_Content_On_Drag" data-for="TK WB">
+<a class="hash" aria-label="Link to Hide_Content_On_Drag" href="#methods-Hide_Content_On_Drag">#</a>
+<div data-for="TK WB"><code><b>Hide_Content_On_Drag</b>(Value=None, Focus=None)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Hide_Content_On_Drag_Focus" data-for="TK WB">
+<a class="hash" aria-label="Link to Hide_Content_On_Drag_Focus" href="#methods-Hide_Content_On_Drag_Focus">#</a>
+<div data-for="TK WB"><code><b>Hide_Content_On_Drag_Focus</b>(Value=None)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Icon" data-for="TK WB">
+<a class="hash" aria-label="Link to Icon" href="#methods-Icon">#</a>
+<div data-for="TK WB"><code><b>Icon</b>(Value=None)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Inspect" data-for="TK WB">
+<a class="hash" aria-label="Link to Inspect" href="#methods-Inspect">#</a>
+<div data-for="TK WB"><code><b>Inspect</b>()</code><small>From Application_Theme · TK WB</small></div>
+<p>Return Theme_Mode and the resolved Theme name for this window.</p>
+</section>
+<section class="member" id="methods-IP" data-for="TK WB">
+<a class="hash" aria-label="Link to IP" href="#methods-IP">#</a>
+<div data-for="TK WB"><code><b>IP</b>(Value=None)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Keyboard" data-for="TK WB">
+<a class="hash" aria-label="Link to Keyboard" href="#methods-Keyboard">#</a>
+<div data-for="TK WB"><code><b>Keyboard</b>(Target, Numeric=False, Left=None, Top=None, Width=None)</code><small>From _CommonGUI · TK WB</small></div>
+<p>Open a full or numeric keyboard for an input. Left and Top request a position in desktop or viewport pixels. Width sets the preferred width. Done refocuses the target.</p>
+</section>
+<section class="member" id="methods-Loading_Bar" data-for="TK WB">
+<a class="hash" aria-label="Link to Loading_Bar" href="#methods-Loading_Bar">#</a>
+<div data-for="TK"><code><b>Loading_Bar</b>(Value=None)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Loading_Bar</b>(Value=None)</code><small>From Browser_Window · WB</small></div>
+</section>
+<section class="member" id="methods-Maximize" data-for="TK WB">
+<a class="hash" aria-label="Link to Maximize" href="#methods-Maximize">#</a>
+<div data-for="TK WB"><code><b>Maximize</b>(Auto=True)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Min_Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Min_Size" href="#methods-Min_Size">#</a>
+<div data-for="TK WB"><code><b>Min_Size</b>(Width=None, Height=None)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Minimize" data-for="TK WB">
+<a class="hash" aria-label="Link to Minimize" href="#methods-Minimize">#</a>
+<div data-for="TK WB"><code><b>Minimize</b>(Hide=False)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-MinSize" data-for="TK WB">
+<a class="hash" aria-label="Link to MinSize" href="#methods-MinSize">#</a>
+<div data-for="TK WB"><code><b>MinSize</b>(Width=None, Height=None)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Nothing" data-for="TK WB">
+<a class="hash" aria-label="Link to Nothing" href="#methods-Nothing">#</a>
+<div data-for="TK WB"><code><b>Nothing</b>()</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Notify" data-for="TK WB">
+<a class="hash" aria-label="Link to Notify" href="#methods-Notify">#</a>
+<div data-for="TK"><code><b>Notify</b>(Message=&#x27;&#x27;)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Notify</b>(Message=&#x27;&#x27;)</code><small>From Browser_Window · WB</small></div>
+<p>Display a short message to the user.</p>
+</section>
+<section class="member" id="methods-On_Close" data-for="TK WB">
+<a class="hash" aria-label="Link to On_Close" href="#methods-On_Close">#</a>
+<div data-for="TK WB"><code><b>On_Close</b>()</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Page" data-for="TK WB">
+<a class="hash" aria-label="Link to Page" href="#methods-Page">#</a>
+<div data-for="TK"><code><b>Page</b>(Function=None, *Args, **KArgs)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Page</b>(Function=None, *Args, **KArgs)</code><small>From Browser_Window · WB</small></div>
+<p>Register the function that constructs the interface. Browser clients each run it in their own UI context.</p>
+</section>
+<section class="member" id="methods-Page_Scroll" data-for="TK WB">
+<a class="hash" aria-label="Link to Page_Scroll" href="#methods-Page_Scroll">#</a>
+<div data-for="TK WB"><code><b>Page_Scroll</b>(Value=None, X=None, Y=None)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Palette" data-for="TK WB">
+<a class="hash" aria-label="Link to Palette" href="#methods-Palette">#</a>
+<div data-for="TK WB"><code><b>Palette</b>(Target=None, Function=None, Value=None, Close=True, Header=True, Footer=True, Custom_Colors=None, Save_Function=None, Custom_Limit=20)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Persistent" data-for="TK WB">
+<a class="hash" aria-label="Link to Persistent" href="#methods-Persistent">#</a>
+<div data-for="TK WB"><code><b>Persistent</b>(Toggle=True)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Persistent_Toggle" data-for="TK WB">
+<a class="hash" aria-label="Link to Persistent_Toggle" href="#methods-Persistent_Toggle">#</a>
+<div data-for="TK WB"><code><b>Persistent_Toggle</b>()</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Pick" data-for="TK WB">
+<a class="hash" aria-label="Link to Pick" href="#methods-Pick">#</a>
+<div data-for="TK WB"><code><b>Pick</b>(Kind, Target=None, Function=None, Value=&#x27;&#x27;, Left=None, Top=None, Format_24=True, Width=320, **Colors)</code><small>From _CommonGUI · TK WB</small></div>
+<p>Open Color_Picker, Date_Picker, Time_Picker or Date_Time_Picker next to Target. Left and Top optionally set screen or browser viewport coordinates. The popup fits the work area. Apply or Clear calls Function with Event.value. Close cancels without calling Function.</p>
+</section>
+<section class="member" id="methods-Port" data-for="TK WB">
+<a class="hash" aria-label="Link to Port" href="#methods-Port">#</a>
+<div data-for="TK WB"><code><b>Port</b>(Value=None)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Ready" data-for="TK WB">
+<a class="hash" aria-label="Link to Ready" href="#methods-Ready">#</a>
+<div data-for="TK"><code><b>Ready</b>(Function=None)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Ready</b>(Function=None)</code><small>From Browser_Window · WB</small></div>
+<p>Register a callback to run after the page has been constructed.</p>
+</section>
+<section class="member" id="methods-Restart" data-for="TK WB">
+<a class="hash" aria-label="Link to Restart" href="#methods-Restart">#</a>
+<div data-for="TK"><code><b>Restart</b>()</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Restart</b>()</code><small>From Browser_Window · WB</small></div>
+</section>
+<section class="member" id="methods-Restore" data-for="TK WB">
+<a class="hash" aria-label="Link to Restore" href="#methods-Restore">#</a>
+<div data-for="TK WB"><code><b>Restore</b>()</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Screen" data-for="TK WB">
+<a class="hash" aria-label="Link to Screen" href="#methods-Screen">#</a>
+<div data-for="TK WB"><code><b>Screen</b>()</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Scroll" data-for="TK WB">
+<a class="hash" aria-label="Link to Scroll" href="#methods-Scroll">#</a>
+<div data-for="TK"><code><b>Scroll</b>(Value=None, X=None, Y=None)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Scroll</b>(Value=None, X=None, Y=None)</code><small>From Browser_Window · WB</small></div>
+</section>
+<section class="member" id="methods-Serve" data-for="WB">
+<a class="hash" aria-label="Link to Serve" href="#methods-Serve">#</a>
+<div data-for="WB"><code><b>Serve</b>()</code><small>From Browser_Window · WB</small></div>
+<p>Start the browser server without blocking. Read server.url and call server.stop() during cleanup.</p>
+</section>
+<section class="member" id="methods-Session" data-for="TK WB">
+<a class="hash" aria-label="Link to Session" href="#methods-Session">#</a>
+<div data-for="TK"><code><b>Session</b>(Key=None, Default=None)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Session</b>(Key=None, Default=None)</code><small>From Sessions · WB</small></div>
+</section>
+<section class="member" id="methods-Session_Active" data-for="TK WB">
+<a class="hash" aria-label="Link to Session_Active" href="#methods-Session_Active">#</a>
+<div data-for="TK"><code><b>Session_Active</b>()</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Session_Active</b>()</code><small>From Sessions · WB</small></div>
+</section>
+<section class="member" id="methods-Session_All" data-for="TK WB">
+<a class="hash" aria-label="Link to Session_All" href="#methods-Session_All">#</a>
+<div data-for="TK"><code><b>Session_All</b>(Active=True)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Session_All</b>(Active=True)</code><small>From Sessions · WB</small></div>
+</section>
+<section class="member" id="methods-Session_Cleanup" data-for="TK WB">
+<a class="hash" aria-label="Link to Session_Cleanup" href="#methods-Session_Cleanup">#</a>
+<div data-for="TK"><code><b>Session_Cleanup</b>(Timeout=None, Function=None)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Session_Cleanup</b>(Timeout=None, Function=None)</code><small>From Sessions · WB</small></div>
+</section>
+<section class="member" id="methods-Session_Clear" data-for="TK WB">
+<a class="hash" aria-label="Link to Session_Clear" href="#methods-Session_Clear">#</a>
+<div data-for="TK"><code><b>Session_Clear</b>()</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Session_Clear</b>()</code><small>From Sessions · WB</small></div>
+</section>
+<section class="member" id="methods-Session_Count" data-for="TK WB">
+<a class="hash" aria-label="Link to Session_Count" href="#methods-Session_Count">#</a>
+<div data-for="TK"><code><b>Session_Count</b>(Active=True)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Session_Count</b>(Active=True)</code><small>From Sessions · WB</small></div>
+</section>
+<section class="member" id="methods-Session_Data" data-for="TK WB">
+<a class="hash" aria-label="Link to Session_Data" href="#methods-Session_Data">#</a>
+<div data-for="TK"><code><b>Session_Data</b>()</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Session_Data</b>()</code><small>From Sessions · WB</small></div>
+</section>
+<section class="member" id="methods-Session_Delete" data-for="TK WB">
+<a class="hash" aria-label="Link to Session_Delete" href="#methods-Session_Delete">#</a>
+<div data-for="TK"><code><b>Session_Delete</b>(Key=None)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Session_Delete</b>(Key=None)</code><small>From Sessions · WB</small></div>
+</section>
+<section class="member" id="methods-Session_Exists" data-for="TK WB">
+<a class="hash" aria-label="Link to Session_Exists" href="#methods-Session_Exists">#</a>
+<div data-for="TK"><code><b>Session_Exists</b>(Key=None, Value=None, Active=True, Current=True, **Input)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Session_Exists</b>(Key=None, Value=None, Active=True, Current=True, **Input)</code><small>From Sessions · WB</small></div>
+</section>
+<section class="member" id="methods-Session_Find" data-for="TK WB">
+<a class="hash" aria-label="Link to Session_Find" href="#methods-Session_Find">#</a>
+<div data-for="TK"><code><b>Session_Find</b>(Key=None, Value=None, Active=True, Current=True, **Input)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Session_Find</b>(Key=None, Value=None, Active=True, Current=True, **Input)</code><small>From Sessions · WB</small></div>
+</section>
+<section class="member" id="methods-Session_Get" data-for="TK WB">
+<a class="hash" aria-label="Link to Session_Get" href="#methods-Session_Get">#</a>
+<div data-for="TK"><code><b>Session_Get</b>(Key=None, Default=None)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Session_Get</b>(Key=None, Default=None)</code><small>From Sessions · WB</small></div>
+<p>Look up a session key with an optional fallback.</p>
+</section>
+<section class="member" id="methods-Session_Has" data-for="TK WB">
+<a class="hash" aria-label="Link to Session_Has" href="#methods-Session_Has">#</a>
+<div data-for="TK"><code><b>Session_Has</b>(Key=None)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Session_Has</b>(Key=None)</code><small>From Sessions · WB</small></div>
+</section>
+<section class="member" id="methods-Session_Id" data-for="TK WB">
+<a class="hash" aria-label="Link to Session_Id" href="#methods-Session_Id">#</a>
+<div data-for="TK"><code><b>Session_Id</b>()</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Session_Id</b>()</code><small>From Sessions · WB</small></div>
+</section>
+<section class="member" id="methods-Session_Info" data-for="TK WB">
+<a class="hash" aria-label="Link to Session_Info" href="#methods-Session_Info">#</a>
+<div data-for="TK"><code><b>Session_Info</b>()</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Session_Info</b>()</code><small>From Sessions · WB</small></div>
+</section>
+<section class="member" id="methods-Session_Matches" data-for="WB">
+<a class="hash" aria-label="Link to Session_Matches" href="#methods-Session_Matches">#</a>
+<div data-for="WB"><code><b>Session_Matches</b>(Key=None, Value=None, Active=True, Current=True, **Input)</code><small>From Sessions · WB</small></div>
+</section>
+<section class="member" id="methods-Session_Register" data-for="TK WB">
+<a class="hash" aria-label="Link to Session_Register" href="#methods-Session_Register">#</a>
+<div data-for="TK"><code><b>Session_Register</b>(Data=None)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Session_Register</b>(Data=None)</code><small>From Sessions · WB</small></div>
+</section>
+<section class="member" id="methods-Session_Registry" data-for="WB">
+<a class="hash" aria-label="Link to Session_Registry" href="#methods-Session_Registry">#</a>
+<div data-for="WB"><code><b>Session_Registry</b>(Active=True)</code><small>From Sessions · WB</small></div>
+</section>
+<section class="member" id="methods-Session_Reset" data-for="TK WB">
+<a class="hash" aria-label="Link to Session_Reset" href="#methods-Session_Reset">#</a>
+<div data-for="TK"><code><b>Session_Reset</b>()</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Session_Reset</b>()</code><small>From Sessions · WB</small></div>
+</section>
+<section class="member" id="methods-Session_Set" data-for="TK WB">
+<a class="hash" aria-label="Link to Session_Set" href="#methods-Session_Set">#</a>
+<div data-for="TK"><code><b>Session_Set</b>(Key=None, Value=None, **Input)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Session_Set</b>(Key=None, Value=None, **Input)</code><small>From Sessions · WB</small></div>
+<p>Assign data to the current session.</p>
+</section>
+<section class="member" id="methods-Session_Settings" data-for="WB">
+<a class="hash" aria-label="Link to Session_Settings" href="#methods-Session_Settings">#</a>
+<div data-for="WB"><code><b>Session_Settings</b>()</code><small>From Sessions · WB</small></div>
+</section>
+<section class="member" id="methods-Session_Storage" data-for="TK WB">
+<a class="hash" aria-label="Link to Session_Storage" href="#methods-Session_Storage">#</a>
+<div data-for="TK"><code><b>Session_Storage</b>()</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Session_Storage</b>()</code><small>From Sessions · WB</small></div>
+</section>
+<section class="member" id="methods-Session_Timeout" data-for="TK WB">
+<a class="hash" aria-label="Link to Session_Timeout" href="#methods-Session_Timeout">#</a>
+<div data-for="TK"><code><b>Session_Timeout</b>(Seconds=None, Function=None, Heartbeat=None, Cleanup_Interval=None)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Session_Timeout</b>(Seconds=None, Function=None, Heartbeat=None, Cleanup_Interval=None)</code><small>From Sessions · WB</small></div>
+</section>
+<section class="member" id="methods-Session_Touch" data-for="TK WB">
+<a class="hash" aria-label="Link to Session_Touch" href="#methods-Session_Touch">#</a>
+<div data-for="TK"><code><b>Session_Touch</b>()</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Session_Touch</b>()</code><small>From Sessions · WB</small></div>
+</section>
+<section class="member" id="methods-Session_Unregister" data-for="TK WB">
+<a class="hash" aria-label="Link to Session_Unregister" href="#methods-Session_Unregister">#</a>
+<div data-for="TK"><code><b>Session_Unregister</b>(ID=None)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Session_Unregister</b>(ID=None)</code><small>From Sessions · WB</small></div>
+</section>
+<section class="member" id="methods-Session_Update" data-for="TK WB">
+<a class="hash" aria-label="Link to Session_Update" href="#methods-Session_Update">#</a>
+<div data-for="TK"><code><b>Session_Update</b>(**Input)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Session_Update</b>(**Input)</code><small>From Sessions · WB</small></div>
+</section>
+<section class="member" id="methods-Set_Theme" data-for="TK WB">
+<a class="hash" aria-label="Link to Set_Theme" href="#methods-Set_Theme">#</a>
+<div data-for="TK WB"><code><b>Set_Theme</b>(Name)</code><small>From Application_Theme · TK WB</small></div>
+<p>Select a palette for this window. Auto follows desktop or browser preferences.</p>
+</section>
+<section class="member" id="methods-Show" data-for="TK WB">
+<a class="hash" aria-label="Link to Show" href="#methods-Show">#</a>
+<div data-for="TK"><code><b>Show</b>()</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Show</b>()</code><small>From Browser_Window · WB</small></div>
+<p>Make the control visible.</p>
+</section>
+<section class="member" id="methods-Start" data-for="TK WB">
+<a class="hash" aria-label="Link to Start" href="#methods-Start">#</a>
+<div data-for="TK"><code><b>Start</b>()</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Start</b>()</code><small>From Browser_Window · WB</small></div>
+<p>Run the desktop event loop or start the web server and wait for it to stop.</p>
+</section>
+<section class="member" id="methods-Start_Config" data-for="TK WB">
+<a class="hash" aria-label="Link to Start_Config" href="#methods-Start_Config">#</a>
+<div data-for="TK WB"><code><b>Start_Config</b>(Function=None, *Args, **KArgs)</code><small>From _CommonGUI · TK WB</small></div>
+<p>Register the startup function and its arguments.</p>
+</section>
+<section class="member" id="methods-Stop" data-for="WB">
+<a class="hash" aria-label="Link to Stop" href="#methods-Stop">#</a>
+<div data-for="WB"><code><b>Stop</b>()</code><small>From Browser_Window · WB</small></div>
+<p>Stop the WB server owned by this window.</p>
+</section>
+<section class="member" id="methods-Storage_Clear" data-for="TK WB">
+<a class="hash" aria-label="Link to Storage_Clear" href="#methods-Storage_Clear">#</a>
+<div data-for="TK"><code><b>Storage_Clear</b>()</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Storage_Clear</b>()</code><small>From Sessions · WB</small></div>
+</section>
+<section class="member" id="methods-Storage_Clear_On_Start" data-for="TK WB">
+<a class="hash" aria-label="Link to Storage_Clear_On_Start" href="#methods-Storage_Clear_On_Start">#</a>
+<div data-for="TK WB"><code><b>Storage_Clear_On_Start</b>(Value=None)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Storage_Path" data-for="TK WB">
+<a class="hash" aria-label="Link to Storage_Path" href="#methods-Storage_Path">#</a>
+<div data-for="TK"><code><b>Storage_Path</b>(Value=None)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Storage_Path</b>(Value=None)</code><small>From Browser_Window · WB</small></div>
+</section>
+<section class="member" id="methods-Time" data-for="TK WB">
+<a class="hash" aria-label="Link to Time" href="#methods-Time">#</a>
+<div data-for="TK WB"><code><b>Time</b>(Target=None, Function=None, Value=None, Close=True, Width=290, Format_24=True)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Timer" data-for="TK WB">
+<a class="hash" aria-label="Link to Timer" href="#methods-Timer">#</a>
+<div data-for="TK"><code><b>Timer</b>(Delay, Function, Once=True)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Timer</b>(Delay, Function, Once=True)</code><small>From Browser_Window · WB</small></div>
+</section>
+<section class="member" id="methods-Title" data-for="TK WB">
+<a class="hash" aria-label="Link to Title" href="#methods-Title">#</a>
+<div data-for="TK WB"><code><b>Title</b>(Value=None)</code><small>From _CommonGUI · TK WB</small></div>
+<p>Read or change the window title.</p>
+</section>
+<section class="member" id="methods-Toolbar" data-for="TK WB">
+<a class="hash" aria-label="Link to Toolbar" href="#methods-Toolbar">#</a>
+<div data-for="TK WB"><code><b>Toolbar</b>(Value=None)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-Upload" data-for="TK WB">
+<a class="hash" aria-label="Link to Upload" href="#methods-Upload">#</a>
+<div data-for="TK"><code><b>Upload</b>(Input=None, Function=None, Save_To=&#x27;&#x27;, Loading_Bar=False)</code><small>From _CommonGUI · TK</small></div>
+<div data-for="WB"><code><b>Upload</b>(Input=None, Function=None, Save_To=&#x27;&#x27;, Loading_Bar=False)</code><small>From Sessions · WB</small></div>
+</section>
+<section class="member" id="methods-Widget" data-for="TK WB">
+<a class="hash" aria-label="Link to Widget" href="#methods-Widget">#</a>
+<div data-for="TK WB"><code><b>Widget</b>()</code><small>From _CommonGUI · TK WB</small></div>
+<p>Access the underlying toolkit control.</p>
+</section>
+<section class="member" id="methods-Windows_Hide_Content_On_Drag" data-for="TK WB">
+<a class="hash" aria-label="Link to Windows_Hide_Content_On_Drag" href="#methods-Windows_Hide_Content_On_Drag">#</a>
+<div data-for="TK WB"><code><b>Windows_Hide_Content_On_Drag</b>(Value=None, Focus=None)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<section class="member" id="methods-WM_Aspect" data-for="TK WB">
+<a class="hash" aria-label="Link to WM_Aspect" href="#methods-WM_Aspect">#</a>
+<div data-for="TK WB"><code><b>WM_Aspect</b>(Width=None, Height=None, Max_Width=None, Max_Height=None)</code><small>From _CommonGUI · TK WB</small></div>
+</section>
+<h2 id="config">Configuration</h2>
+<p>Constructor and Config keywords with their initial values. Toolbox presets can override these defaults.</p>
+<section class="member" id="config-Access" data-for="WB">
+<a class="hash" aria-label="Link to Access" href="#config-Access">#</a>
+<div data-for="WB"><code><b>Access</b> = None</code><small>Default · WB</small></div>
+</section>
+<section class="member" id="config-Allowed_Hosts" data-for="WB">
+<a class="hash" aria-label="Link to Allowed_Hosts" href="#config-Allowed_Hosts">#</a>
+<div data-for="WB"><code><b>Allowed_Hosts</b> = ()</code><small>Default · WB</small></div>
+</section>
+<section class="member" id="config-Allowed_Origins" data-for="WB">
+<a class="hash" aria-label="Link to Allowed_Origins" href="#config-Allowed_Origins">#</a>
+<div data-for="WB"><code><b>Allowed_Origins</b> = ()</code><small>Default · WB</small></div>
+</section>
+<section class="member" id="config-Always_On_Top" data-for="TK WB">
+<a class="hash" aria-label="Link to Always_On_Top" href="#config-Always_On_Top">#</a>
+<div data-for="TK WB"><code><b>Always_On_Top</b> = False</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-App_User_Model_ID" data-for="TK WB">
+<a class="hash" aria-label="Link to App_User_Model_ID" href="#config-App_User_Model_ID">#</a>
+<div data-for="TK WB"><code><b>App_User_Model_ID</b> = &#x27;&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Appearance" data-for="TK WB">
+<a class="hash" aria-label="Link to Appearance" href="#config-Appearance">#</a>
+<div data-for="TK WB"><code><b>Appearance</b> = &#x27;System&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Aspect_Height" data-for="TK WB">
+<a class="hash" aria-label="Link to Aspect_Height" href="#config-Aspect_Height">#</a>
+<div data-for="TK WB"><code><b>Aspect_Height</b> = None</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Aspect_Width" data-for="TK WB">
+<a class="hash" aria-label="Link to Aspect_Width" href="#config-Aspect_Width">#</a>
+<div data-for="TK WB"><code><b>Aspect_Width</b> = None</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Background" data-for="TK WB">
+<a class="hash" aria-label="Link to Background" href="#config-Background">#</a>
+<div data-for="TK WB"><code><b>Background</b> = &#x27;#F0F0F0&#x27;</code><small>Default · TK WB</small></div>
+<p>Surface color. False can inherit from the parent.</p>
+</section>
+<section class="member" id="config-Body_Classes" data-for="TK WB">
+<a class="hash" aria-label="Link to Body_Classes" href="#config-Body_Classes">#</a>
+<div data-for="TK WB"><code><b>Body_Classes</b> = &#x27;&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Body_Style" data-for="TK WB">
+<a class="hash" aria-label="Link to Body_Style" href="#config-Body_Style">#</a>
+<div data-for="TK WB"><code><b>Body_Style</b> = &#x27;&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Certificate" data-for="WB">
+<a class="hash" aria-label="Link to Certificate" href="#config-Certificate">#</a>
+<div data-for="WB"><code><b>Certificate</b> = None</code><small>Default · WB</small></div>
+</section>
+<section class="member" id="config-Certificate_Hosts" data-for="WB">
+<a class="hash" aria-label="Link to Certificate_Hosts" href="#config-Certificate_Hosts">#</a>
+<div data-for="WB"><code><b>Certificate_Hosts</b> = ()</code><small>Default · WB</small></div>
+</section>
+<section class="member" id="config-Certificate_Path" data-for="WB">
+<a class="hash" aria-label="Link to Certificate_Path" href="#config-Certificate_Path">#</a>
+<div data-for="WB"><code><b>Certificate_Path</b> = None</code><small>Default · WB</small></div>
+</section>
+<section class="member" id="config-Classes" data-for="TK WB">
+<a class="hash" aria-label="Link to Classes" href="#config-Classes">#</a>
+<div data-for="TK WB"><code><b>Classes</b> = &#x27;&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Closable" data-for="TK WB">
+<a class="hash" aria-label="Link to Closable" href="#config-Closable">#</a>
+<div data-for="TK WB"><code><b>Closable</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Context_Menu" data-for="TK WB">
+<a class="hash" aria-label="Link to Context_Menu" href="#config-Context_Menu">#</a>
+<div data-for="TK WB"><code><b>Context_Menu</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Error_Callback" data-for="TK WB">
+<a class="hash" aria-label="Link to Error_Callback" href="#config-Error_Callback">#</a>
+<div data-for="TK WB"><code><b>Error_Callback</b> = None</code><small>Default · TK WB</small></div>
+<p>Callable that receives diagnostics from the window.</p>
+</section>
+<section class="member" id="config-Error_Display" data-for="TK WB">
+<a class="hash" aria-label="Link to Error_Display" href="#config-Error_Display">#</a>
+<div data-for="TK WB"><code><b>Error_Display</b> = True</code><small>Default · TK WB</small></div>
+<p>Print diagnostics when enabled.</p>
+</section>
+<section class="member" id="config-Error_Log" data-for="TK WB">
+<a class="hash" aria-label="Link to Error_Log" href="#config-Error_Log">#</a>
+<div data-for="TK WB"><code><b>Error_Log</b> = False</code><small>Default · TK WB</small></div>
+<p>Write diagnostics to a log when enabled.</p>
+</section>
+<section class="member" id="config-Explorer_Root" data-for="WB">
+<a class="hash" aria-label="Link to Explorer_Root" href="#config-Explorer_Root">#</a>
+<div data-for="WB"><code><b>Explorer_Root</b> = None</code><small>Default · WB</small></div>
+</section>
+<section class="member" id="config-Font_Bold" data-for="TK WB">
+<a class="hash" aria-label="Link to Font_Bold" href="#config-Font_Bold">#</a>
+<div data-for="TK WB"><code><b>Font_Bold</b> = False</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Font_Family" data-for="TK WB">
+<a class="hash" aria-label="Link to Font_Family" href="#config-Font_Family">#</a>
+<div data-for="TK WB"><code><b>Font_Family</b> = &#x27;Segoe UI&#x27;</code><small>Default · TK WB</small></div>
+<p>Preferred installed typeface.</p>
+</section>
+<section class="member" id="config-Font_Scale" data-for="TK WB">
+<a class="hash" aria-label="Link to Font_Scale" href="#config-Font_Scale">#</a>
+<div data-for="TK WB"><code><b>Font_Scale</b> = None</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Font_Size_Mode" data-for="TK WB">
+<a class="hash" aria-label="Link to Font_Size_Mode" href="#config-Font_Size_Mode">#</a>
+<div data-for="TK WB"><code><b>Font_Size_Mode</b> = &#x27;Medium&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Foreground" data-for="TK WB">
+<a class="hash" aria-label="Link to Foreground" href="#config-Foreground">#</a>
+<div data-for="TK WB"><code><b>Foreground</b> = &#x27;#111111&#x27;</code><small>Default · TK WB</small></div>
+<p>Color for text, marks or the active part of the control.</p>
+</section>
+<section class="member" id="config-Full_Screen" data-for="TK WB">
+<a class="hash" aria-label="Link to Full_Screen" href="#config-Full_Screen">#</a>
+<div data-for="TK WB"><code><b>Full_Screen</b> = False</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Gap" data-for="TK WB">
+<a class="hash" aria-label="Link to Gap" href="#config-Gap">#</a>
+<div data-for="TK WB"><code><b>Gap</b> = 0</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Height" data-for="TK WB">
+<a class="hash" aria-label="Link to Height" href="#config-Height">#</a>
+<div data-for="TK WB"><code><b>Height</b> = 600</code><small>Default · TK WB</small></div>
+<p>Vertical size. The Designer inspector uses whole pixels.</p>
+</section>
+<section class="member" id="config-Hide_Content_On_Drag" data-for="TK WB">
+<a class="hash" aria-label="Link to Hide_Content_On_Drag" href="#config-Hide_Content_On_Drag">#</a>
+<div data-for="TK WB"><code><b>Hide_Content_On_Drag</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Hide_Content_On_Drag_Focus" data-for="TK WB">
+<a class="hash" aria-label="Link to Hide_Content_On_Drag_Focus" href="#config-Hide_Content_On_Drag_Focus">#</a>
+<div data-for="TK WB"><code><b>Hide_Content_On_Drag_Focus</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-HTTPS" data-for="WB">
+<a class="hash" aria-label="Link to HTTPS" href="#config-HTTPS">#</a>
+<div data-for="WB"><code><b>HTTPS</b> = True</code><small>Default · WB</small></div>
+<p>Enable TLS for the browser server. The local Designer explicitly sets this to False.</p>
+</section>
+<section class="member" id="config-Icon" data-for="TK WB">
+<a class="hash" aria-label="Link to Icon" href="#config-Icon">#</a>
+<div data-for="TK WB"><code><b>Icon</b> = &#x27;&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-IP" data-for="TK WB">
+<a class="hash" aria-label="Link to IP" href="#config-IP">#</a>
+<div data-for="TK"><code><b>IP</b> = &#x27;0.0.0.0&#x27;</code><small>Default · TK</small></div>
+<div data-for="WB"><code><b>IP</b> = &#x27;127.0.0.1&#x27;</code><small>Default · WB</small></div>
+<p>The WB listener address. Use 127.0.0.1 for local development.</p>
+</section>
+<section class="member" id="config-Left" data-for="TK WB">
+<a class="hash" aria-label="Link to Left" href="#config-Left">#</a>
+<div data-for="TK WB"><code><b>Left</b> = None</code><small>Default · TK WB</small></div>
+<p>Distance from the parent’s left edge.</p>
+</section>
+<section class="member" id="config-Max_Clients" data-for="WB">
+<a class="hash" aria-label="Link to Max_Clients" href="#config-Max_Clients">#</a>
+<div data-for="WB"><code><b>Max_Clients</b> = 128</code><small>Default · WB</small></div>
+</section>
+<section class="member" id="config-Max_Height" data-for="TK WB">
+<a class="hash" aria-label="Link to Max_Height" href="#config-Max_Height">#</a>
+<div data-for="TK WB"><code><b>Max_Height</b> = None</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Max_Sessions" data-for="WB">
+<a class="hash" aria-label="Link to Max_Sessions" href="#config-Max_Sessions">#</a>
+<div data-for="WB"><code><b>Max_Sessions</b> = 64</code><small>Default · WB</small></div>
+</section>
+<section class="member" id="config-Max_Width" data-for="TK WB">
+<a class="hash" aria-label="Link to Max_Width" href="#config-Max_Width">#</a>
+<div data-for="TK WB"><code><b>Max_Width</b> = None</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Min_Height" data-for="TK WB">
+<a class="hash" aria-label="Link to Min_Height" href="#config-Min_Height">#</a>
+<div data-for="TK WB"><code><b>Min_Height</b> = None</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Min_Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Min_Size" href="#config-Min_Size">#</a>
+<div data-for="TK WB"><code><b>Min_Size</b> = None</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Min_Width" data-for="TK WB">
+<a class="hash" aria-label="Link to Min_Width" href="#config-Min_Width">#</a>
+<div data-for="TK WB"><code><b>Min_Width</b> = None</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Network_Control" data-for="WB">
+<a class="hash" aria-label="Link to Network_Control" href="#config-Network_Control">#</a>
+<div data-for="WB"><code><b>Network_Control</b> = False</code><small>Default · WB</small></div>
+</section>
+<section class="member" id="config-On_Ready" data-for="TK WB">
+<a class="hash" aria-label="Link to On_Ready" href="#config-On_Ready">#</a>
+<div data-for="TK WB"><code><b>On_Ready</b> = None</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-On_Theme_Change" data-for="TK WB">
+<a class="hash" aria-label="Link to On_Theme_Change" href="#config-On_Theme_Change">#</a>
+<div data-for="TK WB"><code><b>On_Theme_Change</b> = None</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Padding" data-for="TK WB">
+<a class="hash" aria-label="Link to Padding" href="#config-Padding">#</a>
+<div data-for="TK WB"><code><b>Padding</b> = 0</code><small>Default · TK WB</small></div>
+<p>Space inside the control.</p>
+</section>
+<section class="member" id="config-Persistent" data-for="TK WB">
+<a class="hash" aria-label="Link to Persistent" href="#config-Persistent">#</a>
+<div data-for="TK WB"><code><b>Persistent</b> = False</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Port" data-for="TK WB">
+<a class="hash" aria-label="Link to Port" href="#config-Port">#</a>
+<div data-for="TK WB"><code><b>Port</b> = 17792</code><small>Default · TK WB</small></div>
+<p>TCP port for WB. Zero allows the OS to choose a free port.</p>
+</section>
+<section class="member" id="config-Private_Key" data-for="WB">
+<a class="hash" aria-label="Link to Private_Key" href="#config-Private_Key">#</a>
+<div data-for="WB"><code><b>Private_Key</b> = None</code><small>Default · WB</small></div>
+</section>
+<section class="member" id="config-Reconnect_Timeout" data-for="WB">
+<a class="hash" aria-label="Link to Reconnect_Timeout" href="#config-Reconnect_Timeout">#</a>
+<div data-for="WB"><code><b>Reconnect_Timeout</b> = 30</code><small>Default · WB</small></div>
+</section>
+<section class="member" id="config-Reload" data-for="TK WB">
+<a class="hash" aria-label="Link to Reload" href="#config-Reload">#</a>
+<div data-for="TK WB"><code><b>Reload</b> = False</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Require_HTTPS" data-for="WB">
+<a class="hash" aria-label="Link to Require_HTTPS" href="#config-Require_HTTPS">#</a>
+<div data-for="WB"><code><b>Require_HTTPS</b> = False</code><small>Default · WB</small></div>
+</section>
+<section class="member" id="config-Resizable" data-for="TK WB">
+<a class="hash" aria-label="Link to Resizable" href="#config-Resizable">#</a>
+<div data-for="TK WB"><code><b>Resizable</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Scroll" data-for="TK WB">
+<a class="hash" aria-label="Link to Scroll" href="#config-Scroll">#</a>
+<div data-for="TK WB"><code><b>Scroll</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Scroll_X" data-for="TK WB">
+<a class="hash" aria-label="Link to Scroll_X" href="#config-Scroll_X">#</a>
+<div data-for="TK WB"><code><b>Scroll_X</b> = None</code><small>Default · TK WB</small></div>
+<p>Allow horizontal scrolling.</p>
+</section>
+<section class="member" id="config-Scroll_Y" data-for="TK WB">
+<a class="hash" aria-label="Link to Scroll_Y" href="#config-Scroll_Y">#</a>
+<div data-for="TK WB"><code><b>Scroll_Y</b> = None</code><small>Default · TK WB</small></div>
+<p>Allow vertical scrolling.</p>
+</section>
+<section class="member" id="config-Session_Cleanup_Interval" data-for="TK WB">
+<a class="hash" aria-label="Link to Session_Cleanup_Interval" href="#config-Session_Cleanup_Interval">#</a>
+<div data-for="TK WB"><code><b>Session_Cleanup_Interval</b> = 30</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Session_Enabled" data-for="TK WB">
+<a class="hash" aria-label="Link to Session_Enabled" href="#config-Session_Enabled">#</a>
+<div data-for="TK"><code><b>Session_Enabled</b> = False</code><small>Default · TK</small></div>
+<div data-for="WB"><code><b>Session_Enabled</b> = True</code><small>Default · WB</small></div>
+</section>
+<section class="member" id="config-Session_Heartbeat" data-for="TK WB">
+<a class="hash" aria-label="Link to Session_Heartbeat" href="#config-Session_Heartbeat">#</a>
+<div data-for="TK WB"><code><b>Session_Heartbeat</b> = 15</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Session_Lifetime" data-for="WB">
+<a class="hash" aria-label="Link to Session_Lifetime" href="#config-Session_Lifetime">#</a>
+<div data-for="WB"><code><b>Session_Lifetime</b> = 86400</code><small>Default · WB</small></div>
+</section>
+<section class="member" id="config-Session_Registry_Name" data-for="TK WB">
+<a class="hash" aria-label="Link to Session_Registry_Name" href="#config-Session_Registry_Name">#</a>
+<div data-for="TK"><code><b>Session_Registry_Name</b> = &#x27;Native_Native_Sessions&#x27;</code><small>Default · TK</small></div>
+<div data-for="WB"><code><b>Session_Registry_Name</b> = &#x27;Webapp_Sessions&#x27;</code><small>Default · WB</small></div>
+</section>
+<section class="member" id="config-Session_Timeout" data-for="TK WB">
+<a class="hash" aria-label="Link to Session_Timeout" href="#config-Session_Timeout">#</a>
+<div data-for="TK WB"><code><b>Session_Timeout</b> = 0</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Session_Timeout_Function" data-for="WB">
+<a class="hash" aria-label="Link to Session_Timeout_Function" href="#config-Session_Timeout_Function">#</a>
+<div data-for="WB"><code><b>Session_Timeout_Function</b> = None</code><small>Default · WB</small></div>
+</section>
+<section class="member" id="config-Show" data-for="TK WB">
+<a class="hash" aria-label="Link to Show" href="#config-Show">#</a>
+<div data-for="TK WB"><code><b>Show</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Storage_Clear_On_Start" data-for="TK WB">
+<a class="hash" aria-label="Link to Storage_Clear_On_Start" href="#config-Storage_Clear_On_Start">#</a>
+<div data-for="TK WB"><code><b>Storage_Clear_On_Start</b> = False</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Storage_Path" data-for="TK WB">
+<a class="hash" aria-label="Link to Storage_Path" href="#config-Storage_Path">#</a>
+<div data-for="TK"><code><b>Storage_Path</b> = &#x27;./NativeNativeSession&#x27;</code><small>Default · TK</small></div>
+<div data-for="WB"><code><b>Storage_Path</b> = None</code><small>Default · WB</small></div>
+</section>
+<section class="member" id="config-Storage_Secret" data-for="TK WB">
+<a class="hash" aria-label="Link to Storage_Secret" href="#config-Storage_Secret">#</a>
+<div data-for="TK WB"><code><b>Storage_Secret</b> = &#x27;&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Style" data-for="TK WB">
+<a class="hash" aria-label="Link to Style" href="#config-Style">#</a>
+<div data-for="TK WB"><code><b>Style</b> = &#x27;&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Theme" data-for="TK WB">
+<a class="hash" aria-label="Link to Theme" href="#config-Theme">#</a>
+<div data-for="TK WB"><code><b>Theme</b> = &#x27;blue&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Theme_Defaults" data-for="TK WB">
+<a class="hash" aria-label="Link to Theme_Defaults" href="#config-Theme_Defaults">#</a>
+<div data-for="TK WB"><code><b>Theme_Defaults</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Theme_Mode" data-for="TK WB">
+<a class="hash" aria-label="Link to Theme_Mode" href="#config-Theme_Mode">#</a>
+<div data-for="TK WB"><code><b>Theme_Mode</b> = None</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Theme_Palettes" data-for="TK WB">
+<a class="hash" aria-label="Link to Theme_Palettes" href="#config-Theme_Palettes">#</a>
+<div data-for="TK WB"><code><b>Theme_Palettes</b> = None</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Timeout" data-for="TK WB">
+<a class="hash" aria-label="Link to Timeout" href="#config-Timeout">#</a>
+<div data-for="TK WB"><code><b>Timeout</b> = 300</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Title" data-for="TK WB">
+<a class="hash" aria-label="Link to Title" href="#config-Title">#</a>
+<div data-for="TK"><code><b>Title</b> = &#x27;Native UI&#x27;</code><small>Default · TK</small></div>
+<div data-for="WB"><code><b>Title</b> = &#x27;Webapp&#x27;</code><small>Default · WB</small></div>
+<p>Caption for this window or chart.</p>
+</section>
+<section class="member" id="config-Toolbar" data-for="TK WB">
+<a class="hash" aria-label="Link to Toolbar" href="#config-Toolbar">#</a>
+<div data-for="TK WB"><code><b>Toolbar</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Top" data-for="TK WB">
+<a class="hash" aria-label="Link to Top" href="#config-Top">#</a>
+<div data-for="TK WB"><code><b>Top</b> = None</code><small>Default · TK WB</small></div>
+<p>Distance from the parent’s upper edge.</p>
+</section>
+<section class="member" id="config-Upload_Limit" data-for="WB">
+<a class="hash" aria-label="Link to Upload_Limit" href="#config-Upload_Limit">#</a>
+<div data-for="WB"><code><b>Upload_Limit</b> = 33554432</code><small>Default · WB</small></div>
+</section>
+<section class="member" id="config-Use_Client_Area" data-for="WB">
+<a class="hash" aria-label="Link to Use_Client_Area" href="#config-Use_Client_Area">#</a>
+<div data-for="WB"><code><b>Use_Client_Area</b> = False</code><small>Default · WB</small></div>
+<p>Measure WB content without simulated desktop decorations.</p>
+</section>
+<section class="member" id="config-Visible" data-for="TK WB">
+<a class="hash" aria-label="Link to Visible" href="#config-Visible">#</a>
+<div data-for="TK WB"><code><b>Visible</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Welcome_Message" data-for="TK WB">
+<a class="hash" aria-label="Link to Welcome_Message" href="#config-Welcome_Message">#</a>
+<div data-for="TK WB"><code><b>Welcome_Message</b> = False</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Width" data-for="TK WB">
+<a class="hash" aria-label="Link to Width" href="#config-Width">#</a>
+<div data-for="TK WB"><code><b>Width</b> = 900</code><small>Default · TK WB</small></div>
+<p>Horizontal size. Placed controls normally accept pixels or a percent string.</p>
+</section>
+<section class="member" id="config-Windows_Hide_Content_On_Drag" data-for="TK WB">
+<a class="hash" aria-label="Link to Windows_Hide_Content_On_Drag" href="#config-Windows_Hide_Content_On_Drag">#</a>
+<div data-for="TK WB"><code><b>Windows_Hide_Content_On_Drag</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-WM_Aspect" data-for="TK WB">
+<a class="hash" aria-label="Link to WM_Aspect" href="#config-WM_Aspect">#</a>
+<div data-for="TK WB"><code><b>WM_Aspect</b> = None</code><small>Default · TK WB</small></div>
+</section></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/reference.html">←  Class and method index</a></div><div><a href="../html/ui-popup.html">UI.Popup  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#constructor">Constructor</a><a href="#example">Working example</a><a href="#methods">Methods</a><a href="#config">Configuration</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tour the workspace · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html" aria-current="page">Designer</a><a href="../html/runtime.html">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">Designer <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>Get started</h3><a href="../index.html">Gluonix Designer</a><a href="../html/install.html">Install and launch</a><a href="../html/agent.html">Agent access with MCP</a><a href="../html/groups.html">Editor groups and floating tools</a><a href="../html/studio.html">Studio commands and workspace</a><a href="../html/templates.html">Try the Python examples</a><a href="../html/tour.html" aria-current="page">Tour the workspace</a><a href="../html/counter.html">Make a counter</a><a href="../html/template-catalog.html">Built-in template catalog</a><h3>Python</h3><a href="../html/template-code.html">Writing a template class</a><h3>Get started</h3><a href="../html/template-library.html">Reusable templates</a><h3>Build screens</h3><a href="../html/appearance.html">Automatic light and dark themes</a><a href="../html/components.html">Components and responsive layouts</a><a href="../html/containers.html">Panes, tabs and command search</a><a href="../html/layout.html">Place, resize and align</a><a href="../html/parent-child.html">Parents, children and duplicate panels</a><a href="../html/inputs.html">Forms and navigation</a><a href="../html/keyboard.html">On-screen keyboards</a><a href="../html/pickers.html">Color, date and time pickers</a><a href="../html/properties.html">Edit properties and images</a><a href="../html/tree.html">Tree rows and tooltips</a><a href="../html/screens.html">Screen navigation</a><a href="../html/events.html">Events and the code editor</a><a href="../html/python-files.html">Python tabs, Find and Replace</a><h3>Project files</h3><a href="../html/compare.html">Compare designs and copy between projects</a><a href="../html/projects.html">Save, reopen and recover</a><h3>Troubleshooting</h3><a href="../html/debug.html">Debug a running project</a><h3>Write Python</h3><a href="../html/development.html">Development tools</a><h3>Get started</h3><a href="../html/graphics.html">Native graphics and Mesa</a><h3>Project files</h3><a href="../html/trouble.html">Troubleshooting and shortcuts</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>Designer</span> / Get started</div>
+<article><h1>Tour the workspace</h1><p>The water tracker is an editable starter application. <strong>Play</strong> opens a separate preview and preserves the Designer window.</p>
+<p><img alt="The starter project with Toolbox, artboard, Explorer, Properties and Output" src="../assets/images/workspace.png" /></p>
+<p>Click the Gluonix logo for <a href="../html/studio.html">Studio commands and split view</a>. Use <strong>Layout</strong> in the search box to find panel controls and responsive options.</p>
+<h2 id="open-settings">Open Settings</h2>
+<p>Click the <strong>Settings</strong> gear beside <strong>Help</strong> on the top bar. Choose a section on the left to see its controls. You can open Settings before saving a project.</p>
+<p><img alt="Designer Settings with ten sections and the General preferences" src="../assets/images/Designer_Settings.png" /></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th>What you can change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General</td>
+<td>Import warnings, Scene visibility, update checks, background Git refresh and panel layout</td>
+</tr>
+<tr>
+<td>Appearance</td>
+<td>Designer colors and a link to <a href="../html/appearance.html">application themes</a></td>
+</tr>
+<tr>
+<td>Editor</td>
+<td>Font, color scheme, automatic saving, suggestions and formatting</td>
+</tr>
+<tr>
+<td>Application</td>
+<td>Project title, icon, executable name, target and window behavior</td>
+</tr>
+<tr>
+<td>Python Environment</td>
+<td>Interpreter and packages for a saved project</td>
+</tr>
+<tr>
+<td>Tools &amp; Dependencies</td>
+<td>Optional Designer packages, installation reviews and diagnostics</td>
+</tr>
+<tr>
+<td>Terminal</td>
+<td>Default shell for new sessions</td>
+</tr>
+<tr>
+<td>Run &amp; Debug</td>
+<td>Native or web preview, watches, exceptions, restart on save and <a href="../html/development.html">run configurations</a></td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>CPU profile and worker memory threshold</td>
+</tr>
+<tr>
+<td>Keyboard Shortcuts</td>
+<td>Find a command by name or key combination, or assign an editor shortcut</td>
+</tr>
+</tbody>
+</table></div>
+<p>General switches, the Designer theme and the default shell take effect immediately. On forms, choose <strong>Save</strong> or <strong>Apply settings</strong> to keep edits. If you switch sections with unapplied edits, choose <strong>Keep editing</strong> or <strong>Discard</strong>. Save the project to store changes to Application settings on disk.</p>
+<h2 id="play-and-pause-a-preview">Play and pause a preview</h2>
+<p>Open <strong>Settings</strong> → <strong>Run &amp; Debug</strong>. Under <strong>Play preview as</strong>, choose <strong>Native</strong> for a desktop window or <strong>Web app</strong> for a browser tab. Choose <strong>Save</strong>. Hover over the triangle at the top right to check the target before you press <strong>Play</strong>.</p>
+<p><img alt="Run and Debug settings with Web app selected for Play" src="../assets/images/Preview_Target.png" /></p>
+<p>Designer remembers the choice locally for each saved project. For an unsaved project, the choice stays with the tab until you save the project. The application's launch setting in <strong>Settings</strong> → <strong>Application</strong> stays unchanged. A <a href="../html/development.html">run configuration</a> can choose a different target for one launch.</p>
+<p>Press <strong>Pause</strong> to suspend the preview's Python process. A native window may stop responding while paused. The browser and any separate processes keep running. Press <strong>Play</strong> again to resume the same session. The red <strong>Stop</strong> square appears only during a preview. Use it to end the session before trying another target.</p>
+<h2 id="switch-between-light-and-dark">Switch between light and dark</h2>
+<p>Click the moon on the top bar to switch to dark mode. Click the sun to return to light mode. Choose <strong>Settings</strong> → <strong>Appearance</strong> to preview both themes. Compare has its own copy beside <strong>Done</strong>.</p>
+<p><img alt="Dark Designer surrounding the unchanged water tracker preview" src="../assets/images/workspace-dark.png" /></p>
+<p>The setting applies to every project tab, dialog and code editor in this window. It leaves your application colors, swatches and exports unchanged. Help opens in the selected theme and has its own switch.</p>
+<p>Native and Web Designer remember the most recent choice for this project folder on the host. Other open windows keep their current theme. Clearing the local preferences under Temp resets the default to light.</p>
+<h2 id="try-a-complete-edit">Try a complete edit</h2>
+<ol>
+<li>Type <strong>Title</strong> into <strong>Search project</strong> above Properties. Expand <strong>Pages</strong> and <strong>Main</strong> if needed. Choose <strong>Title</strong>, then clear the search with ×. Use + and − beside Explorer to expand or collapse all branches.</li>
+<li>In Properties, set <strong>Value</strong> to <code>My water tracker</code>. Press <strong>Apply changes</strong>.</li>
+<li>In <strong>Settings</strong> → <strong>Run &amp; Debug</strong>, select <strong>Native</strong> and save. Press <strong>Play</strong>. Press <strong>Add a glass</strong> once. The display should move from three to four glasses and show 50%.</li>
+<li>Choose <strong>Stop</strong>, switch to <strong>Web app</strong> in the same settings, save and press <strong>Play</strong> again. Each new preview starts with the original count.</li>
+<li>Choose <strong>Save</strong> and name your project. Reopen it from <strong>Open</strong>.</li>
+</ol>
+<h2 id="read-the-workspace">Read the workspace</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What to do there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top bar</td>
+<td>Create, open, save, export or run a project. The gear beside Help opens <strong>Settings</strong>. The hammer opens <strong>Build</strong>. In a narrow window use <strong>Studio → Build application</strong>. Switch project tabs or open the numbered project list. A dot indicates changes.</td>
+</tr>
+<tr>
+<td>Edit bar</td>
+<td>Undo, redo, copy, paste, duplicate, delete, align, <a href="../html/compare.html">compare designs</a>, snap and zoom.</td>
+</tr>
+<tr>
+<td>Toolbox</td>
+<td>Search widgets and templates together. Click a widget to insert it or drag a result to preview its size.</td>
+</tr>
+<tr>
+<td>Tabs</td>
+<td>Design shows screens, Code shows Python files and Split shows both side by side. Use + beside the screen tabs to add a screen. Close a view with ×.</td>
+</tr>
+<tr>
+<td>Artboard</td>
+<td>Arrange live UI controls. Select a control to reveal a move grip and four resize handles.</td>
+</tr>
+<tr>
+<td>Explorer</td>
+<td>Expand Pages, Files and Assets. Use the arrows beside a folder or container to collapse it. Search project keeps matching items and their parents visible.</td>
+</tr>
+<tr>
+<td>Properties and Events</td>
+<td>Edit the selection or connect a callback. Use Tab and Shift+Tab to move through properties.</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Read recent messages from the editor and the running process. Clear resets the visible history.</td>
+</tr>
+<tr>
+<td>Terminal and Git</td>
+<td>Open <a href="../html/development.html">project shells and Source Control</a> in the bottom panel.</td>
+</tr>
+<tr>
+<td>Status bar</td>
+<td>Check the backend, interpreter folder, selection and coordinates. Click Git or the last refreshed branch to open Source Control.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Widgets, Templates, Explorer, Properties and Events each scroll continuously. Roll the wheel over the list you want to move or drag its scrollbar. Search fields stay visible while you scroll.</p>
+<h2 id="give-explorer-and-properties-more-room">Give Explorer and Properties more room</h2>
+<p>Choose <strong>Split</strong> beside <strong>Events</strong> to put Explorer and Properties side by side. Drag the edge to the left of Explorer to resize Explorer. Drag the divider between the two panels to resize Properties. Choose <strong>Stack</strong> to put Explorer above Properties again. Designer remembers your setting and stacks the panels temporarily if the window is too narrow.</p>
+<p><img alt="Full-height Explorer and Properties with separate vertical dividers" src="../assets/images/inspector-columns.png" /></p>
+<p>Click any screenshot in this manual to enlarge it. Press Escape to return to the guide.</p>
+<h2 id="find-a-nested-item">Find a nested item</h2>
+<p>Search for <strong>Count</strong> in Explorer. Its parents show which screen and frame own it. Hover over a result for its full path. Clearing the search restores the branches you had open. Use the mouse wheel or drag the scrollbar to reach more results.</p>
+<p><img alt="Search showing the path from Pages through Main and Summary to Count" src="../assets/images/explorer-search.png" /></p></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/templates.html">←  Try the Python examples</a></div><div><a href="../html/counter.html">Make a counter  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#open-settings">Open Settings</a><a href="#play-and-pause-a-preview">Play and pause a preview</a><a href="#switch-between-light-and-dark">Switch between light and dark</a><a href="#try-a-complete-edit">Try a complete edit</a><a href="#read-the-workspace">Read the workspace</a><a href="#give-explorer-and-properties-more-room">Give Explorer and Properties more room</a><a href="#find-a-nested-item">Find a nested item</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

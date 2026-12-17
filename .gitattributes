@@ -1,0 +1,11 @@
+* text=auto
+*.py text eol=lf
+*.gluonix text eol=lf
+*.json text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.toml text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.png binary
+Help/** linguist-generated=true

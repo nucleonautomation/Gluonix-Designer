@@ -1,0 +1,142 @@
+# Gluonix screen 1
+
+class Main:
+    ID = '44a893e6975c4a648042832b22a4ffb7'
+    Properties = {'Width': 720, 'Height': 502, 'Background': '#111825'}
+
+    def Design(self, UI):
+        self.Heading = UI.Label(
+            ID='4883fbcf96dc4c6eab25958ebcfcf712',
+            Left=24,
+            Top=16,
+            Width=180,
+            Height=42,
+            Mode='Place',
+            Value='Motion',
+            Foreground='#FAFBFF',
+            Font_Size=20,
+            Font_Family='Segoe UI',
+            Background='#111825',
+            Font_Weight='bold',
+            Align='left',
+        )
+        self.Subtitle = UI.Label(
+            ID='85bf691f42f4462bb55de1e78fdd49f0',
+            Left=156,
+            Top=21,
+            Width=230,
+            Height=36,
+            Mode='Place',
+            Value='SILENT VIDEO',
+            Foreground='#69E4CE',
+            Font_Size=9,
+            Font_Family='Segoe UI',
+            Background='#111825',
+            Font_Weight='bold',
+            Align='left',
+        )
+        self.Browse = UI.Button(
+            ID='6cda7c35cbf344e39b4ca5addfa4ffb9',
+            Left=556,
+            Top=19,
+            Width=140,
+            Height=38,
+            Mode='Place',
+            Value='Open video',
+            Foreground='#FFFFFF',
+            Font_Size=10,
+            Font_Family='Segoe UI',
+            Background='#243249',
+            Border_Radius=9,
+            Font_Weight='bold',
+            Events={'On_Click': 'Open_Video'},
+        )
+        self.Video = UI.Image(
+            ID='bb6e05af1ca94f72b5885db49086cc8f',
+            Left=24,
+            Top=76,
+            Width=672,
+            Height=316,
+            Mode='Place',
+            Background='#080D18',
+            Aspect_Ratio=True,
+            Border_Radius=9,
+            Events={'On_Click': 'Toggle'},
+        )
+        self.Progress = UI.Bar(
+            ID='7fee2c0c98ed4982950f6e140660d3e9',
+            Left=24,
+            Top=406,
+            Width=672,
+            Height=12,
+            Mode='Place',
+            Progress=0,
+            Background='#334257',
+            Foreground='#69E4CE',
+            Border_Radius=5,
+            Events={'On_Click': 'Seek'},
+        )
+        self.Play = UI.Button(
+            ID='5c52044237884be688907c1a328be067',
+            Left=24,
+            Top=439,
+            Width=100,
+            Height=38,
+            Mode='Place',
+            Value='Play',
+            Foreground='#111825',
+            Font_Size=10,
+            Font_Family='Segoe UI',
+            Background='#69E4CE',
+            Border_Radius=9,
+            Font_Weight='bold',
+            Events={'On_Click': 'Toggle'},
+        )
+        self.Restart = UI.Button(
+            ID='663b337392d9445cb45b8e4af3777ece',
+            Left=134,
+            Top=439,
+            Width=96,
+            Height=38,
+            Mode='Place',
+            Value='Restart',
+            Foreground='#FFFFFF',
+            Font_Size=10,
+            Font_Family='Segoe UI',
+            Background='#243249',
+            Border_Radius=9,
+            Font_Weight='bold',
+            Events={'On_Click': 'Restart'},
+        )
+        self.Clip = UI.Label(
+            ID='ba712bb25e5740659db66fa1b3da0ad8',
+            Left=249,
+            Top=439,
+            Width=280,
+            Height=38,
+            Mode='Place',
+            Value='Orbit   /   Demo loop',
+            Foreground='#BFCDDD',
+            Font_Size=10,
+            Font_Family='Segoe UI',
+            Background='#111825',
+            Font_Weight='normal',
+            Align='left',
+        )
+        self.Counter = UI.Label(
+            ID='2a70ba7892484d72a05534b5cd8719e6',
+            Left=542,
+            Top=439,
+            Width=154,
+            Height=38,
+            Mode='Place',
+            Value='',
+            Foreground='#FFFFFF',
+            Font_Size=11,
+            Font_Family='Segoe UI',
+            Background='#111825',
+            Font_Weight='bold',
+            Align='right',
+        )
+
+# --- Custom Python ---

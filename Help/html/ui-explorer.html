@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI.Explorer · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html">Designer</a><a href="../html/runtime.html">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html" aria-current="page">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">UI reference <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>Start here</h3><a href="../html/reference.html">Class and method index</a><h3>Windows and layout</h3><a href="../html/ui-gui.html">GUI</a><a href="../html/ui-popup.html">Popup</a><a href="../html/ui-frame.html">Frame</a><a href="../html/ui-splitter.html">Splitter</a><a href="../html/ui-dock.html">Dock</a><a href="../html/ui-workspace.html">Workspace</a><a href="../html/ui-document_tabs.html">Document_Tabs</a><a href="../html/ui-dock_manager.html">Dock_Manager</a><a href="../html/ui-tabs.html">Tabs</a><a href="../html/ui-accordion.html">Accordion</a><a href="../html/ui-command_palette.html">Command_Palette</a><a href="../html/ui-line.html">Line</a><a href="../html/ui-menu.html">Menu</a><h3>Text and actions</h3><a href="../html/ui-label.html">Label</a><a href="../html/ui-button.html">Button</a><a href="../html/ui-entry.html">Entry</a><a href="../html/ui-text.html">Text</a><a href="../html/ui-code.html">Code</a><a href="../html/ui-compound.html">Compound</a><h3>Pickers</h3><a href="../html/ui-color_picker.html">Color_Picker</a><a href="../html/ui-date_picker.html">Date_Picker</a><a href="../html/ui-time_picker.html">Time_Picker</a><a href="../html/ui-date_time_picker.html">Date_Time_Picker</a><h3>Fields and keyboards</h3><a href="../html/ui-number.html">Number</a><a href="../html/ui-combo_box.html">Combo_Box</a><a href="../html/ui-masked_entry.html">Masked_Entry</a><a href="../html/ui-tags.html">Tags</a><a href="../html/ui-font_picker.html">Font_Picker</a><a href="../html/ui-property_grid.html">Property_Grid</a><a href="../html/ui-toolbar.html">Toolbar</a><a href="../html/ui-status_bar.html">Status_Bar</a><a href="../html/ui-breadcrumb.html">Breadcrumb</a><a href="../html/ui-led.html">LED</a><a href="../html/ui-keyboard.html">Keyboard</a><a href="../html/ui-number_pad.html">Number_Pad</a><h3>Choices and values</h3><a href="../html/ui-check.html">Check</a><a href="../html/ui-switch.html">Switch</a><a href="../html/ui-radio.html">Radio</a><a href="../html/ui-variable.html">Variable</a><a href="../html/ui-select.html">Select</a><a href="../html/ui-list.html">List</a><a href="../html/ui-scale.html">Scale</a><a href="../html/ui-knob.html">Knob</a><a href="../html/ui-bar.html">Bar</a><a href="../html/ui-circular.html">Circular</a><h3>Data and diagrams</h3><a href="../html/ui-tree.html">Tree</a><a href="../html/ui-table.html">Table</a><a href="../html/ui-terminal.html">Terminal</a><a href="../html/ui-log.html">Log</a><a href="../html/ui-chart.html">Chart</a><a href="../html/ui-flowchart.html">Flowchart</a><h3>Media and utilities</h3><a href="../html/ui-image.html">Image</a><a href="../html/ui-dynamic.html">Dynamic</a><a href="../html/ui-editor.html">Editor</a><a href="../html/ui-scene.html">Scene</a><a href="../html/ui-explorer.html" aria-current="page">Explorer</a><a href="../html/ui-network.html">Network</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>UI reference</span> / Media and utilities</div>
+<article><h1>UI.Explorer</h1><p class="lead">Display a file explorer window.</p><p>Show opens the explorer. Use Open with an existing folder, Selection for the current selection, and Refresh after a change. Paths refer to the Python host. Use GUI.File to let a browser user choose a local file.</p>
+<h2 id="constructor">Constructor</h2><span class="badge">Python</span>
+<pre><code>UI.Explorer(Main=False, **Kwargs)</code></pre>
+<h2 id="example">Working example</h2>
+<pre><code class="language-python">import UI
+
+Root = UI.GUI(Base=&quot;TK&quot;, Title=&quot;Gluonix&quot;, Width=600, Height=380,
+              IP=&quot;127.0.0.1&quot;, Port=0, HTTPS=False)
+
+def _Build():
+    from pathlib import Path
+    Files = UI.Explorer(Root, Title=&#x27;Project files&#x27;).Create()
+    Files.Show(Path=str(Path.cwd()))
+
+Root.Page(_Build)
+Root.Start()</code></pre>
+<p>Change Base to WB for a browser session. <a href="../html/direct.html">Python setup</a></p>
+<div class="filters"><input id="member" type="search" aria-label="Filter methods and options" placeholder="Filter methods and options">
+<button data-mode="TK" aria-pressed="true">TK</button><button data-mode="WB" aria-pressed="false">WB</button></div>
+<small id="count" role="status"></small>
+<h2 id="methods">Methods</h2>
+<section class="member" id="methods-Bind" data-for="TK WB">
+<a class="hash" aria-label="Link to Bind" href="#methods-Bind">#</a>
+<div data-for="TK WB"><code><b>Bind</b>(**Input)</code><small>From Explorer · TK WB</small></div>
+<p>Associate event keywords with Python callbacks.</p>
+</section>
+<section class="member" id="methods-Body" data-for="TK WB">
+<a class="hash" aria-label="Link to Body" href="#methods-Body">#</a>
+<div data-for="TK WB"><code><b>Body</b>()</code><small>From Explorer · TK WB</small></div>
+<p>Access the inner area used for child controls.</p>
+</section>
+<section class="member" id="methods-Close" data-for="TK WB">
+<a class="hash" aria-label="Link to Close" href="#methods-Close">#</a>
+<div data-for="TK WB"><code><b>Close</b>()</code><small>From Explorer · TK WB</small></div>
+</section>
+<section class="member" id="methods-Config" data-for="TK WB">
+<a class="hash" aria-label="Link to Config" href="#methods-Config">#</a>
+<div data-for="TK WB"><code><b>Config</b>(**Input)</code><small>From Explorer · TK WB</small></div>
+<p>Update supported properties by keyword.</p>
+</section>
+<section class="member" id="methods-Config_Get" data-for="TK WB">
+<a class="hash" aria-label="Link to Config_Get" href="#methods-Config_Get">#</a>
+<div data-for="TK WB"><code><b>Config_Get</b>(*Input)</code><small>From Explorer · TK WB</small></div>
+<p>Return a dictionary of requested settings. With no keys, return all settings.</p>
+</section>
+<section class="member" id="methods-Create" data-for="TK WB">
+<a class="hash" aria-label="Link to Create" href="#methods-Create">#</a>
+<div data-for="TK WB"><code><b>Create</b>()</code><small>From Explorer · TK WB</small></div>
+<p>Build the control using its current configuration.</p>
+</section>
+<section class="member" id="methods-Delete" data-for="TK WB">
+<a class="hash" aria-label="Link to Delete" href="#methods-Delete">#</a>
+<div data-for="TK WB"><code><b>Delete</b>()</code><small>From Explorer · TK WB</small></div>
+<p>Release the control and detach it from the interface.</p>
+</section>
+<section class="member" id="methods-Get" data-for="TK WB">
+<a class="hash" aria-label="Link to Get" href="#methods-Get">#</a>
+<div data-for="TK WB"><code><b>Get</b>()</code><small>From Explorer · TK WB</small></div>
+<p>Read the current value or selection.</p>
+</section>
+<section class="member" id="methods-Hide" data-for="TK WB">
+<a class="hash" aria-label="Link to Hide" href="#methods-Hide">#</a>
+<div data-for="TK WB"><code><b>Hide</b>()</code><small>From Explorer · TK WB</small></div>
+<p>Conceal the control while keeping its state.</p>
+</section>
+<section class="member" id="methods-Open" data-for="TK WB">
+<a class="hash" aria-label="Link to Open" href="#methods-Open">#</a>
+<div data-for="TK WB"><code><b>Open</b>(Path, Push=True)</code><small>From Explorer · TK WB</small></div>
+</section>
+<section class="member" id="methods-Open_Computer" data-for="TK WB">
+<a class="hash" aria-label="Link to Open_Computer" href="#methods-Open_Computer">#</a>
+<div data-for="TK WB"><code><b>Open_Computer</b>(Push=True)</code><small>From Explorer · TK WB</small></div>
+</section>
+<section class="member" id="methods-Path" data-for="TK WB">
+<a class="hash" aria-label="Link to Path" href="#methods-Path">#</a>
+<div data-for="TK WB"><code><b>Path</b>()</code><small>From Explorer · TK WB</small></div>
+</section>
+<section class="member" id="methods-Refresh" data-for="TK WB">
+<a class="hash" aria-label="Link to Refresh" href="#methods-Refresh">#</a>
+<div data-for="TK WB"><code><b>Refresh</b>()</code><small>From Explorer · TK WB</small></div>
+<p>Request an updated view.</p>
+</section>
+<section class="member" id="methods-Selection" data-for="TK WB">
+<a class="hash" aria-label="Link to Selection" href="#methods-Selection">#</a>
+<div data-for="TK WB"><code><b>Selection</b>()</code><small>From Explorer · TK WB</small></div>
+</section>
+<section class="member" id="methods-Set_Sort" data-for="TK WB">
+<a class="hash" aria-label="Link to Set_Sort" href="#methods-Set_Sort">#</a>
+<div data-for="TK WB"><code><b>Set_Sort</b>(By=None, Reverse=None)</code><small>From Explorer · TK WB</small></div>
+</section>
+<section class="member" id="methods-Set_View" data-for="TK WB">
+<a class="hash" aria-label="Link to Set_View" href="#methods-Set_View">#</a>
+<div data-for="TK WB"><code><b>Set_View</b>(View)</code><small>From Explorer · TK WB</small></div>
+</section>
+<section class="member" id="methods-Show" data-for="TK WB">
+<a class="hash" aria-label="Link to Show" href="#methods-Show">#</a>
+<div data-for="TK WB"><code><b>Show</b>(Path=None)</code><small>From Explorer · TK WB</small></div>
+<p>Make the control visible.</p>
+</section>
+<section class="member" id="methods-Widget" data-for="TK WB">
+<a class="hash" aria-label="Link to Widget" href="#methods-Widget">#</a>
+<div data-for="TK WB"><code><b>Widget</b>()</code><small>From Explorer · TK WB</small></div>
+<p>Access the underlying toolkit control.</p>
+</section>
+<h2 id="config">Configuration</h2>
+<p>Constructor and Config keywords with their initial values. Toolbox presets can override these defaults.</p>
+<section class="member" id="config-Accent" data-for="TK WB">
+<a class="hash" aria-label="Link to Accent" href="#config-Accent">#</a>
+<div data-for="TK WB"><code><b>Accent</b> = &#x27;#0067C0&#x27;</code><small>Default · TK WB</small></div>
+<p>Color used for the selected item or active divider.</p>
+</section>
+<section class="member" id="config-Allow_Back" data-for="TK WB">
+<a class="hash" aria-label="Link to Allow_Back" href="#config-Allow_Back">#</a>
+<div data-for="TK WB"><code><b>Allow_Back</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Allow_Copy" data-for="TK WB">
+<a class="hash" aria-label="Link to Allow_Copy" href="#config-Allow_Copy">#</a>
+<div data-for="TK WB"><code><b>Allow_Copy</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Allow_Cut" data-for="TK WB">
+<a class="hash" aria-label="Link to Allow_Cut" href="#config-Allow_Cut">#</a>
+<div data-for="TK WB"><code><b>Allow_Cut</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Allow_Delete" data-for="TK WB">
+<a class="hash" aria-label="Link to Allow_Delete" href="#config-Allow_Delete">#</a>
+<div data-for="TK WB"><code><b>Allow_Delete</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Allow_New_File" data-for="TK WB">
+<a class="hash" aria-label="Link to Allow_New_File" href="#config-Allow_New_File">#</a>
+<div data-for="TK WB"><code><b>Allow_New_File</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Allow_New_Folder" data-for="TK WB">
+<a class="hash" aria-label="Link to Allow_New_Folder" href="#config-Allow_New_Folder">#</a>
+<div data-for="TK WB"><code><b>Allow_New_Folder</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Allow_Paste" data-for="TK WB">
+<a class="hash" aria-label="Link to Allow_Paste" href="#config-Allow_Paste">#</a>
+<div data-for="TK WB"><code><b>Allow_Paste</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Allow_Rename" data-for="TK WB">
+<a class="hash" aria-label="Link to Allow_Rename" href="#config-Allow_Rename">#</a>
+<div data-for="TK WB"><code><b>Allow_Rename</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Allow_System_Open" data-for="TK WB">
+<a class="hash" aria-label="Link to Allow_System_Open" href="#config-Allow_System_Open">#</a>
+<div data-for="TK WB"><code><b>Allow_System_Open</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Background" data-for="TK WB">
+<a class="hash" aria-label="Link to Background" href="#config-Background">#</a>
+<div data-for="TK WB"><code><b>Background</b> = &#x27;#F3F3F3&#x27;</code><small>Default · TK WB</small></div>
+<p>Surface color. False can inherit from the parent.</p>
+</section>
+<section class="member" id="config-Border_Color" data-for="TK WB">
+<a class="hash" aria-label="Link to Border_Color" href="#config-Border_Color">#</a>
+<div data-for="TK WB"><code><b>Border_Color</b> = &#x27;#DADADA&#x27;</code><small>Default · TK WB</small></div>
+<p>Outline color.</p>
+</section>
+<section class="member" id="config-Bottom" data-for="TK WB">
+<a class="hash" aria-label="Link to Bottom" href="#config-Bottom">#</a>
+<div data-for="TK WB"><code><b>Bottom</b> = None</code><small>Default · TK WB</small></div>
+<p>Bottom inset when Top is not specified.</p>
+</section>
+<section class="member" id="config-Button_Background" data-for="TK WB">
+<a class="hash" aria-label="Link to Button_Background" href="#config-Button_Background">#</a>
+<div data-for="TK WB"><code><b>Button_Background</b> = &#x27;#FFFFFF&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Button_Hover_Background" data-for="TK WB">
+<a class="hash" aria-label="Link to Button_Hover_Background" href="#config-Button_Hover_Background">#</a>
+<div data-for="TK WB"><code><b>Button_Hover_Background</b> = &#x27;#EAF4FF&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Cancel_Text" data-for="TK WB">
+<a class="hash" aria-label="Link to Cancel_Text" href="#config-Cancel_Text">#</a>
+<div data-for="TK WB"><code><b>Cancel_Text</b> = &#x27;Cancel&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Close_On_Confirm" data-for="TK WB">
+<a class="hash" aria-label="Link to Close_On_Confirm" href="#config-Close_On_Confirm">#</a>
+<div data-for="TK WB"><code><b>Close_On_Confirm</b> = False</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Computer_Text" data-for="TK WB">
+<a class="hash" aria-label="Link to Computer_Text" href="#config-Computer_Text">#</a>
+<div data-for="TK WB"><code><b>Computer_Text</b> = &#x27;This PC&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Confirm_Text" data-for="TK WB">
+<a class="hash" aria-label="Link to Confirm_Text" href="#config-Confirm_Text">#</a>
+<div data-for="TK WB"><code><b>Confirm_Text</b> = &#x27;Select&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Danger" data-for="TK WB">
+<a class="hash" aria-label="Link to Danger" href="#config-Danger">#</a>
+<div data-for="TK WB"><code><b>Danger</b> = &#x27;#C42B1C&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Default_File_Name" data-for="TK WB">
+<a class="hash" aria-label="Link to Default_File_Name" href="#config-Default_File_Name">#</a>
+<div data-for="TK WB"><code><b>Default_File_Name</b> = &#x27;New File.txt&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Default_Folder_Name" data-for="TK WB">
+<a class="hash" aria-label="Link to Default_Folder_Name" href="#config-Default_Folder_Name">#</a>
+<div data-for="TK WB"><code><b>Default_Folder_Name</b> = &#x27;New Folder&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Drive_Bar_Background" data-for="TK WB">
+<a class="hash" aria-label="Link to Drive_Bar_Background" href="#config-Drive_Bar_Background">#</a>
+<div data-for="TK WB"><code><b>Drive_Bar_Background</b> = &#x27;#E5E5E5&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Drive_Bar_Fill" data-for="TK WB">
+<a class="hash" aria-label="Link to Drive_Bar_Fill" href="#config-Drive_Bar_Fill">#</a>
+<div data-for="TK WB"><code><b>Drive_Bar_Fill</b> = &#x27;#0078D4&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-File_Color" data-for="TK WB">
+<a class="hash" aria-label="Link to File_Color" href="#config-File_Color">#</a>
+<div data-for="TK WB"><code><b>File_Color</b> = &#x27;#6AA7E8&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-File_Extensions" data-for="TK WB">
+<a class="hash" aria-label="Link to File_Extensions" href="#config-File_Extensions">#</a>
+<div data-for="TK WB"><code><b>File_Extensions</b> = []</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Folder_Color" data-for="TK WB">
+<a class="hash" aria-label="Link to Folder_Color" href="#config-Folder_Color">#</a>
+<div data-for="TK WB"><code><b>Folder_Color</b> = &#x27;#FBC02D&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Font_Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Font_Size" href="#config-Font_Size">#</a>
+<div data-for="TK WB"><code><b>Font_Size</b> = 10</code><small>Default · TK WB</small></div>
+<p>Requested text size before GUI scaling.</p>
+</section>
+<section class="member" id="config-Foreground" data-for="TK WB">
+<a class="hash" aria-label="Link to Foreground" href="#config-Foreground">#</a>
+<div data-for="TK WB"><code><b>Foreground</b> = &#x27;#1F1F1F&#x27;</code><small>Default · TK WB</small></div>
+<p>Color for text, marks or the active part of the control.</p>
+</section>
+<section class="member" id="config-Height" data-for="TK WB">
+<a class="hash" aria-label="Link to Height" href="#config-Height">#</a>
+<div data-for="TK WB"><code><b>Height</b> = 720</code><small>Default · TK WB</small></div>
+<p>Vertical size. The Designer inspector uses whole pixels.</p>
+</section>
+<section class="member" id="config-Hover_Background" data-for="TK WB">
+<a class="hash" aria-label="Link to Hover_Background" href="#config-Hover_Background">#</a>
+<div data-for="TK WB"><code><b>Hover_Background</b> = &#x27;#F0F6FF&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Left" data-for="TK WB">
+<a class="hash" aria-label="Link to Left" href="#config-Left">#</a>
+<div data-for="TK WB"><code><b>Left</b> = 180</code><small>Default · TK WB</small></div>
+<p>Distance from the parent’s left edge.</p>
+</section>
+<section class="member" id="config-Multi_Select" data-for="TK WB">
+<a class="hash" aria-label="Link to Multi_Select" href="#config-Multi_Select">#</a>
+<div data-for="TK WB"><code><b>Multi_Select</b> = False</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Muted_Foreground" data-for="TK WB">
+<a class="hash" aria-label="Link to Muted_Foreground" href="#config-Muted_Foreground">#</a>
+<div data-for="TK WB"><code><b>Muted_Foreground</b> = &#x27;#6B6B6B&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Name" data-for="TK WB">
+<a class="hash" aria-label="Link to Name" href="#config-Name">#</a>
+<div data-for="TK WB"><code><b>Name</b> = False</code><small>Default · TK WB</small></div>
+<p>Optional name on a direct UI parent. Designer stores names in app.widgets.</p>
+</section>
+<section class="member" id="config-Panel_Background" data-for="TK WB">
+<a class="hash" aria-label="Link to Panel_Background" href="#config-Panel_Background">#</a>
+<div data-for="TK WB"><code><b>Panel_Background</b> = &#x27;#F9F9F9&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Panel_Background_2" data-for="TK WB">
+<a class="hash" aria-label="Link to Panel_Background_2" href="#config-Panel_Background_2">#</a>
+<div data-for="TK WB"><code><b>Panel_Background_2</b> = &#x27;#FFFFFF&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Path" data-for="TK WB">
+<a class="hash" aria-label="Link to Path" href="#config-Path">#</a>
+<div data-for="TK WB"><code><b>Path</b> = False</code><small>Default · TK WB</small></div>
+<p>Input file or image source.</p>
+</section>
+<section class="member" id="config-Right" data-for="TK WB">
+<a class="hash" aria-label="Link to Right" href="#config-Right">#</a>
+<div data-for="TK WB"><code><b>Right</b> = None</code><small>Default · TK WB</small></div>
+<p>Right inset when Left is not specified.</p>
+</section>
+<section class="member" id="config-Root" data-for="TK WB">
+<a class="hash" aria-label="Link to Root" href="#config-Root">#</a>
+<div data-for="TK WB"><code><b>Root</b> = False</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Root_Locked" data-for="TK WB">
+<a class="hash" aria-label="Link to Root_Locked" href="#config-Root_Locked">#</a>
+<div data-for="TK WB"><code><b>Root_Locked</b> = False</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Scrollbar_Color" data-for="TK WB">
+<a class="hash" aria-label="Link to Scrollbar_Color" href="#config-Scrollbar_Color">#</a>
+<div data-for="TK WB"><code><b>Scrollbar_Color</b> = &#x27;#C7C7C7&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Scrollbar_Hover_Color" data-for="TK WB">
+<a class="hash" aria-label="Link to Scrollbar_Hover_Color" href="#config-Scrollbar_Hover_Color">#</a>
+<div data-for="TK WB"><code><b>Scrollbar_Hover_Color</b> = &#x27;#A9A9A9&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Select" data-for="TK WB">
+<a class="hash" aria-label="Link to Select" href="#config-Select">#</a>
+<div data-for="TK WB"><code><b>Select</b> = &#x27;File&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Selected_Background" data-for="TK WB">
+<a class="hash" aria-label="Link to Selected_Background" href="#config-Selected_Background">#</a>
+<div data-for="TK WB"><code><b>Selected_Background</b> = &#x27;#CCE8FF&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Selected_Foreground" data-for="TK WB">
+<a class="hash" aria-label="Link to Selected_Foreground" href="#config-Selected_Foreground">#</a>
+<div data-for="TK WB"><code><b>Selected_Foreground</b> = &#x27;#000000&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Show_Hidden" data-for="TK WB">
+<a class="hash" aria-label="Link to Show_Hidden" href="#config-Show_Hidden">#</a>
+<div data-for="TK WB"><code><b>Show_Hidden</b> = False</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Show_Thumbnails" data-for="TK WB">
+<a class="hash" aria-label="Link to Show_Thumbnails" href="#config-Show_Thumbnails">#</a>
+<div data-for="TK WB"><code><b>Show_Thumbnails</b> = True</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Sort_By" data-for="TK WB">
+<a class="hash" aria-label="Link to Sort_By" href="#config-Sort_By">#</a>
+<div data-for="TK WB"><code><b>Sort_By</b> = &#x27;Name&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Sort_Reverse" data-for="TK WB">
+<a class="hash" aria-label="Link to Sort_Reverse" href="#config-Sort_Reverse">#</a>
+<div data-for="TK WB"><code><b>Sort_Reverse</b> = False</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Thumbnail_Extensions" data-for="TK WB">
+<a class="hash" aria-label="Link to Thumbnail_Extensions" href="#config-Thumbnail_Extensions">#</a>
+<div data-for="TK WB"><code><b>Thumbnail_Extensions</b> = [&#x27;png&#x27;, &#x27;jpg&#x27;, &#x27;jpeg&#x27;, &#x27;bmp&#x27;, &#x27;gif&#x27;, &#x27;tif&#x27;, &#x27;tiff&#x27;, &#x27;webp&#x27;, &#x27;ico&#x27;, &#x27;jfif&#x27;]</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Tile_Gap" data-for="TK WB">
+<a class="hash" aria-label="Link to Tile_Gap" href="#config-Tile_Gap">#</a>
+<div data-for="TK WB"><code><b>Tile_Gap</b> = 10</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Tile_Size" data-for="TK WB">
+<a class="hash" aria-label="Link to Tile_Size" href="#config-Tile_Size">#</a>
+<div data-for="TK WB"><code><b>Tile_Size</b> = 118</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Title" data-for="TK WB">
+<a class="hash" aria-label="Link to Title" href="#config-Title">#</a>
+<div data-for="TK WB"><code><b>Title</b> = &#x27;&#x27;</code><small>Default · TK WB</small></div>
+<p>Caption for this window or chart.</p>
+</section>
+<section class="member" id="config-Top" data-for="TK WB">
+<a class="hash" aria-label="Link to Top" href="#config-Top">#</a>
+<div data-for="TK WB"><code><b>Top</b> = 80</code><small>Default · TK WB</small></div>
+<p>Distance from the parent’s upper edge.</p>
+</section>
+<section class="member" id="config-View" data-for="TK WB">
+<a class="hash" aria-label="Link to View" href="#config-View">#</a>
+<div data-for="TK WB"><code><b>View</b> = &#x27;List&#x27;</code><small>Default · TK WB</small></div>
+</section>
+<section class="member" id="config-Width" data-for="TK WB">
+<a class="hash" aria-label="Link to Width" href="#config-Width">#</a>
+<div data-for="TK WB"><code><b>Width</b> = 1100</code><small>Default · TK WB</small></div>
+<p>Horizontal size. Placed controls normally accept pixels or a percent string.</p>
+</section></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/ui-scene.html">←  UI.Scene</a></div><div><a href="../html/ui-network.html">UI.Network  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#constructor">Constructor</a><a href="#example">Working example</a><a href="#methods">Methods</a><a href="#config">Configuration</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Built-in template catalog · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html" aria-current="page">Designer</a><a href="../html/runtime.html">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">Designer <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>Get started</h3><a href="../index.html">Gluonix Designer</a><a href="../html/install.html">Install and launch</a><a href="../html/agent.html">Agent access with MCP</a><a href="../html/groups.html">Editor groups and floating tools</a><a href="../html/studio.html">Studio commands and workspace</a><a href="../html/templates.html">Try the Python examples</a><a href="../html/tour.html">Tour the workspace</a><a href="../html/counter.html">Make a counter</a><a href="../html/template-catalog.html" aria-current="page">Built-in template catalog</a><h3>Python</h3><a href="../html/template-code.html">Writing a template class</a><h3>Get started</h3><a href="../html/template-library.html">Reusable templates</a><h3>Build screens</h3><a href="../html/appearance.html">Automatic light and dark themes</a><a href="../html/components.html">Components and responsive layouts</a><a href="../html/containers.html">Panes, tabs and command search</a><a href="../html/layout.html">Place, resize and align</a><a href="../html/parent-child.html">Parents, children and duplicate panels</a><a href="../html/inputs.html">Forms and navigation</a><a href="../html/keyboard.html">On-screen keyboards</a><a href="../html/pickers.html">Color, date and time pickers</a><a href="../html/properties.html">Edit properties and images</a><a href="../html/tree.html">Tree rows and tooltips</a><a href="../html/screens.html">Screen navigation</a><a href="../html/events.html">Events and the code editor</a><a href="../html/python-files.html">Python tabs, Find and Replace</a><h3>Project files</h3><a href="../html/compare.html">Compare designs and copy between projects</a><a href="../html/projects.html">Save, reopen and recover</a><h3>Troubleshooting</h3><a href="../html/debug.html">Debug a running project</a><h3>Write Python</h3><a href="../html/development.html">Development tools</a><h3>Get started</h3><a href="../html/graphics.html">Native graphics and Mesa</a><h3>Project files</h3><a href="../html/trouble.html">Troubleshooting and shortcuts</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>Designer</span> / Get started</div>
+<article><h1>Built-in template catalog</h1><p>Choose <strong>Templates</strong> under the toolbox search field and type any name below. All 50 designs have Studio, Compact and Touch layouts. Use <a href="../html/template-library.html">the library guide</a> for insertion and <a href="../html/template-code.html">Writing a template class</a> for customization.</p>
+<h2 id="feedback">Feedback</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Template</th>
+<th>How to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loading_Panel</td>
+<td>Call Start("Loading orders") when work begins and Stop() when it finishes. Handle On_Cancel to cancel your own task.</td>
+</tr>
+<tr>
+<td>Progress_Panel</td>
+<td>Call Set_Progress(40) for 40 percent. The remaining time is estimated from elapsed time.</td>
+</tr>
+<tr>
+<td>Splash_Screen</td>
+<td>Use Stage("Reading preferences", 1, 3). The final stage completes the operation.</td>
+</tr>
+<tr>
+<td>Task_Manager</td>
+<td>Call Set_Task(0, 75) for the first of three progress bars. Cancel resets all three.</td>
+</tr>
+<tr>
+<td>Loading_Overlay</td>
+<td>Place last in a parent to cover its contents during work. Call Start() and Stop().</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="accounts">Accounts</h2>
+<p>These controls collect and validate fields. Connect the event to your own identity service. Do not log credentials or interpret a submitted form as a successful login.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Template</th>
+<th>Event and purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Login_Form</td>
+<td>On_Login delivers email and password.</td>
+</tr>
+<tr>
+<td>Registration_Form</td>
+<td>On_Register checks name, email and matching passwords.</td>
+</tr>
+<tr>
+<td>Password_Change</td>
+<td>On_Change_Password sends current and new credentials for verification.</td>
+</tr>
+<tr>
+<td>PIN_Access</td>
+<td>On_Unlock supplies a numeric PIN of the configured length.</td>
+</tr>
+<tr>
+<td>User_Profile</td>
+<td>On_Save supplies the user's contact fields.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="dialogs">Dialogs</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Template</th>
+<th>How to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Message_Box</td>
+<td>Call Open("Saved") and handle On_Accept.</td>
+</tr>
+<tr>
+<td>Confirmation</td>
+<td>Connect On_Accept and On_Cancel to your decision.</td>
+</tr>
+<tr>
+<td>Notification_Center</td>
+<td>Notify("Saved") returns a key for Dismiss. Timeout is in milliseconds.</td>
+</tr>
+<tr>
+<td>Input_Dialog</td>
+<td>Read the submitted string from Event.value in On_Accept.</td>
+</tr>
+<tr>
+<td>Error_Report</td>
+<td>Use Open("Could not save", Details) with sanitized diagnostics. Select and copy the details if needed.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="navigation">Navigation</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Template</th>
+<th>How to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application_Shell</td>
+<td>Add child panels named Overview, Projects and Settings under Content. Navigate(1) shows Projects.</td>
+</tr>
+<tr>
+<td>Navigation_Sidebar</td>
+<td>Connect On_Navigate to your own screen switching function.</td>
+</tr>
+<tr>
+<td>Navigation_Header</td>
+<td>Use horizontal actions above an existing view.</td>
+</tr>
+<tr>
+<td>Multi_Step_Wizard</td>
+<td>Put Account, Details and Review panels in Content. Handle On_Finish.</td>
+</tr>
+<tr>
+<td>List_Details</td>
+<td>Choose an item in the list and render its details in Content.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data">Data</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Template</th>
+<th>How to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data_Browser</td>
+<td>Load a list of dictionaries. Filter, choose a field by name, sort and page through results.</td>
+</tr>
+<tr>
+<td>Record_Manager</td>
+<td>Use Set_Records with a dictionary. On_Change_Records returns a copy for your own storage.</td>
+</tr>
+<tr>
+<td>CSV_Manager</td>
+<td>Open UTF-8 CSV, check column counts and save a copy.</td>
+</tr>
+<tr>
+<td>JSON_Editor</td>
+<td>Load text or a Python data structure. Validate parses and formats JSON.</td>
+</tr>
+<tr>
+<td>Filter_Panel</td>
+<td>Load records and use On_Filter to update another control with matching rows.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="dashboard">Dashboard</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Template</th>
+<th>How to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Metric_Card</td>
+<td>Set Unit and Target, then call Update_Value.</td>
+</tr>
+<tr>
+<td>Live_Chart</td>
+<td>Send numeric samples to Add_Sample or try simulated values.</td>
+</tr>
+<tr>
+<td>Dashboard_Grid</td>
+<td>Set_Metrics accepts a dictionary of up to four figures.</td>
+</tr>
+<tr>
+<td>Statistics_Panel</td>
+<td>Set_Data calculates count, average, low and high.</td>
+</tr>
+<tr>
+<td>Activity_Timeline</td>
+<td>Add_Line appends a timestamped activity with the newest item first.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="files">Files</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Template</th>
+<th>How to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File_Selector</td>
+<td>Handle On_Files for a list of selected paths.</td>
+</tr>
+<tr>
+<td>File_Queue</td>
+<td>Browse for multiple files and step through the queue.</td>
+</tr>
+<tr>
+<td>Image_Viewer</td>
+<td>Browse for a supported image or call Load with a list containing its path.</td>
+</tr>
+<tr>
+<td>Image_Gallery</td>
+<td>Select multiple images. Advance steps to the next image.</td>
+</tr>
+<tr>
+<td>Media_Controller</td>
+<td>Connect On_Play and On_Seek to your playback engine. Duration is in seconds.</td>
+</tr>
+</tbody>
+</table></div>
+<p>In a browser the file chooser uploads selected files to the running app. Use server-side paths for Load. The media controller supplies transport controls. See Video Player in <a href="../html/templates.html">Python examples</a> for video decoding.</p>
+<h2 id="settings">Settings</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Template</th>
+<th>How to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Settings_Panel</td>
+<td>Apply and revert settings in memory. Handle On_Apply to persist values.</td>
+</tr>
+<tr>
+<td>Theme_Settings</td>
+<td>Select Auto, Light or Dark for the running app.</td>
+</tr>
+<tr>
+<td>Connection_Settings</td>
+<td>Validate host and port before passing them to your own connection code.</td>
+</tr>
+<tr>
+<td>Preferences_Editor</td>
+<td>Load named preferences and edit them before applying.</td>
+</tr>
+<tr>
+<td>About_Panel</td>
+<td>Configure Product, Release and Author. Use On_More for a link or help.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="industrial">Industrial</h2>
+<p>These panels display values and emit events. Connect them to your own data sources. They do not operate hardware.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Template</th>
+<th>How to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sensor_Card</td>
+<td>Update_Value shows the latest reading and emits On_Limit at the threshold.</td>
+</tr>
+<tr>
+<td>Alarm_Manager</td>
+<td>Add_Line records a message. On_Acknowledge receives the current list before clearing.</td>
+</tr>
+<tr>
+<td>Equipment_Status</td>
+<td>Set_State accepts Running, Idle or Fault.</td>
+</tr>
+<tr>
+<td>Trend_Viewer</td>
+<td>Set Window_Size and send readings to Add_Sample.</td>
+</tr>
+<tr>
+<td>Production_Counter</td>
+<td>Increment adds one unit. Reset clears the count.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="developer">Developer</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Template</th>
+<th>How to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Log_Viewer</td>
+<td>Use Add_Line(Message, Level) and filter recent entries.</td>
+</tr>
+<tr>
+<td>System_Monitor</td>
+<td>Sample reports platform, process ID, thread count and process CPU time on the host.</td>
+</tr>
+<tr>
+<td>Process_Viewer</td>
+<td>Sample lists the current Python process and active multiprocessing children.</td>
+</tr>
+<tr>
+<td>Code_Editor_Panel</td>
+<td>Check Python syntax without running the text. Save a copy to keep edits.</td>
+</tr>
+<tr>
+<td>Data_Inspector</td>
+<td>Load structured values to inspect their JSON representation and type.</td>
+</tr>
+</tbody>
+</table></div></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/counter.html">←  Make a counter</a></div><div><a href="../html/template-code.html">Writing a template class  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#feedback">Feedback</a><a href="#accounts">Accounts</a><a href="#dialogs">Dialogs</a><a href="#navigation">Navigation</a><a href="#data">Data</a><a href="#dashboard">Dashboard</a><a href="#files">Files</a><a href="#settings">Settings</a><a href="#industrial">Industrial</a><a href="#developer">Developer</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

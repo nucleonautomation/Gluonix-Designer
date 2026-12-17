@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make a counter · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html" aria-current="page">Designer</a><a href="../html/runtime.html">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">Designer <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>Get started</h3><a href="../index.html">Gluonix Designer</a><a href="../html/install.html">Install and launch</a><a href="../html/agent.html">Agent access with MCP</a><a href="../html/groups.html">Editor groups and floating tools</a><a href="../html/studio.html">Studio commands and workspace</a><a href="../html/templates.html">Try the Python examples</a><a href="../html/tour.html">Tour the workspace</a><a href="../html/counter.html" aria-current="page">Make a counter</a><a href="../html/template-catalog.html">Built-in template catalog</a><h3>Python</h3><a href="../html/template-code.html">Writing a template class</a><h3>Get started</h3><a href="../html/template-library.html">Reusable templates</a><h3>Build screens</h3><a href="../html/appearance.html">Automatic light and dark themes</a><a href="../html/components.html">Components and responsive layouts</a><a href="../html/containers.html">Panes, tabs and command search</a><a href="../html/layout.html">Place, resize and align</a><a href="../html/parent-child.html">Parents, children and duplicate panels</a><a href="../html/inputs.html">Forms and navigation</a><a href="../html/keyboard.html">On-screen keyboards</a><a href="../html/pickers.html">Color, date and time pickers</a><a href="../html/properties.html">Edit properties and images</a><a href="../html/tree.html">Tree rows and tooltips</a><a href="../html/screens.html">Screen navigation</a><a href="../html/events.html">Events and the code editor</a><a href="../html/python-files.html">Python tabs, Find and Replace</a><h3>Project files</h3><a href="../html/compare.html">Compare designs and copy between projects</a><a href="../html/projects.html">Save, reopen and recover</a><h3>Troubleshooting</h3><a href="../html/debug.html">Debug a running project</a><h3>Write Python</h3><a href="../html/development.html">Development tools</a><h3>Get started</h3><a href="../html/graphics.html">Native graphics and Mesa</a><h3>Project files</h3><a href="../html/trouble.html">Troubleshooting and shortcuts</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>Designer</span> / Get started</div>
+<article><h1>Make a counter</h1><p>Build a screen from scratch and test it with the same code on TK and WB.</p>
+<h2 id="arrange-the-screen">Arrange the screen</h2>
+<ol>
+<li>Choose <strong>New</strong>, enter <code>Counter</code>, choose a parent folder and confirm. The first screen is Main.</li>
+<li>Click <strong>Label</strong>. Set <strong>Name</strong> to <code>Count</code> and <strong>Value</strong> to <code>0</code>. Apply the changes.</li>
+<li>Drag <strong>Button</strong> below the label. Name it <code>Increment</code>, set Value to <code>Add one</code> and apply.</li>
+<li>Select Increment. Choose <strong>Events</strong>, then <strong>+ Handler</strong> beside Click.</li>
+</ol>
+<h2 id="write-the-callback">Write the callback</h2>
+<p>Designer creates a function in Code. Replace that function with this one. Keep a single definition with this name.</p>
+<pre><code class="language-python">def Increment_On_Click(Root, Widget, Event):
+    Root.State['count'] = Root.State.get('count', 0) + 1
+    Widget.Parent.Count.Set(str(Root.State['count']))
+</code></pre>
+<p>Click <strong>Design</strong> to return to the layout. Choose <strong>Save</strong>. A preview only uses the latest edits when you start it again.</p>
+<h2 id="verify-the-result">Verify the result</h2>
+<p>Run and press Add one twice. The label should display 2. Stop, switch the target in <strong>Settings</strong> → <strong>Run &amp; Debug</strong>, save and press <strong>Play</strong> again. You should see 0 in the new instance. If it stays at 0 after clicking, check the <strong>Click</strong> binding and the exact capitalization of Count in Explorer.</p>
+<h2 id="add-a-reset-button">Add a reset button</h2>
+<p>Add another Button named <code>Reset</code> with a Click handler. Replace its generated body with the following.</p>
+<pre><code class="language-python">def Reset_On_Click(Root, Widget, Event):
+    Root.State['count'] = 0
+    Widget.Parent.Count.Set('0')
+</code></pre>
+<p>For a two-screen version, follow <a href="../html/screens.html">Screen navigation</a>.</p></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/tour.html">←  Tour the workspace</a></div><div><a href="../html/template-catalog.html">Built-in template catalog  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#arrange-the-screen">Arrange the screen</a><a href="#write-the-callback">Write the callback</a><a href="#verify-the-result">Verify the result</a><a href="#add-a-reset-button">Add a reset button</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

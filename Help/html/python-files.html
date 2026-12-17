@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python tabs, Find and Replace · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html" aria-current="page">Designer</a><a href="../html/runtime.html">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">Designer <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>Get started</h3><a href="../index.html">Gluonix Designer</a><a href="../html/install.html">Install and launch</a><a href="../html/agent.html">Agent access with MCP</a><a href="../html/groups.html">Editor groups and floating tools</a><a href="../html/studio.html">Studio commands and workspace</a><a href="../html/templates.html">Try the Python examples</a><a href="../html/tour.html">Tour the workspace</a><a href="../html/counter.html">Make a counter</a><a href="../html/template-catalog.html">Built-in template catalog</a><h3>Python</h3><a href="../html/template-code.html">Writing a template class</a><h3>Get started</h3><a href="../html/template-library.html">Reusable templates</a><h3>Build screens</h3><a href="../html/appearance.html">Automatic light and dark themes</a><a href="../html/components.html">Components and responsive layouts</a><a href="../html/containers.html">Panes, tabs and command search</a><a href="../html/layout.html">Place, resize and align</a><a href="../html/parent-child.html">Parents, children and duplicate panels</a><a href="../html/inputs.html">Forms and navigation</a><a href="../html/keyboard.html">On-screen keyboards</a><a href="../html/pickers.html">Color, date and time pickers</a><a href="../html/properties.html">Edit properties and images</a><a href="../html/tree.html">Tree rows and tooltips</a><a href="../html/screens.html">Screen navigation</a><a href="../html/events.html">Events and the code editor</a><a href="../html/python-files.html" aria-current="page">Python tabs, Find and Replace</a><h3>Project files</h3><a href="../html/compare.html">Compare designs and copy between projects</a><a href="../html/projects.html">Save, reopen and recover</a><h3>Troubleshooting</h3><a href="../html/debug.html">Debug a running project</a><h3>Write Python</h3><a href="../html/development.html">Development tools</a><h3>Get started</h3><a href="../html/graphics.html">Native graphics and Mesa</a><h3>Project files</h3><a href="../html/trouble.html">Troubleshooting and shortcuts</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>Designer</span> / Build screens</div>
+<article><h1>Python tabs, Find and Replace</h1><p>Choose <strong>Code</strong> on the Main screen to open <code>Screens/Main.py</code>. The tabs now switch Python files. <strong>Design</strong> shows screen tabs. <strong>Split</strong> puts the screen tabs above the canvas and file tabs above the editor in one row. The <strong>+</strong> beside <strong>Files</strong> adds Python, and the <strong>+</strong> beside the screen tabs adds a screen.</p>
+<p><img alt="Find and Replace in the Main screen’s Python file" src="../assets/images/editor.png" /></p>
+<p>For shortcuts, references, formatting, snippets and the folded outline, see <a href="../html/studio.html">Studio commands</a>. To inspect running code see <a href="../html/debug.html">Debug a running project</a>.</p>
+<h2 id="organize-your-project">Organize your project</h2>
+<ul>
+<li>Choose <strong>Explorer → Files → Main.py</strong> for shared code and startup. The project starts from this file even if you rename the first screen.</li>
+<li>Expand <strong>Screens</strong> to see each screen’s file. New widget handlers go here. For example, a button on Settings gets its handler in <code>Screens/Settings.py</code> even if you were editing a helper.</li>
+<li>To add a helper, type a name such as <code>Helpers</code> or <code>Helpers.py</code>. Start each part with an English letter and use letters, numbers or underscores. Use a slash to group scripts, as in <code>Shared/Helpers.py</code>.</li>
+<li>An orange dot marks a file that differs from the saved project. <strong>Save</strong> or <strong>Ctrl+S</strong> saves all files together inside the <a href="../html/projects.html">project folder</a>. Recovery also includes the active edit.</li>
+<li>Click <strong>×</strong> to close any file tab, including Main.py. Closing the last file returns to Design. Its code stays in the project and still runs. Reopen files in Explorer or the <strong>Files</strong> popup. Click once to select a row, then choose <strong>Open</strong>, press Enter or double-click the row. Right-click an additional file in Explorer for rename and delete actions. Deleting a file requires confirmation. Check for handlers and functions that other files still use.</li>
+<li>Click a tab to return to its last selection. Use the arrows to reach more tabs in a narrow window. <strong>−</strong> and <strong>+</strong> on the toolbar change the font size. The bottom bar displays the line, column, selection length and character count.</li>
+</ul>
+<h2 id="read-and-check-python">Read and check Python</h2>
+<p>Choose <strong>Dark</strong> or <strong>Light</strong> in the <a href="../html/tour.html">top bar</a> to switch the whole workspace, including the code editor. The shared UI.Code widget colors Python keywords, definitions, calls, built-ins, decorators, comments, numbers and strings. Type a colon at the end of an if statement and press Enter to start the indented block. Select several lines and use Tab or Shift+Tab to move them together.</p>
+<p><img alt="Dark editor with highlighted Python in the water tracker" src="../assets/images/editor-dark.png" /></p>
+<p><strong>Check syntax</strong> checks every tab without running the application. It opens the first file with a syntax error, selects the line and reports the location in Output. A successful check cannot detect missing names or mistakes in the application logic.</p>
+<h2 id="choose-a-python-name">Choose a Python name</h2>
+<p>Type three characters, for example <code>Cus</code>, to see matching variables, functions and classes in the current scope and other project files. Use the detail and file name to distinguish similar names. Move with the arrow keys and press Tab to insert a choice, click a row, or press Esc to dismiss the list.</p>
+<p><img alt="Choosing between Customer and Customer_Name in a linked code window" src="../assets/images/Editor_Choices.png" /></p>
+<p>Type a dot after a known instance, class or <code>self</code> for immediate members, including inherited methods. For example, after <code>Active = Customer()</code>, enter <code>Active.</code> on the next line. Opening a call can show its signature. Try <code>Root.</code> for screens and <code>Root.Main.</code> for widgets. Recognized calls offer options and events. Use <strong>Ctrl+Shift+Space</strong> to request suggestions early or <strong>Ctrl+Space</strong> for the widget picker.</p>
+<p>Designer reads Python source without running your application. The first index of a large project can take a few seconds. Keep editing while it runs. The status bar shows indexing progress and the number of reusable files is available in <strong>Background tasks</strong>. Later edits reuse unchanged files. Dynamic attributes, ambiguous names and unfinished statements can limit results.</p>
+<h2 id="find-and-replace-text">Find and replace text</h2>
+<p>Click the magnifying glass beside <strong>+</strong> or use a shortcut. Drag the dotted grip to move the popup. Switching between Find, Replace and Go to line replaces the previous popup. The editor and Output keep their full height.</p>
+<ol>
+<li>Select a string to search for, or place the cursor where the search should start. Press <strong>Ctrl+F</strong> to find or <strong>Ctrl+H</strong> to replace.</li>
+<li>Type the exact text. Punctuation such as <code>.</code> and <code>*</code> is literal. Use <strong>Aa</strong> for a case-sensitive match and <strong>Word</strong> to avoid matching part of a longer name. With both enabled, <code>Glasses</code> skips <code>glasses</code> and <code>Glasses_Total</code>.</li>
+<li>Use the up and down arrows beside the result count, <strong>F3</strong> or <strong>Shift+F3</strong>. The search wraps at each end. Enter and Shift+Enter work in the Find field.</li>
+<li>Use <strong>Replace</strong> to change the selected match and move to the next. If no match is selected, the first click selects one. Leave the replacement empty to remove the matching text.</li>
+<li><strong>Replace all</strong> changes every match in the active file, including matches in comments and quoted text. Use the toolbar <strong>Undo</strong> to reverse the operation in one step. For a widget name change, use <a href="../html/renaming.html">Name in Properties</a> so Designer can update references across files.</li>
+<li>Press <strong>Escape</strong> to close the popup. <strong>Ctrl+G</strong> jumps to a line number, starting at 1.</li>
+</ol>
+<p>Choose <strong>Find all</strong> or press <strong>Alt+Enter</strong> in the popup to list the current file's matches in <strong>Search</strong>. Gold ticks beside the vertical scrollbar mark matches. Orange marks the current one. Click a tick to jump. Blue and green indicate changed and added lines. Red marks errors.</p>
+<h2 id="search-and-replace-across-files">Search and replace across files</h2>
+<ol>
+<li>Press <strong>Ctrl+Shift+F</strong> to search or <strong>Ctrl+Shift+H</strong> to replace. The bottom <strong>Search</strong> tab uses the current project, including unsaved edits. Automatic project search starts at three characters. Press Enter for a shorter query. Searching just the active file works immediately.</li>
+<li>For a long search, check the progress bar and elapsed time. Use <strong>Cancel</strong> to stop it or type a different query to replace the search. Expand a file and click a result to select its text. Each occurrence has its own line and column, even when a line has several matches. Use the arrows to move backward and forward across files.</li>
+<li>Open <strong>Project ...</strong> or <strong>...</strong> to change scope, search within previous result lines, filter paths or recall a recent search. For example, <code>*.py, !Screens/*</code> skips screen files. Choose <strong>Comments</strong>, <strong>Code</strong> or <strong>Skip comments</strong> to limit the search. Code skips both strings and comments.</li>
+<li>Select <strong>Aa</strong> for case, <strong>Word</strong> for whole words or <code>.*</code> for Python regular expressions. <strong>Multiline</strong> accepts <code>\n</code> for a line break in literal text. <strong>Preserve case</strong> adapts replacement text to the match. A regular expression that exceeds two seconds stops. Narrow the search before retrying.</li>
+<li>Use <strong>Replace</strong> for the current match. For several files, clear the boxes beside any files or matches to keep. Choose <strong>Replace all</strong>, inspect the proposed text and count, then choose <strong>Apply selected</strong>. In a narrow window the buttons read <strong>One</strong>, <strong>All…</strong> and <strong>Apply</strong>. Undo reverses the batch together. Save to keep the changes.</li>
+</ol>
+<p><img alt="Reviewing selected replacements across two files before applying them" src="../assets/images/Editor_Review.png" /></p>
+<h2 id="share-a-helper-between-files">Share a helper between files</h2>
+<p>In the water tracker, add <code>Helpers.py</code> and enter this function.</p>
+<pre><code class="language-python">def Format_Total(Glasses):
+    return f&quot;{Glasses} of 8 glasses&quot;
+</code></pre>
+<p>In <code>Screens/Main.py</code>, replace the existing <code>Update</code> function with this version. Earlier copies of the water tracker may have it in <code>Main.py</code>. Edit it where it already lives.</p>
+<pre><code class="language-python">def Update(Root, Glasses):
+    Root.State[&quot;count&quot;] = Glasses
+    Root.Main.Summary.Count.Set(Format_Total(Glasses))
+    Root.Main.Summary.Percent.Set(f&quot;{Glasses / 8:.0%}&quot;)
+    Root.Main.Summary.Meter.Set(100 * Glasses / 8)
+</code></pre>
+<p>Run the project and click <strong>Add a glass</strong>. The screen's <code>Update</code> function calls the helper in <code>Helpers.py</code>. No import is needed.</p>
+<p>The runtime checks syntax in every file first. It executes the custom section of <code>Main.py</code>, then the helpers in <strong>Files</strong> order, then the custom section of each screen in screen order. All tabs share a namespace, so use unique function names. Put code that needs fully initialized widgets or helpers in <a href="../html/events.html">On_Start or a handler</a>. A top-level statement in an earlier file cannot call a function defined later.</p>
+<p><strong>On_Start</strong> and <strong>Open handler</strong> find existing functions across files. A new <code>On_Start</code> goes in <code>Main.py</code>. Opening an older project leaves existing functions in place. Use <a href="../html/events.html">Widget code and Show widget</a> to follow an event in either direction. <a href="../html/export.html">Export</a> writes the extra files to the <code>Scripts</code> directory.</p>
+<h2 id="performance-on-larger-projects">Performance on larger projects</h2>
+<p>Large batches of new or changed Python files use a separate parser process. The active file goes first. Designer keeps reusable symbol summaries in a local cache under Temp, pruned to about 64 MB. It checks file content before reuse. Changed code gets a fresh analysis. Above 24,000 characters, syntax coloring uses a window around the visible lines. A multiline string that starts far above the window may temporarily show approximate colors. For very long lines the coloring pass stops after 64,000 characters. Web also limits unwrapped line numbers to the current viewport in documents over 1,500 lines. Large edit histories may keep fewer undo steps to limit memory use.</p>
+<p>Above 250,000 characters Designer reduces built-in diagnostics and change markers. Automatic Python language server analysis and suggestions can still run for files up to one million characters. For projects of two million characters or more, automatic requests focus on the active file. The project index still supplies cross-file names. Explicit semantic operations can take longer.</p>
+<p>In <strong>Editor preferences</strong>, <strong>Search memory (MiB)</strong> sets the search result budget. The default estimate is 128 MiB. If a search exceeds the budget, narrow the query or file filter and retry. Designer discards the oversized result so Replace All cannot operate on an incomplete list.</p></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/events.html">←  Events and the code editor</a></div><div><a href="../html/compare.html">Compare designs and copy between projects  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#organize-your-project">Organize your project</a><a href="#read-and-check-python">Read and check Python</a><a href="#choose-a-python-name">Choose a Python name</a><a href="#find-and-replace-text">Find and replace text</a><a href="#search-and-replace-across-files">Search and replace across files</a><a href="#share-a-helper-between-files">Share a helper between files</a><a href="#performance-on-larger-projects">Performance on larger projects</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

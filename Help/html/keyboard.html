@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>On-screen keyboards · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html" aria-current="page">Designer</a><a href="../html/runtime.html">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">Designer <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>Get started</h3><a href="../index.html">Gluonix Designer</a><a href="../html/install.html">Install and launch</a><a href="../html/agent.html">Agent access with MCP</a><a href="../html/groups.html">Editor groups and floating tools</a><a href="../html/studio.html">Studio commands and workspace</a><a href="../html/templates.html">Try the Python examples</a><a href="../html/tour.html">Tour the workspace</a><a href="../html/counter.html">Make a counter</a><a href="../html/template-catalog.html">Built-in template catalog</a><h3>Python</h3><a href="../html/template-code.html">Writing a template class</a><h3>Get started</h3><a href="../html/template-library.html">Reusable templates</a><h3>Build screens</h3><a href="../html/appearance.html">Automatic light and dark themes</a><a href="../html/components.html">Components and responsive layouts</a><a href="../html/containers.html">Panes, tabs and command search</a><a href="../html/layout.html">Place, resize and align</a><a href="../html/parent-child.html">Parents, children and duplicate panels</a><a href="../html/inputs.html">Forms and navigation</a><a href="../html/keyboard.html" aria-current="page">On-screen keyboards</a><a href="../html/pickers.html">Color, date and time pickers</a><a href="../html/properties.html">Edit properties and images</a><a href="../html/tree.html">Tree rows and tooltips</a><a href="../html/screens.html">Screen navigation</a><a href="../html/events.html">Events and the code editor</a><a href="../html/python-files.html">Python tabs, Find and Replace</a><h3>Project files</h3><a href="../html/compare.html">Compare designs and copy between projects</a><a href="../html/projects.html">Save, reopen and recover</a><h3>Troubleshooting</h3><a href="../html/debug.html">Debug a running project</a><h3>Write Python</h3><a href="../html/development.html">Development tools</a><h3>Get started</h3><a href="../html/graphics.html">Native graphics and Mesa</a><h3>Project files</h3><a href="../html/trouble.html">Troubleshooting and shortcuts</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>Designer</span> / Build screens</div>
+<article><h1>On-screen keyboards</h1><p>Start with <strong>Studio +</strong> and open <strong>Touch_Desk</strong> under <strong>Welcome and templates</strong> &gt; <strong>Examples</strong>. Run the example, select part of the customer name, then tap a key. Try the same thing in Job notes. Each key edits the original field at its cursor or replaces its selection. You can see the change as you type.</p>
+<h2 id="choose-a-keyboard">Choose a keyboard</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Layout</th>
+<th>How to set it up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Floating letters and numbers</td>
+<td>Select an input in Designer. Change <strong>Keyboard</strong> to <strong>Full</strong> in Properties.</td>
+</tr>
+<tr>
+<td>Floating digits</td>
+<td>Select <strong>Numeric</strong> for a phone number or amount. The field still controls which values are valid.</td>
+</tr>
+<tr>
+<td>Permanently visible</td>
+<td>Leave the fields on <strong>Off</strong> and insert <a href="../html/ui-keyboard.html">Keyboard</a> or <a href="../html/ui-number_pad.html">Number_Pad</a> from Keyboards. Size it to fit your screen.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Off is the default. A fixed keyboard follows the most recently focused input in its window. Both layouts work with Entry, Text, Code and the editable areas of Number, Masked_Entry, Combo_Box, Tags and Property_Grid.</p>
+<h2 id="type-and-move-between-fields">Type and move between fields</h2>
+<p>Tap the field where you want to type. Focus moves to the floating keyboard when it opens, or to a fixed keyboard when you press a key. <strong>Done</strong> returns focus to the field. Use it to confirm a number, tag or property. Tapping another field switches the target. Closing a keyboard leaves completed edits in place.</p>
+<p>Use <strong>Back</strong> to delete a selection or the preceding character. The arrows move the cursor. <strong>Shift</strong> changes the next letter. <strong>#+=</strong> shows symbols and the multiline Undo and Redo keys. In Text and Code, Enter adds a line. Tab inserts a tab in Text and four spaces in Code. In a single-line field, Enter and Tab finish input.</p>
+<p><img alt="A floating keyboard above line 351 in the Code editor" src="../assets/images/CodeKeyboard.png" /></p>
+<p>The floating panel tries to fit below or above the field. In a large editor it also checks the cursor line. A fixed keyboard is a good choice when the screen has very little spare space. The full layout uses English QWERTY. The numeric layout includes Clear, a decimal point and minus.</p>
+<h2 id="connect-a-fixed-keyboard-in-python">Connect a fixed keyboard in Python</h2>
+<p>In a direct UI page builder, leave out Target to share the keys. Pass a widget to Attach to keep typing in a particular field.</p>
+<pre><code class="language-python">Name = UI.Entry(Root, Left=12, Top=12, Width=420).Create()
+Notes = UI.Text(Root, Left=12, Top=60, Width=546, Height=120).Create()
+Keys = UI.Keyboard(Root, Left=12, Top=192, Width=546).Create()
+Keys.Attach(Notes)
+Keys.Attach()
+</code></pre>
+<h2 id="open-a-floating-panel-from-code">Open a floating panel from code</h2>
+<p>In a Touch_Desk button handler, use Root.Main.Notes.Open_Keyboard() or Root.Main.Hours.Open_Keyboard(Numeric=True). Use Left and Top for a preferred desktop position or browser viewport position. The panel fits within the work area. Opening another panel in that window closes the previous popup.</p>
+<p>For a simple direct UI form, set Keyboard on each field.</p>
+<pre><code class="language-python">Name = UI.Entry(Root, Left=16, Top=12, Keyboard=&quot;Full&quot;).Create()
+Hours = UI.Number(Root, Left=16, Top=64, Keyboard=&quot;Numeric&quot;, Precision=2).Create()
+</code></pre></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/inputs.html">←  Forms and navigation</a></div><div><a href="../html/pickers.html">Color, date and time pickers  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#choose-a-keyboard">Choose a keyboard</a><a href="#type-and-move-between-fields">Type and move between fields</a><a href="#connect-a-fixed-keyboard-in-python">Connect a fixed keyboard in Python</a><a href="#open-a-floating-panel-from-code">Open a floating panel from code</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

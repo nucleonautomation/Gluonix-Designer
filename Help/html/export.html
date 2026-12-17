@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Export and distribute · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html">Designer</a><a href="../html/runtime.html" aria-current="page">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">Runtime <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>How it works</h3><a href="../html/runtime.html">One project, two backends</a><a href="../html/callbacks.html">Root, Widget and Event</a><a href="../html/services.html">State, themes, timers and tasks</a><h3>Names and compatibility</h3><a href="../html/renaming.html">Renaming safely</a><a href="../html/migration.html">Import a 7.7 design or runtime</a><h3>Delivery</h3><a href="../html/export.html" aria-current="page">Export and distribute</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>Runtime</span> / Delivery</div>
+<article><h1>Export and distribute</h1><p>Choose <strong>Export</strong> and set the name and parent folder for your standalone Python application. Review the destination, then confirm. Designer includes unsaved Code edits. Choose a free destination for each export. Native Designer offers <strong>Browse</strong>. Web Designer writes inside the host workspace and offers a ZIP download. Your browser controls where the download goes. Designer prepares the export and ZIP in the background from a snapshot. Choose <strong>Hide</strong> to continue editing and check <strong>Background tasks</strong> to follow the operation.</p>
+<p>Choose which runtime the exported app will use. <strong>Build → Output</strong> offers the same choice for folder builds.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>UI and runtime</th>
+<th>What to distribute</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Embed UI and runtime</strong> (default)</td>
+<td>Keep the included Runtime folder with the app. The app can use <code>from Gluonix import UI</code> without installing Gluonix. Install the third-party packages in requirements.txt on the target machine.</td>
+</tr>
+<tr>
+<td><strong>Use installed Gluonix</strong></td>
+<td>The output has no Runtime folder. Run <code>python -m pip install -r requirements.txt</code> with the target interpreter to install <code>Gluonix==10.1.0</code> and the other project dependencies.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ordinary saves leave the runtime outside the project. Both choices support the same Python imports. For native 3D, <strong>Offline Mesa</strong> offers <strong>None</strong>, <strong>Windows</strong>, <strong>Linux</strong> or <strong>Both</strong>. Export downloads missing packs on the Designer host and verifies them before writing the folder. See <a href="../html/graphics.html">native graphics</a> for supported targets, sizes and notices.</p>
+<p><img alt="Export destination, runtime choice and offline Mesa" src="../assets/images/Mesa_Export.png" /></p>
+<h2 id="set-application-identity-and-startup">Set application identity and startup</h2>
+<p>Save the project. Open <strong>Studio → Application settings</strong>. Under <strong>Identity</strong>, enter a title, executable name, version and publisher. <strong>Apply &amp; choose icon</strong> saves the current settings and opens a PNG or ICO picker. Confirm the preview to store a PNG in Assets for the native window and browser favicon.</p>
+<p><img alt="Application identity and icon settings" src="../assets/images/Application_Settings.png" /></p>
+<p>Open <strong>Window</strong> to choose TK or WB as the default backend. You can override it at launch with <code>--base TK</code> or <code>--base WB</code>. Native options include startup state, always on top, resize and close controls, decorations, position and size limits. <strong>Block window close</strong> prevents normal window close. <strong>Remember size and position</strong> stores normal geometry separately for the application location. Provide a visible <a href="../html/callbacks.html">Close application action</a> before deploying fullscreen, borderless or persistent windows. Browsers control their own windows. Choose <strong>Apply settings</strong> to keep your edits.</p>
+<h2 id="build-an-application">Build an application</h2>
+<p>Use <strong>Build</strong> or <strong>Studio → Build application</strong>. Keep the editable project and test each build on the target operating system, CPU and Python version.</p>
+<p><img alt="Build output format and runtime choice" src="../assets/images/Application_Build.png" /></p>
+<ol>
+<li>Open <strong>Environment</strong> to choose the project interpreter or create an isolated build Python under Gluonix Temp. Review missing packages before installing them. <strong>Tools &amp; Dependencies → System build tools</strong> offers compiler and Python header setup guidance.</li>
+<li>Under <strong>Compilation</strong>, choose a preset first if desired. Presets reset per-file overrides. Set the default and select overrides for files and folders. <strong>Inherit</strong> removes an override. Runtime files appear only for embedded builds.</li>
+<li>In <strong>Output</strong>, choose a format and destination. <strong>Folder</strong> needs Python on the target computer and supports both runtime choices. PyInstaller and cx_Freeze build application directories. <strong>One file</strong> uses PyInstaller. Executables always embed the runtime. Selecting <strong>Use installed Gluonix</strong> switches back to Folder.</li>
+<li>Under <strong>Options</strong>, switch on <strong>Run the completed app</strong>, <strong>Rebuild without cached files</strong> or the console as needed. Add any dynamically loaded modules to <strong>Extra imports</strong>. Check for private files before including the whole Assets folder.</li>
+<li>Choose <strong>Review build</strong>. Verify the interpreter, runtime and destination. Only confirm builds for trusted projects. Follow progress in Output or choose <strong>Options → Cancel active build</strong>. Builds use a snapshot and create a fresh output directory.</li>
+</ol>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Compilation</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source</td>
+<td>Keep Python code readable. Use Export to distribute an editable project.</td>
+</tr>
+<tr>
+<td>Bytecode</td>
+<td>Create interpreter-specific .pyc files. Keep a compatible Python version.</td>
+</tr>
+<tr>
+<td>Individual</td>
+<td>Compile separate Cython extension libraries.</td>
+</tr>
+<tr>
+<td>Grouped</td>
+<td>Link related extensions into libraries by group.</td>
+</tr>
+<tr>
+<td>Combined</td>
+<td>Link all files marked Combined into one native library.</td>
+</tr>
+<tr>
+<td>PyCeler</td>
+<td>Optimize selected application code. The Optimized preset targets Scripts.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use <strong>Analyze with PyCeler</strong> to review numeric loop candidates before opting in. PyCeler needs Python 3.11 or newer. Optimizations can change behavior or timing. Compare results with a source run. Use Root.State for state shared between compiled modules. Rebinding a global in one native module may leave another module with an older value. Use Source or Bytecode for incompatible files. A build still contains launcher code, layout data and assets. Keep secrets outside the application.</p>
+<h2 id="track-a-build">Track a build</h2>
+<p>While a build runs, <strong>Output</strong> shows the stage, elapsed time, current file or group and a progress bar. Click <strong>Details</strong> or the activity in the bottom status bar. You can also open <strong>Background tasks</strong> from Studio or Build. Closing this view keeps the work running.</p>
+<p><img alt="The Background tasks panel in dark mode with an example build, a finished Python index and cancelled work" src="../assets/images/Background_Tasks.png" /></p>
+<p>The percentage tracks completed files. The example shows 37 of 60 files processed, including 8 reused from cache, with 23 left. Counts combine the selected files across all compilation modes. Files kept as source are excluded from a mixed build. For a source-only build the count covers the Python files checked in the snapshot. <strong>Analyze with PyCeler</strong> counts the project's Python files.</p>
+<p>Parallel workers count each file once as it finishes. One large file may take longer than several small ones. At <strong>100%</strong> of files, linking, packaging or copying may still be underway. Wait for <strong>Completed</strong>. With <strong>Run the completed app</strong>, the stage changes to <strong>Running application</strong> while the application is open. Stages without a measurable total show a moving indicator and elapsed time.</p>
+<p>Choose <strong>View Build times</strong> in Studio to see completed files for this project's latest build or analysis. The slowest files appear first. Cache hits are labeled. Parallel file durations can overlap. Linking, packaging and copying contribute to overall elapsed time separately.</p>
+<p>Use <strong>Cancel</strong> on an active build or choose <strong>Cancel tool or build</strong>. During snapshot preparation cancellation prevents the worker from starting. Once the worker starts, cancellation requests that the process stop. Check <strong>Output</strong> for error details. Starting a new build uses a new destination.</p>
+<h2 id="inside-the-folder">Inside the folder</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Main.py</code></td>
+<td>Application declarations, the launcher and shared startup code.</td>
+</tr>
+<tr>
+<td><code>Screens/</code></td>
+<td>One Python file per screen, including layout, event names and screen code.</td>
+</tr>
+<tr>
+<td><code>Components/</code></td>
+<td>Reusable component definitions, when present.</td>
+</tr>
+<tr>
+<td><code>Scripts/</code></td>
+<td>Optional <a href="../html/python-files.html">helper files</a> in the order recorded in Main.py.</td>
+</tr>
+<tr>
+<td><code>Assets/</code></td>
+<td>Images collected from widget paths and converted code.</td>
+</tr>
+<tr>
+<td><code>Graphics/</code></td>
+<td>Optional platform packs for offline Mesa setup. Keep the source archives and licenses.</td>
+</tr>
+<tr>
+<td><code>Runtime/Gluonix.py</code></td>
+<td>Gives embedded apps the same imports as the pip package.</td>
+</tr>
+<tr>
+<td><code>Runtime/Lib/</code></td>
+<td>Reads the project, builds screens, applies layouts and connects event handlers.</td>
+</tr>
+<tr>
+<td><code>Runtime/UI/</code></td>
+<td>Widgets and backends for Native and Web App.</td>
+</tr>
+<tr>
+<td><code>requirements.txt</code>, <code>LICENSE.md</code></td>
+<td>Dependency list and MIT License for the included Gluonix code.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="test-the-export-on-another-machine">Test the export on another machine</h2>
+<p><strong>Main.py</strong> is the only launcher in a new export. It loads <strong>Runtime</strong> from the same folder, even when you start it from a different working directory. If Runtime is absent, Main.py uses the Gluonix package installed in the active Python environment. An incomplete Runtime produces an error. Keep the folder together. If you downloaded a ZIP, extract it first.</p>
+<p>Open a terminal in the exported folder and install the dependencies. Use <code>python -B Main.py</code> for Native or add <code>--base WB</code> for Web App.</p>
+<pre><code class="language-powershell">python -m pip install -r requirements.txt
+python -B Main.py
+python -B Main.py --base WB
+</code></pre>
+<p>Use <code>--no-browser</code> to read the printed address without opening a tab. The supplied development server binds to loopback.</p>
+<h2 id="launch-from-another-folder">Launch from another folder</h2>
+<p>Pass the path to the launcher, for example <code>python "D:/My Apps/Photo Studio/Main.py"</code>. Keep the linked files under <code>Assets/</code> with their original subfolders. The export collects linked widget assets and tracked code assets. Copy extra files used only by custom Python yourself. A hard-coded absolute path in your own code still points to the original machine.</p>
+<p>Python callers can use <code>from Gluonix import Run</code> and <code>Run("Photo Studio/Main.py", Base="TK")</code>. Use <code>Base="WB"</code> for a browser. Relative project paths passed to Run start at the calling entry script's folder, or the current folder in an interactive session. While a project runs, its folder becomes the working directory for the whole process, so <code>open("Assets/Desk.png", "rb")</code> works from any launch folder. Run restores the previous directory on exit. Use separate processes for concurrent apps.</p>
+<h2 id="keep-changes-editable">Keep changes editable</h2>
+<p>From a checkout, open a <a href="../html/projects.html">saved project</a> for editing with <code>python -B Designer.py "Projects/Camera/Main.py"</code>. To execute its Python directly, put <code>--service</code> first and run <code>python -B Designer.py --service "Projects/Camera/Main.py" --base WB</code>. A bundled export includes its own application engine. To pick up changes to Gluonix, create a fresh export. Existing exports keep their original files.</p>
+<p>Keep custom Python below the marker in Main.py and the screen files. Restart the application to use your edits. Choose <strong>Open</strong> and select the export, browse to its Main.py file or import the folder to continue working visually. Save it under a fresh name.</p>
+<h2 id="distribution-checks">Distribution checks</h2>
+<p>Keep the Gluonix MIT license and copyright notice with the bundled runtime and UI when distributing an export. Your own code and assets can carry their own license, and third-party dependencies and assets retain their license terms. Include any dependencies, modules and resources your code needs. Use <code>Path(__file__).parent</code> for files shipped alongside Main.py. Verify event handlers and images in a clean folder on both targets. Review the supplied Git settings and exclude private sessions, credentials and test data.</p></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/migration.html">←  Import a 7.7 design or runtime</a></div><div><a href="../html/direct.html">Build directly with UI  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#set-application-identity-and-startup">Set application identity and startup</a><a href="#build-an-application">Build an application</a><a href="#track-a-build">Track a build</a><a href="#inside-the-folder">Inside the folder</a><a href="#test-the-export-on-another-machine">Test the export on another machine</a><a href="#launch-from-another-folder">Launch from another folder</a><a href="#keep-changes-editable">Keep changes editable</a><a href="#distribution-checks">Distribution checks</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

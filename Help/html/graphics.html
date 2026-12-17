@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Native graphics and Mesa · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html" aria-current="page">Designer</a><a href="../html/runtime.html">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">Designer <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>Get started</h3><a href="../index.html">Gluonix Designer</a><a href="../html/install.html">Install and launch</a><a href="../html/agent.html">Agent access with MCP</a><a href="../html/groups.html">Editor groups and floating tools</a><a href="../html/studio.html">Studio commands and workspace</a><a href="../html/templates.html">Try the Python examples</a><a href="../html/tour.html">Tour the workspace</a><a href="../html/counter.html">Make a counter</a><a href="../html/template-catalog.html">Built-in template catalog</a><h3>Python</h3><a href="../html/template-code.html">Writing a template class</a><h3>Get started</h3><a href="../html/template-library.html">Reusable templates</a><h3>Build screens</h3><a href="../html/appearance.html">Automatic light and dark themes</a><a href="../html/components.html">Components and responsive layouts</a><a href="../html/containers.html">Panes, tabs and command search</a><a href="../html/layout.html">Place, resize and align</a><a href="../html/parent-child.html">Parents, children and duplicate panels</a><a href="../html/inputs.html">Forms and navigation</a><a href="../html/keyboard.html">On-screen keyboards</a><a href="../html/pickers.html">Color, date and time pickers</a><a href="../html/properties.html">Edit properties and images</a><a href="../html/tree.html">Tree rows and tooltips</a><a href="../html/screens.html">Screen navigation</a><a href="../html/events.html">Events and the code editor</a><a href="../html/python-files.html">Python tabs, Find and Replace</a><h3>Project files</h3><a href="../html/compare.html">Compare designs and copy between projects</a><a href="../html/projects.html">Save, reopen and recover</a><h3>Troubleshooting</h3><a href="../html/debug.html">Debug a running project</a><h3>Write Python</h3><a href="../html/development.html">Development tools</a><h3>Get started</h3><a href="../html/graphics.html" aria-current="page">Native graphics and Mesa</a><h3>Project files</h3><a href="../html/trouble.html">Troubleshooting and shortcuts</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>Designer</span> / Get started</div>
+<article><h1>Native graphics and Mesa</h1><p>Only native <strong>Scene</strong> needs OpenGL 3.3 or newer. You can build ordinary interfaces without downloading a graphics pack. The design canvas shows a placeholder. In <strong>Web app</strong>, Scene uses the browser's WebGL 2 support.</p>
+<h2 id="choose-a-renderer">Choose a renderer</h2>
+<p>Open <strong>Studio</strong> with Ctrl+Shift+P, search for <strong>Graphics manager</strong> and choose <strong>Check</strong>. The result describes the renderer available on the Designer host. Selections apply to the next native application or preview you start.</p>
+<p><img alt="Graphics manager showing a successful LLVMpipe check and two cached packs" src="../assets/images/Graphics.png" /></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Automatic</td>
+<td>Try the system OpenGL driver first. If that check fails, try a matching verified Mesa pack.</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>Require the system driver and skip the optional Mesa download.</td>
+</tr>
+<tr>
+<td>Software</td>
+<td>Select the managed Mesa LLVMpipe renderer. It uses the CPU and may be slower on large scenes.</td>
+</tr>
+</tbody>
+</table></div>
+<p>First choose <strong>Studio → Tools &amp; Dependencies</strong> and select <strong>Native Scene</strong> for OpenGL, SciPy and trimesh or <strong>Web Scene</strong> for SciPy and trimesh with WebGL 2. Install in each Python environment where you need the feature. Designer directs unavailable Scene insertion to setup. You can hide unavailable Scene in Preferences. Existing designs keep their Scene data.</p>
+<p>If the system renderer is unavailable, <strong>Download Mesa</strong> installs the matching pack on supported hosts. The Graphics manager preference controls whether native apps offer setup. A missing renderer or missing Scene packages can leave a placeholder. Application code that calls 3D methods needs a working Scene.</p>
+<h2 id="prepare-an-offline-app">Prepare an offline app</h2>
+<p>Use <strong>Export → Offline Mesa</strong>. The choice is independent of the UI and runtime choice. Choose <strong>Both</strong> when the same folder will travel between platforms. Packs stay compressed during transfer. On demand, the app verifies the matching architecture and files before preparing the driver locally.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Download</th>
+<th>Host requirements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>About 67 MB</td>
+<td>Windows x64, 64-bit Python and the system tar.exe with 7-Zip support</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td>About 59 MB</td>
+<td>x86-64 glibc desktop, X11 or XWayland, GLVND with GLX, current X11, XCB, DRM, zstd and C++ runtime libraries</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use the exported requirements file to install Python dependencies first. An offline Mesa pack covers graphics only. Allow space for the archives and unpacked libraries. Linux testing used Debian 13 with X11. The Linux pack targets desktop installations. Minimal containers may lack the desktop libraries. ARM, 32-bit Python and macOS have no managed pack.</p>
+<h2 id="cache-and-updates">Cache and updates</h2>
+<p>Packs are stored in <code>Gluonix/Graphics</code> under your user folder or <code>GLUONIX_HOME/Graphics</code> when set. <strong>Update</strong> fetches the version pinned by the current Gluonix release. <strong>Remove</strong> asks for confirmation and clears the selected cached version. Stop native applications first if files are in use. Exports retain their own files.</p>
+<p>Gluonix checks SHA-256 digests before using downloaded libraries. Windows builds come from <a href="https://github.com/pal1000/mesa-dist-win/releases">mesa-dist-win</a> and Linux builds from <a href="https://anaconda.org/conda-forge/mesa-llvmpipe">conda-forge</a>. Keep the complete Graphics folder, including Sources.txt, license archives, original dependency packages and any accompanying source archives, when sharing an export. Review the licenses for your distribution.</p>
+<p>An existing Windows <code>NATIVE_MESA</code> override or a manually installed <code>Graphics/Mesa</code> under the Python environment takes precedence in Automatic and Software modes. To use managed packs, remove that override before launching. If setup fails, check Designer Output or the app terminal, then retry the download. A failed check leaves system drivers unchanged.</p></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/development.html">←  Development tools</a></div><div><a href="../html/trouble.html">Troubleshooting and shortcuts  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#choose-a-renderer">Choose a renderer</a><a href="#prepare-an-offline-app">Prepare an offline app</a><a href="#cache-and-updates">Cache and updates</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "GluonixDesigner"
+version = "10.1.0"
+dependencies = ["Gluonix==10.1.0", "ruff>=0.10", "psutil>=5.9", 'basedpyright>=1.40.2; platform_machine == "AMD64" or platform_machine == "x86_64" or platform_machine == "aarch64" or platform_machine == "arm64" or platform_machine == "ARM64"']
+description = "Visual Python designer for native desktop and browser applications"
+readme = "Docs/PyPI.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE.md"]
+
+[project.optional-dependencies]
+agent = ["mcp>=1.23,<3"]
+graphics = ["scipy>=1.11", "trimesh>=4", "PyOpenGL>=3.1"]
+webscene = ["scipy>=1.11", "trimesh>=4"]
+build = ["PyInstaller>=6", "cx-Freeze>=7"]
+compile = ["Cython>=3.1", "setuptools>=77"]
+optimize = ["PyCeler>=0.5; python_version >= '3.11'", "Cython>=3.1", "setuptools>=77"]
+quality = ["bandit>=1.8"]
+all = ["mcp>=1.23,<3", "scipy>=1.11", "trimesh>=4", "PyOpenGL>=3.1", "PyInstaller>=6", "cx-Freeze>=7", "Cython>=3.1", "setuptools>=77", "PyCeler>=0.5; python_version >= '3.11'", "bandit>=1.8"]
+
+[project.urls]
+Homepage = "https://github.com/nucleonautomation/Gluonix"
+Repository = "https://github.com/nucleonautomation/Gluonix"
+Documentation = "https://github.com/nucleonautomation/Gluonix/blob/main/Docs/README.md"
+Examples = "https://github.com/nucleonautomation/Gluonix/tree/main/Program"
+Changelog = "https://github.com/nucleonautomation/Gluonix/blob/main/CHANGELOG.md"
+Issues = "https://github.com/nucleonautomation/Gluonix/issues"
+Runtime = "https://pypi.org/project/Gluonix/"
+
+[project.scripts]
+GluonixDesigner = "GluonixDesigner:Main"
+GluonixAgent = "GluonixDesigner:Agent"
+
+[tool.setuptools]
+include-package-data = false
+packages = [
+    "GluonixDesigner", "GluonixDesigner._source", "GluonixDesigner._source.App"
+]
+
+[tool.setuptools.package-dir]
+"GluonixDesigner" = "App/Launcher"
+"GluonixDesigner._source" = "."
+
+[tool.setuptools.package-data]
+"GluonixDesigner._source.App" = ["Icon.ico"]
+"GluonixDesigner._source" = [
+    "Lib/L_Deletion.py", "Lib/L_Imports.py", "Lib/L_Legacy.py", "Lib/L_Legacy_Code.py", "Lib/L_Legacy_Editor.py", "Lib/L_Legacy_Player.py", "Lib/L_Legacy_Startup.py", "Lib/L_Live.py", "Lib/L_Patterns.py", "Lib/L_Preview.py", "Lib/L_Template_Library.py", "Lib/L_Transfer.py", "Lib/L_Widget_API.py",
+    "requirements.txt", "LICENSE.md", ".gitignore", ".gitattributes", "Docs/Notes.json",
+    "Program/*/Main.py", "Program/*/Screens/*.py", "Program/Photo_Studio/Assets/Desk.png",
+    "Program/Fieldwork/Scripts/*.py", "Program/Fieldwork/README.md",
+    "Help/index.html", "Help/html/*.html", "Help/assets/*.js", "Help/assets/*.css", "Help/assets/images/*.png"
+]

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edit properties and images · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html" aria-current="page">Designer</a><a href="../html/runtime.html">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">Designer <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>Get started</h3><a href="../index.html">Gluonix Designer</a><a href="../html/install.html">Install and launch</a><a href="../html/agent.html">Agent access with MCP</a><a href="../html/groups.html">Editor groups and floating tools</a><a href="../html/studio.html">Studio commands and workspace</a><a href="../html/templates.html">Try the Python examples</a><a href="../html/tour.html">Tour the workspace</a><a href="../html/counter.html">Make a counter</a><a href="../html/template-catalog.html">Built-in template catalog</a><h3>Python</h3><a href="../html/template-code.html">Writing a template class</a><h3>Get started</h3><a href="../html/template-library.html">Reusable templates</a><h3>Build screens</h3><a href="../html/appearance.html">Automatic light and dark themes</a><a href="../html/components.html">Components and responsive layouts</a><a href="../html/containers.html">Panes, tabs and command search</a><a href="../html/layout.html">Place, resize and align</a><a href="../html/parent-child.html">Parents, children and duplicate panels</a><a href="../html/inputs.html">Forms and navigation</a><a href="../html/keyboard.html">On-screen keyboards</a><a href="../html/pickers.html">Color, date and time pickers</a><a href="../html/properties.html" aria-current="page">Edit properties and images</a><a href="../html/tree.html">Tree rows and tooltips</a><a href="../html/screens.html">Screen navigation</a><a href="../html/events.html">Events and the code editor</a><a href="../html/python-files.html">Python tabs, Find and Replace</a><h3>Project files</h3><a href="../html/compare.html">Compare designs and copy between projects</a><a href="../html/projects.html">Save, reopen and recover</a><h3>Troubleshooting</h3><a href="../html/debug.html">Debug a running project</a><h3>Write Python</h3><a href="../html/development.html">Development tools</a><h3>Get started</h3><a href="../html/graphics.html">Native graphics and Mesa</a><h3>Project files</h3><a href="../html/trouble.html">Troubleshooting and shortcuts</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>Designer</span> / Build screens</div>
+<article><h1>Edit properties and images</h1><p>Select a widget in Explorer to see its properties. Roll the mouse wheel over a label or field, or drag the scrollbar to move through the list. The Properties and Events tabs stay visible. In Properties, <strong>Apply changes</strong> stays at the bottom while you scroll.</p>
+<p>Use <strong>Tab</strong> for the next property and <strong>Shift+Tab</strong> for the previous one. The list scrolls to keep the focused field in view. Tab on the last field returns to the first. Shift+Tab on the first goes to the last. Press <strong>Space</strong> on a focused True or False button to toggle it. Moving between fields keeps your typed edits until you apply them.</p>
+<p>Click a color swatch to open the spectrum and hex field. The <a href="../html/pickers.html">picker fields</a> also have a Pick button or swatch beside Value.</p>
+<p>For a Tree, see <a href="../html/tree.html">Tree rows and tooltips</a> to display a hint for each item and reload branches from Python.</p>
+<h2 id="change-a-value">Change a value</h2>
+<p>Enter text and press Enter or <strong>Apply changes</strong> before switching selection. Read Output if validation fails. Toggle a Boolean property using its True or False button. Fields such as Align, Font Weight and Mode have a small cycling arrow.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>How to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>A Python identifier unique under this parent. Use <code>Submit</code> or <code>EmailAddress</code>.</td>
+</tr>
+<tr>
+<td>Value or Text</td>
+<td>The initial contents or caption. Rename the caption without changing Python references.</td>
+</tr>
+<tr>
+<td>Background, Foreground</td>
+<td>Use the swatch or enter a six-digit color such as <code>#5146DE</code>.</td>
+</tr>
+<tr>
+<td>Width, Height</td>
+<td>Whole pixels between 1 and 8192.</td>
+</tr>
+<tr>
+<td>Font Size</td>
+<td>Whole number between 1 and 200 where supported.</td>
+</tr>
+<tr>
+<td>Choices</td>
+<td>Comma-separated entries for List and Select.</td>
+</tr>
+<tr>
+<td>Progress</td>
+<td>A value from 0 to 100 for Bar.</td>
+</tr>
+<tr>
+<td>Display, Disable</td>
+<td>The artboard keeps controls visible and selectable. Check their runtime state with Run.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="include-an-image">Include an image</h2>
+<ol>
+<li>Insert Image, Compound, Dynamic or Editor.</li>
+<li>Choose <strong>Pick</strong> next to Path. Select an image supported by Pillow.</li>
+<li>Designer copies the file into Assets and sets a relative path. Use <strong>Apply changes</strong> if you typed a path manually.</li>
+<li>Save and export. Confirm the exported assets directory contains the image.</li>
+</ol>
+<p>A browser file picker transfers the image to the local Python host. If a file is missing, pick it again. For an image assigned from your own Python logic, include the file in your deployment yourself.</p>
+<h2 id="change-the-python-name">Change the Python name</h2>
+<p>Changing Name is different from editing visible text. Designer can update common Python references, but computed names need review. <a href="../html/renaming.html">See what a rename updates</a>.</p></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/pickers.html">←  Color, date and time pickers</a></div><div><a href="../html/tree.html">Tree rows and tooltips  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#change-a-value">Change a value</a><a href="#include-an-image">Include an image</a><a href="#change-the-python-name">Change the Python name</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

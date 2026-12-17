@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tree rows and tooltips · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html" aria-current="page">Designer</a><a href="../html/runtime.html">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">Designer <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>Get started</h3><a href="../index.html">Gluonix Designer</a><a href="../html/install.html">Install and launch</a><a href="../html/agent.html">Agent access with MCP</a><a href="../html/groups.html">Editor groups and floating tools</a><a href="../html/studio.html">Studio commands and workspace</a><a href="../html/templates.html">Try the Python examples</a><a href="../html/tour.html">Tour the workspace</a><a href="../html/counter.html">Make a counter</a><a href="../html/template-catalog.html">Built-in template catalog</a><h3>Python</h3><a href="../html/template-code.html">Writing a template class</a><h3>Get started</h3><a href="../html/template-library.html">Reusable templates</a><h3>Build screens</h3><a href="../html/appearance.html">Automatic light and dark themes</a><a href="../html/components.html">Components and responsive layouts</a><a href="../html/containers.html">Panes, tabs and command search</a><a href="../html/layout.html">Place, resize and align</a><a href="../html/parent-child.html">Parents, children and duplicate panels</a><a href="../html/inputs.html">Forms and navigation</a><a href="../html/keyboard.html">On-screen keyboards</a><a href="../html/pickers.html">Color, date and time pickers</a><a href="../html/properties.html">Edit properties and images</a><a href="../html/tree.html" aria-current="page">Tree rows and tooltips</a><a href="../html/screens.html">Screen navigation</a><a href="../html/events.html">Events and the code editor</a><a href="../html/python-files.html">Python tabs, Find and Replace</a><h3>Project files</h3><a href="../html/compare.html">Compare designs and copy between projects</a><a href="../html/projects.html">Save, reopen and recover</a><h3>Troubleshooting</h3><a href="../html/debug.html">Debug a running project</a><h3>Write Python</h3><a href="../html/development.html">Development tools</a><h3>Get started</h3><a href="../html/graphics.html">Native graphics and Mesa</a><h3>Project files</h3><a href="../html/trouble.html">Troubleshooting and shortcuts</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>Designer</span> / Build screens</div>
+<article><h1>Tree rows and tooltips</h1><p>Add a <strong>Tree</strong> from <strong>Data</strong> in the Toolbox. Name it <strong>Files</strong>. Turn on <strong>Node Tooltip</strong> in Properties to show each row's full name and description. Set <strong>Tooltip Delay</strong> in seconds. Choose <strong>Tooltip On Click</strong> to also show a hint when a user clicks a row.</p>
+<p><img alt="The Notes row showing its name and description" src="../assets/images/TreeHint.png" /></p>
+<h2 id="fill-a-tree-from-python">Fill a tree from Python</h2>
+<p>This example uses a screen named Main. Place the code in Main.py. If you already have an On_Ready function, add the statements inside it.</p>
+<pre><code class="language-python">def On_Ready(Root):
+    Files = Root.Main.Files
+    Parent = Files.Add(&quot;Documents&quot;, Tooltip=&quot;Browse project files&quot;)
+    Files.Add(&quot;Notes&quot;, Parent=Parent, Description=&quot;Today&quot;)
+    Files.Add(&quot;Archive&quot;, Tooltip=&quot;&quot;)
+    Files.Expand(Parent)
+</code></pre>
+<p>Hover over Documents to see the custom message. Move to Notes to see the automatic label and description. Archive has an empty hint, so it stays quiet. Each call to Add returns an ID. Use that ID to address a specific row even if two labels are identical.</p>
+<h2 id="change-a-hint">Change a hint</h2>
+<p>Use <strong>Tooltip</strong> on Add or Edit for one row. Set <strong>Node_Tooltip=True</strong> on the tree for automatic hints. Both are optional. A string in the tree's <strong>Tooltip</strong> setting supplies a fallback when automatic hints are off. Use <strong>Tooltip_Max_Width</strong> to control wrapping. Very long hints end with an ellipsis when space runs out. The full text stays in the tree.</p>
+<pre><code class="language-python">Files.Edit(ID=Parent, Tooltip=&quot;Open documents&quot;)
+Files.Edit(ID=Parent, Tooltip=False)
+</code></pre>
+<p>The second call restores the default hint for this row. To suppress it entirely use Tooltip="". Tooltips follow a row through export, import and undo.</p>
+<h2 id="clear-or-reload">Clear or reload</h2>
+<p>Use <strong>Remove(Parent)</strong> to delete one branch with its descendants. <strong>Remove_All()</strong> clears every root, including collapsed branches, and resets selection and scrolling. Older scripts can use <strong>RemoveAll()</strong>. Both names call the same method. <strong>Clear()</strong> is also supported.</p>
+<pre><code class="language-python">Files.Remove_All()
+Files.Undo()
+Files.Redo()
+</code></pre>
+<p>With history enabled, one Undo restores the previous tree after clearing it. Repeating a clear on an empty tree leaves that undo step intact. To reload without taking a snapshot use <strong>Remove_All(Push=False)</strong>. Tags are retained so the next set of rows can reuse their styles.</p>
+<p>See the <a href="../html/ui-tree.html">Tree SDK reference</a> for all methods and style settings.</p></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/properties.html">←  Edit properties and images</a></div><div><a href="../html/screens.html">Screen navigation  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#fill-a-tree-from-python">Fill a tree from Python</a><a href="#change-a-hint">Change a hint</a><a href="#clear-or-reload">Clear or reload</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

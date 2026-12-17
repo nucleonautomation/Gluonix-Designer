@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build directly with UI · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html">Designer</a><a href="../html/runtime.html">Runtime</a><a href="../html/direct.html" aria-current="page">Python UI</a><a href="../html/reference.html">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">Python UI <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>Start in Python</h3><a href="../html/direct.html" aria-current="page">Build directly with UI</a><a href="../html/direct-layout.html">Layout and configuration</a><a href="../html/workspace.html">Shared layout widgets in Python</a><h3>Callbacks</h3><a href="../html/bind.html">Input, events and timers</a><h3>Backends</h3><a href="../html/backends.html">Native windows and browser tabs</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>Python UI</span> / Start in Python</div>
+<article><h1>Build directly with UI</h1><p>Use UI directly when you want to write the whole interface in Python. Designer is optional. Both approaches use the same UI classes.</p>
+<h2 id="make-the-package-available">Make the package available</h2>
+<p>After <a href="../html/install.html">installing Gluonix</a>, use <code>from Gluonix import UI</code> in your own scripts. To work directly from source, copy the entire <code>UI</code> directory beside your script. Keep the folder name UI. Install the dependencies from requirements.txt. To try a ready-made example from the repository root use one of these commands.</p>
+<pre><code class="language-powershell">python -B Program/Counter.py --base TK
+python -B Program/Counter.py --base WB
+</code></pre>
+<h2 id="create-a-complete-application">Create a complete application</h2>
+<p>Save this as counter.py and run it with the Python environment where you installed Gluonix. If you copied the UI folder beside your script, change the import to <code>import UI</code>. Relative image and icon paths such as <code>Assets/logo.png</code> are looked up beside the entry script. For your own file reads use <code>Path(__file__).resolve().parent</code> from pathlib. To switch to the browser, change Base to WB and start the script in a fresh process. Open the address printed in the terminal.</p>
+<pre><code class="language-python">from Gluonix import UI
+Root = UI.GUI(Base='TK', Title='Counter', Width=360, Height=230, IP='127.0.0.1', Port=17792, HTTPS=False)
+
+def _Build():
+    Count = 0
+    Label = UI.Label(Root, Left=60, Top=30, Width=230, Height=46, Value='0', Font_Size=22).Create()
+    Button = UI.Button(Root, Left=60, Top=98, Width=230, Height=48, Value='Add one', Background='#5146DE', Foreground='#FFFFFF').Create()
+
+    def _Increment(Event):
+        nonlocal Count
+        Count += 1
+        Label.Set(str(Count))
+    Button.Bind(On_Click=_Increment)
+Root.Page(_Build)
+Root.Start()
+</code></pre>
+<h2 id="follow-the-window-theme">Follow the window theme</h2>
+<p>Set <code>Theme_Mode="Auto"</code> on a direct UI window to follow the desktop or each browser's preference. Omit the option to keep the original widget defaults. A theme change updates existing controls. You can keep the same editor, text and selection while the colors change.</p>
+<pre><code class="language-python">from Gluonix import UI
+
+Root = UI.GUI(Base=&quot;TK&quot;, Title=&quot;Colors&quot;, Width=380, Height=200, Theme_Mode=&quot;Auto&quot;)
+
+def _Build():
+    UI.Entry(Root, Left=20, Top=25, Width=310, Height=36, Value=&quot;Keep this text&quot;).Create()
+    Button = UI.Button(Root, Left=20, Top=85, Width=160, Height=38, Value=&quot;Switch theme&quot;,
+                       Theme_Tokens={&quot;Background&quot;:&quot;Primary&quot;}, Foreground=&quot;#FFFFFF&quot;).Create()
+    Button.Bind(On_Click=lambda Event: Root.Set_Theme(&quot;Light&quot; if Root.Inspect()[&quot;Theme&quot;]==&quot;Dark&quot; else &quot;Dark&quot;))
+
+Root.Page(_Build)
+Root.Start()
+</code></pre>
+<p>Use <code>Root.Set_Theme("Auto")</code> to follow the system again. <code>Root.Inspect()["Theme_Mode"]</code> reports the requested mode and <code>Root.Inspect()["Theme"]</code> reports the resolved palette. Read individual colors through <code>Root.Theme.Primary</code> or <code>Root.Theme.Background</code>.</p>
+<p>A color you supply to a control stays fixed unless you bind that property with <code>Theme_Tokens</code>. Set <code>Theme_Defaults=False</code> to change only bound colors. Pass <code>Theme_Palettes</code> as a dictionary of palette names mapped to color dictionaries. Include <code>Background</code>, <code>Surface</code>, <code>Foreground</code>, <code>Primary</code> and every token you reference. Automatic mode needs both Light and Dark. A custom palette named Auto keeps its own meaning.</p>
+<p>Pass <code>On_Ready=Handler</code> for work after the page is built or <code>On_Theme_Change=Handler</code> to repaint custom artwork on a palette change. Both callbacks receive the current GUI. A first dark palette can resolve before the page is built, so create controls in the page function.</p>
+<h2 id="compare-the-two-workflows">Compare the two workflows</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Designer project</th>
+<th>Direct UI script</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create widgets</td>
+<td>Drag from Toolbox</td>
+<td>Call UI.Label, UI.Button and Create</td>
+</tr>
+<tr>
+<td>Access a widget</td>
+<td>Root.Main.Count</td>
+<td>A local variable or a named child</td>
+</tr>
+<tr>
+<td>Handle a click</td>
+<td>Function taking Root, Widget and Event</td>
+<td>Function passed to Bind, normally taking event</td>
+</tr>
+<tr>
+<td>Keep local state</td>
+<td>Root.State</td>
+<td>Variables inside build or an instance created there</td>
+</tr>
+<tr>
+<td>Start the loop</td>
+<td>Run or the exported Main.py</td>
+<td>Root.Start()</td>
+</tr>
+</tbody>
+</table></div>
+<p>Choose <a href="../html/ui-gui.html">GUI</a> to see backend-specific configuration and methods. Every class page has an example with a complete Python window.</p>
+<h2 id="name-children-in-python">Name children in Python</h2>
+<p>Inside your UI window setup function, give a frame and its entry a Name. Names register on the immediate parent. A second frame may also contain an Email entry.</p>
+<pre><code class="language-python">def Build_Form(Root):
+    Form = UI.Frame(Root, Name=&quot;Form&quot;, Width=300, Height=140).Create()
+    UI.Entry(Form, Name=&quot;Email&quot;, Width=220, Height=32).Create()
+    Root.Form.Email.Set(&quot;user@example.com&quot;)
+    Root.Form.Email.Config(Name=&quot;Address&quot;)
+    return Root.Form.Address.Get()
+</code></pre>
+<p>For standard controls, Name, Parent, Children, Root and Path provide navigation. Some direct UI classes already use those names for methods, such as Tree.Parent and Compound.Path. In a Designer callback use Widget.Control to access those underlying methods.</p></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/export.html">←  Export and distribute</a></div><div><a href="../html/direct-layout.html">Layout and configuration  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#make-the-package-available">Make the package available</a><a href="#create-a-complete-application">Create a complete application</a><a href="#follow-the-window-theme">Follow the window theme</a><a href="#compare-the-two-workflows">Compare the two workflows</a><a href="#name-children-in-python">Name children in Python</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare designs and copy between projects · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html" aria-current="page">Designer</a><a href="../html/runtime.html">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">Designer <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>Get started</h3><a href="../index.html">Gluonix Designer</a><a href="../html/install.html">Install and launch</a><a href="../html/agent.html">Agent access with MCP</a><a href="../html/groups.html">Editor groups and floating tools</a><a href="../html/studio.html">Studio commands and workspace</a><a href="../html/templates.html">Try the Python examples</a><a href="../html/tour.html">Tour the workspace</a><a href="../html/counter.html">Make a counter</a><a href="../html/template-catalog.html">Built-in template catalog</a><h3>Python</h3><a href="../html/template-code.html">Writing a template class</a><h3>Get started</h3><a href="../html/template-library.html">Reusable templates</a><h3>Build screens</h3><a href="../html/appearance.html">Automatic light and dark themes</a><a href="../html/components.html">Components and responsive layouts</a><a href="../html/containers.html">Panes, tabs and command search</a><a href="../html/layout.html">Place, resize and align</a><a href="../html/parent-child.html">Parents, children and duplicate panels</a><a href="../html/inputs.html">Forms and navigation</a><a href="../html/keyboard.html">On-screen keyboards</a><a href="../html/pickers.html">Color, date and time pickers</a><a href="../html/properties.html">Edit properties and images</a><a href="../html/tree.html">Tree rows and tooltips</a><a href="../html/screens.html">Screen navigation</a><a href="../html/events.html">Events and the code editor</a><a href="../html/python-files.html">Python tabs, Find and Replace</a><h3>Project files</h3><a href="../html/compare.html" aria-current="page">Compare designs and copy between projects</a><a href="../html/projects.html">Save, reopen and recover</a><h3>Troubleshooting</h3><a href="../html/debug.html">Debug a running project</a><h3>Write Python</h3><a href="../html/development.html">Development tools</a><h3>Get started</h3><a href="../html/graphics.html">Native graphics and Mesa</a><h3>Project files</h3><a href="../html/trouble.html">Troubleshooting and shortcuts</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>Designer</span> / Project files</div>
+<article><h1>Compare designs and copy between projects</h1><p>Keep several projects open in one window. Each project has its own screens, Python files, selections, zoom, undo history and recovery copy. Choose <strong>Compare</strong> to see two screens together.</p>
+<p><img alt="Three projects open above the screen tabs" src="../assets/images/project-tabs.png" /></p>
+<h2 id="open-several-projects">Open several projects</h2>
+<ol>
+<li>Choose <strong>Open</strong>. Click a row to select it. Choose <strong>Open</strong>, press Enter or double-click to open it. Repeat to add another tab. <strong>New</strong> also creates a tab. Existing tabs stay open.</li>
+<li>In Native Designer, choose <strong>Browse files</strong> to select several Main.py files from your projects. In Web Designer, <strong>Import folder</strong> uploads the selected folder to the host and opens a project or its immediate project subfolders as unsaved copies. Include referenced images in <code>Assets</code>. Choose a folder containing only the files you intend to upload.</li>
+<li>Click a project in the top bar. The number beside the tabs opens a list with paths, including tabs hidden in smaller windows. Choose a screen in the row above the design area. Returning to a screen restores its selection and view.</li>
+<li>A dot indicates an unsaved project. <strong>Save</strong> applies to the active tab. Click <strong>×</strong> on a tab or beside a row in the project list. You can also select a row and choose <strong>Close project</strong> without switching projects. Choose <strong>Keep open</strong> to return and save before closing. <strong>Discard changes</strong> removes that tab’s recovery copy.</li>
+</ol>
+<p>Opening an already open file returns to its tab. If the file changed outside Designer and the tab has no edits, opening it again reloads the file. For a conflict, use <a href="../html/projects.html">Save as</a> to keep a separate copy. The preview process is shared across tabs. Stop it before running another project.</p>
+<h2 id="compare-two-screens">Compare two screens</h2>
+<p>Choose <strong>Compare</strong> on the design toolbar. Select the <strong>Source</strong> on the left and the <strong>Target</strong> on the right. Choose any screen from an open tab, including another screen in the same project. <strong>Swap</strong> changes the direction. The active project's saved copy is available as a read-only source when a baseline exists.</p>
+<p><img alt="Compare the Camera panels design with Studio monitor and select the missing second camera" src="../assets/images/compare-design.png" /></p>
+<p>The table matches controls by their path within each screen. For example, <code>Camera_1.Start</code> and <code>Camera_2.Start</code> are separate controls. <strong>Changes only</strong> hides equal rows. The property counter cycles through changed values, including event names. Use the page arrows or mouse wheel to see additional rows. Renaming or moving a control to a different parent changes the path and may show two separate rows.</p>
+<h2 id="choose-what-to-transfer">Choose what to transfer</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What happens in the target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Copy selected</strong></td>
+<td>Click source controls or their table rows to select several. A selected frame brings all its children. A matching parent frame receives the copy when available. Otherwise the control goes on the screen. A duplicate sibling gets a new name.</td>
+</tr>
+<tr>
+<td><strong>Apply properties</strong></td>
+<td>Select controls with matching paths and types. Replace all their properties, including position and size. The target keeps its IDs, events and children.</td>
+</tr>
+<tr>
+<td><strong>Copy screen</strong></td>
+<td>Add a separate screen with the complete layout and fresh IDs. An existing screen with the same name stays intact.</td>
+</tr>
+<tr>
+<td><strong>Copy</strong> and <strong>Paste</strong></td>
+<td>For a quick transfer outside Compare, select controls, click Copy, switch project tabs, select a destination frame or the screen and click Paste.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The receiving project becomes active. Use <strong>Undo</strong> to reverse the transfer in one step or <strong>Redo</strong> to restore it. Save after you have reviewed the result. You can repeat the process with different sources. Assets copied into a project folder remain on disk after Undo so other controls can still use them.</p>
+<h2 id="review-python">Review Python</h2>
+<p>Choose <strong>Python</strong> in Compare, select a filename and use <strong>Changes only</strong> to isolate edits. <strong>Copy as new file</strong> adds an editable Python tab to the target. Filename conflicts receive a numeric suffix. All Python files run in the same namespace. Review duplicate definitions and startup code before running.</p>
+<p><img alt="Compare two versions of the same Python handler" src="../assets/images/compare-python.png" /></p>
+<p>When copying controls between projects, Designer brings over ordinary bound functions and directly called helper functions. It renames conflicting functions and adjusts explicit control paths where possible. A missing handler is disconnected and reported in Output. Check imports, globals, decorators, dynamic references, startup hooks and dependencies outside the selection. Copies inside one project share the existing functions. Prefer <a href="../html/parent-child.html">handlers using Widget.Parent</a> when a panel needs to work in several places.</p>
+<p>Opening, comparing and copying do not run project Python. Only run trusted projects. Check both targets before distributing a merged design.</p></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/python-files.html">←  Python tabs, Find and Replace</a></div><div><a href="../html/projects.html">Save, reopen and recover  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#open-several-projects">Open several projects</a><a href="#compare-two-screens">Compare two screens</a><a href="#choose-what-to-transfer">Choose what to transfer</a><a href="#review-python">Review Python</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>

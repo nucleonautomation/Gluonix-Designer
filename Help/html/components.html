@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Components and responsive layouts · Gluonix 10.1.0</title>
+<link rel="stylesheet" href="../assets/Manual.css">
+<script defer src="../assets/Search.js"></script>
+<script defer src="../assets/Manual.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to article</a>
+<header>
+<div class="bar">
+<button id="browse" aria-expanded="false" aria-controls="tree">☰ Browse</button>
+<a class="brand" href="../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7168fc"/><path d="M23 10a9 9 0 1 0 1 11v-5h-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Gluonix <span>Docs</span><small>10.1.0</small></a>
+<div class="search"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></g></svg><input id="query" type="search" autocomplete="off" placeholder="Search documentation" aria-label="Search all help" aria-controls="results"><kbd>/</kbd><div id="results" hidden></div></div>
+<button id="theme" aria-label="Change color theme" title="Change color theme">◐</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html" aria-current="page">Designer</a><a href="../html/runtime.html">Runtime</a><a href="../html/direct.html">Python UI</a><a href="../html/reference.html">UI reference</a></nav>
+</header>
+<div id="shade" hidden></div>
+<div class="layout">
+<aside id="tree"><div class="title">Designer <button id="close" aria-label="Close navigation">×</button></div>
+<input id="filter" type="search" placeholder="Filter this section" aria-label="Filter this section">
+<nav id="topics" aria-label="Topics"><h3>Get started</h3><a href="../index.html">Gluonix Designer</a><a href="../html/install.html">Install and launch</a><a href="../html/agent.html">Agent access with MCP</a><a href="../html/groups.html">Editor groups and floating tools</a><a href="../html/studio.html">Studio commands and workspace</a><a href="../html/templates.html">Try the Python examples</a><a href="../html/tour.html">Tour the workspace</a><a href="../html/counter.html">Make a counter</a><a href="../html/template-catalog.html">Built-in template catalog</a><h3>Python</h3><a href="../html/template-code.html">Writing a template class</a><h3>Get started</h3><a href="../html/template-library.html">Reusable templates</a><h3>Build screens</h3><a href="../html/appearance.html">Automatic light and dark themes</a><a href="../html/components.html" aria-current="page">Components and responsive layouts</a><a href="../html/containers.html">Panes, tabs and command search</a><a href="../html/layout.html">Place, resize and align</a><a href="../html/parent-child.html">Parents, children and duplicate panels</a><a href="../html/inputs.html">Forms and navigation</a><a href="../html/keyboard.html">On-screen keyboards</a><a href="../html/pickers.html">Color, date and time pickers</a><a href="../html/properties.html">Edit properties and images</a><a href="../html/tree.html">Tree rows and tooltips</a><a href="../html/screens.html">Screen navigation</a><a href="../html/events.html">Events and the code editor</a><a href="../html/python-files.html">Python tabs, Find and Replace</a><h3>Project files</h3><a href="../html/compare.html">Compare designs and copy between projects</a><a href="../html/projects.html">Save, reopen and recover</a><h3>Troubleshooting</h3><a href="../html/debug.html">Debug a running project</a><h3>Write Python</h3><a href="../html/development.html">Development tools</a><h3>Get started</h3><a href="../html/graphics.html">Native graphics and Mesa</a><h3>Project files</h3><a href="../html/trouble.html">Troubleshooting and shortcuts</a></nav></aside>
+<main id="content"><div class="crumb"><a href="../index.html">Home</a> / <span>Designer</span> / Build screens</div>
+<article><h1>Components and responsive layouts</h1><p>Select a frame containing a label and a button. Open <strong>Studio +</strong>, choose <strong>Components</strong> and select <strong>Create from selected frame</strong>. Give it a Python name such as <code>Order_Card</code>.</p>
+<h2 id="reuse-a-frame">Reuse a frame</h2>
+<ol>
+<li>Select <strong>Components</strong> and <strong>Insert Order_Card</strong>. Move the new frame beside the first.</li>
+<li>Change a child label. Every linked copy receives the edit. The containing frame keeps its own position and name.</li>
+<li>Access each child through its own parent. Inside a shared click handler use <code>Widget.Parent</code> to find the current instance. The running copies hold independent values.</li>
+<li>Choose <strong>Detach selected frame</strong> before customizing only one copy. Detach inner components before creating a larger component.</li>
+</ol>
+<p>Keep the definition in <code>Components/Order_Card.py</code> with the project. The screen file stores instance identities. Component Python runs once in the common project namespace. A shared definition does not create a separate Python module for every instance.</p>
+<h2 id="arrange-controls">Arrange controls</h2>
+<p>Ctrl-click or Shift-click siblings to select them. Apply a common property to update the selected controls that support it. Drag an Explorer row onto another frame or the screen to reparent it. Literal paths starting at <code>Root</code>, <code>App</code> or <code>app</code> are updated on a move. Check dynamic lookups and variables that refer to the old parent yourself.</p>
+<p>Use <strong>Arrange selection</strong> to group, ungroup, move a branch to the front or back, distribute at least three siblings, zoom, lock movement or hide controls. Pink guides mark matching edges and centers as you drag. Lock and hide affect your editing session. Use <strong>Unlock all</strong> and <strong>Show all</strong> to clear them.</p>
+<h2 id="move-a-design-between-projects">Move a design between projects</h2>
+<ul>
+<li><strong>Frame library</strong> saves a selected frame under <code>Library</code> in the projects folder. Insert an independent copy from that menu in a different project.</li>
+<li>For a second window using the same projects folder, select controls and choose <strong>Copy to another window</strong>. Copy the key and choose <strong>Paste from another window</strong> in the destination. The key works for 15 minutes. Transfers stay under private Temp until cleared.</li>
+<li>Use <a href="../html/compare.html">Compare</a> for side-by-side review. Cross-project copies use independent controls and resolved colors. Review copied handlers for imports, application state and references outside the selection.</li>
+<li>Choose <strong>Assets</strong> to find tracked image references, duplicates, missing files and files without a tracked use. Click a usage to select the control. Replacing an image updates visual references. Python-only paths may still need editing.</li>
+</ul>
+<h2 id="resize-controls-with-the-window">Resize controls with the window</h2>
+<p>Controls keep their design size by default. Choose <strong>Studio +</strong> and <strong>Responsive layout</strong> to change how a widget or container follows its parent. The dialog shows the current rule. For a group it shows the selection count and either the shared rule or <strong>Mixed settings</strong>.</p>
+<ol>
+<li>Ctrl-click siblings or hold Ctrl and drag a selection rectangle around them in the same container or pane.</li>
+<li>Choose <strong>Studio +</strong>, <strong>Responsive layout</strong>, then a preset in <strong>Size and position</strong>. For a row, column, grid or <strong>Custom layout</strong>, open <strong>Flow and custom rules</strong>. One choice applies to every selected item. <strong>Undo</strong> reverses that change for the group.</li>
+<li>Choose <strong>Studio +</strong> and <strong>Preview size</strong>. Compare <strong>Laptop</strong> and <strong>Mobile</strong>, then choose <strong>Design size</strong> to resume editing. Run the app and drag a window edge to check intermediate sizes.</li>
+</ol>
+<p><img alt="Size and position presets for a selected frame" src="../assets/images/responsive_selection.png" /></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Choose</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stretch width</td>
+<td>Keeps the left and right margins. Height stays the same.</td>
+</tr>
+<tr>
+<td>Stretch both</td>
+<td>Keeps all four margins as the parent changes size.</td>
+</tr>
+<tr>
+<td>Bottom right</td>
+<td>Keeps the bottom and right margins while the item stays the same size.</td>
+</tr>
+<tr>
+<td>Scale proportionally</td>
+<td>Sets the width to half the parent and preserves the item's aspect ratio.</td>
+</tr>
+<tr>
+<td>Half to full</td>
+<td>Starts at the left edge with half the available width. At 600 pixels or less it fills the width.</td>
+</tr>
+<tr>
+<td>Row, Column or Grid</td>
+<td>Arranges selected siblings together. Grid switches from two columns to one at 600 pixels or less.</td>
+</tr>
+<tr>
+<td>Fixed</td>
+<td>Keeps the design geometry even when a parent supplies a different rule.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="make-children-follow-a-container">Make children follow a container</h2>
+<p>Select a Frame, Splitter, Dock, Tabs or Accordion. First choose <strong>Responsive layout</strong> and set how the container itself resizes. Then open <strong>Studio +</strong> and <strong>Child layout</strong>. You can also reach it from <strong>Responsive layout</strong> under <strong>Flow and custom rules</strong>. Choose <strong>Arrange</strong> for a row, column or grid. Open <strong>Defaults and overrides</strong> to reset rules. With several containers selected, this choice applies to each of them. In a mixed selection, Child layout acts only on the containers.</p>
+<p><img alt="Child layout inheritance and scaling options for a frame" src="../assets/images/child_layout.png" /></p>
+<p>Try a frame named <strong>Outer</strong> with another frame <strong>Inner</strong> inside it and a button inside <strong>Inner</strong>.</p>
+<ol>
+<li>Give <strong>Outer</strong> the <strong>Stretch width</strong> rule. Initially, <strong>Inner</strong> and its button keep their own sizes.</li>
+<li>Select <strong>Outer</strong>, choose <strong>Child layout</strong> and <strong>Direct children inherit</strong>. Make the window 100 pixels wider. <strong>Inner</strong> gains 100 pixels. The button keeps its design width.</li>
+<li>Switch to <strong>All descendants inherit</strong>. Now both <strong>Inner</strong> and the button gain 100 pixels. Changing the rule on <strong>Outer</strong> updates the branch, including controls added later.</li>
+<li>For a different result, choose <strong>Scale all descendants</strong>. Doubling the width of <strong>Outer</strong> doubles horizontal positions and widths at each level. Vertical positions and heights follow the height ratio. <strong>Scale direct children</strong> stops after one level. Font sizes stay unchanged.</li>
+</ol>
+<p>Inheritance uses the same rule at each level. Percentages and breakpoints use the immediate container or named pane. A 50% rule inside a frame that is itself 50% wide produces a child one quarter of the outer width. Stretching side-by-side controls can make them overlap. To arrange direct children together, choose <strong>Row</strong>, <strong>Column</strong> or <strong>Grid</strong> in <strong>Child layout</strong>.</p>
+<h2 id="keep-or-reset-exceptions">Keep or reset exceptions</h2>
+<p>A child's own responsive rule takes priority. For example, choose <strong>Fixed</strong> for a button that should stay the same size. A local rule affects that item alone. An <strong>All descendants inherit</strong> setting continues below it until a nested container specifies its own child layout.</p>
+<ul>
+<li>To reset selected controls, choose <strong>Responsive layout</strong> and <strong>Use inherited layout</strong>. Without a parent rule they return to fixed geometry.</li>
+<li>To reset one level, choose <strong>Child layout</strong> and <strong>Clear direct overrides</strong>. This keeps nested containers' child settings.</li>
+<li>To reset the entire branch, choose <strong>Clear all descendant overrides</strong>. It removes local rules and nested child settings below the selected containers. The selected containers keep their own settings. These reset actions appear when there are overrides to clear. Use <strong>Undo</strong> to restore them.</li>
+<li>Choose <strong>Independent children</strong> on a nested container to stop inheritance below it. <strong>Default child layout</strong> removes that choice and follows any applicable ancestor setting.</li>
+</ul>
+<h2 id="write-a-custom-rule">Write a custom rule</h2>
+<p><strong>Custom layout</strong> accepts a Python dictionary. This example stretches across half the parent, then uses the full parent width at 600 pixels or less.</p>
+<pre><code class="language-python">{&quot;left&quot;: 0, &quot;width&quot;: &quot;50%&quot;, &quot;min_width&quot;: 80, &quot;breakpoint&quot;: 600, &quot;compact&quot;: {&quot;width&quot;: &quot;100%&quot;}}
+</code></pre>
+<p>Use <code>left</code>, <code>top</code>, <code>width</code> and <code>height</code> with integer pixels or percentages. In <code>anchor</code>, the letters l, r, t and b refer to the four edges. Opposing edges stretch the dimension. Set <code>aspect</code> to <code>True</code> for a proportional height. Limits include <code>min_width</code>, <code>max_width</code>, <code>min_height</code> and <code>max_height</code>. Use <code>gap</code> for flow spacing and <code>columns</code> for a grid. Use <strong>Child layout</strong> separately to decide which children follow this rule.</p>
+<p>Projects with responsive controls follow the browser viewport. Native windows start at the design size. Test the smallest size you intend to support. Fixed controls can still overlap or fall outside the page.</p>
+<h2 id="share-a-palette">Share a palette</h2>
+<p>New projects use <a href="../html/appearance.html">automatic light and dark themes</a>. Choose <strong>Use Auto</strong> in Application themes to enable it on an older project.</p>
+<p>Choose <strong>Application themes</strong>, open <strong>Bindings and defaults</strong>, then bind Background, Foreground or Font_Size to a token. Try <strong>Primary</strong> on a button, <strong>Background</strong> on the screen and <strong>Font_Title</strong> on a heading. Change the application palette to see all bound properties update together. Select siblings to bind a property they share in one action. <strong>Use literal property</strong> removes that binding from the selection.</p>
+<p>Choose <strong>Edit or copy palettes</strong> to transfer the dictionary or add your own names. Include every bound token in each palette. Use six-digit hex colors and integer sizes named with <code>Font_</code>. The Designer light and dark switch controls your workspace separately.</p></article>
+<nav class="pager" aria-label="Adjacent topics"><div><a href="../html/appearance.html">←  Automatic light and dark themes</a></div><div><a href="../html/containers.html">Panes, tabs and command search  →</a></div></nav>
+<footer>Gluonix Designer · 10.1.0 <a href="#top">Back to top ↑</a></footer></main>
+<aside class="outline"><h3>On this page</h3><a href="#reuse-a-frame">Reuse a frame</a><a href="#arrange-controls">Arrange controls</a><a href="#move-a-design-between-projects">Move a design between projects</a><a href="#resize-controls-with-the-window">Resize controls with the window</a><a href="#make-children-follow-a-container">Make children follow a container</a><a href="#keep-or-reset-exceptions">Keep or reset exceptions</a><a href="#write-a-custom-rule">Write a custom rule</a><a href="#share-a-palette">Share a palette</a></aside></div>
+<dialog id="preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+</body></html>
